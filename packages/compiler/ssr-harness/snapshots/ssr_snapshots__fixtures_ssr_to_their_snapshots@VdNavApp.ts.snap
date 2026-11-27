@@ -1,0 +1,25 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/VdNavApp.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import { VdNavDocument } from './VdNavDocument';
+
+type Data = { label: string };
+
+export class VdNavApp extends Component<unknown, Data> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'vd-nav-app'}><template shadowrootmode="open" shadowrootserializable=""><main id="page">`, $__ssrText(this.viewData.label), `</main></template></${this.$$__tag ?? 'vd-nav-app'}>`];
+}
+
+
+    
+}
+$__defineComponent('vd-nav-app', VdNavApp);
+VdNavApp.prototype.$$__tag = 'vd-nav-app';
+VdNavApp.$$__propSafe = true;
+VdNavApp.$$__document = VdNavDocument;

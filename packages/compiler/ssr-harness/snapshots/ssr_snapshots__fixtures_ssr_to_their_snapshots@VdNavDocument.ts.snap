@@ -1,0 +1,23 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/VdNavDocument.ts
+---
+import { $__ssrText, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import '@neuralfog/elemix/navigation/NavLink';
+
+type Data = { label?: string };
+
+export class VdNavDocument extends Component<unknown, Data> {
+    static $$__noShadow = true;
+$$__ssr(): unknown[] {
+return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $__ssrText(this.viewData?.label ?? 'VD'), `</title></head><body><nav>`, $__ssrChild('nav-link', {}, `<a id="to-a" href="/vd-nav-a">A</a>`, ` route="/vd-nav-a"`), $__ssrChild('nav-link', {}, `<a id="to-b" href="/vd-nav-b">B</a>`, ` route="/vd-nav-b"`), `</nav><slot></slot></body></html>`];
+}
+
+    
+}
+$__defineComponent('vd-nav-document', VdNavDocument);
+VdNavDocument.prototype.$$__tag = 'vd-nav-document';
+VdNavDocument.$$__propSafe = true;

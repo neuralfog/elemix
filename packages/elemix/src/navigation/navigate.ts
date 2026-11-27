@@ -1,5 +1,6 @@
 import { $__resetContext } from '../runtime/context';
 import { $__resetModuleStates } from '../runtime/hydrate';
+import { $__resetViewData } from '../runtime/viewdata';
 import { navSanitizerConfig } from './NavSanitizer';
 
 const NAV_HEADER = 'X-Hydris-Nav';
@@ -102,6 +103,7 @@ let inflight: AbortController | undefined;
 const swap = async (html: string): Promise<void> => {
     $__resetModuleStates();
     $__resetContext();
+    $__resetViewData();
     const incoming = new DOMParser().parseFromString(html, 'text/html');
     mergeHead(incoming.head);
 

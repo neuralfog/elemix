@@ -16,3 +16,8 @@ export const $__viewData = <T = unknown>(): T => {
     }
     return current as T;
 };
+
+export const $__resetViewData = (): void => {
+    current = undefined;
+    picked = false;
+};

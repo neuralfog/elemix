@@ -8,6 +8,9 @@ namespace Hydris.Harness;
 public sealed partial record NavData(string Title, string Page);
 
 [ViewData]
+public sealed partial record VdNavData(string Label);
+
+[ViewData]
 public sealed partial record VUser(string Name);
 
 [ViewData]
@@ -43,6 +46,12 @@ public sealed class Fixtures {
 
     [Get("/nav-about-app")]
     public Reply NavAboutApp() => Reply.View("fixtures/NavAboutApp", new NavData("About", "about"));
+
+    [Get("/vd-nav-a")]
+    public Reply VdNavA() => Reply.View("fixtures/VdNavApp", new VdNavData("Alpha"));
+
+    [Get("/vd-nav-b")]
+    public Reply VdNavB() => Reply.View("fixtures/VdNavApp", new VdNavData("Beta"));
 
     [Get("/scroll-nav-a")]
     public Reply ScrollNavAApp() => Reply.View("fixtures/ScrollNavAApp");
