@@ -89,4 +89,11 @@ internal sealed class GenController(GenDb db) {
     [Get("/gen/api")]
     [Json]
     public Reply Api() => Reply.Text("api");
+
+    [Get("/gen/param/:slug")]
+    public Reply Param(string slug) => Reply.Text(slug);
+
+    [Get("/gen/param-json/:slug")]
+    [Json]
+    public Reply ParamJson(string slug) => Reply.Text(slug);
 }

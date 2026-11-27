@@ -204,6 +204,15 @@ public sealed class GeneratorTests {
     }
 
     [Fact]
+    public void ParamRouteIsNotJsonWithoutAttribute() {
+        var router = new Router();
+        router.MapRoutes();
+
+        Assert.False(router.Match(Method.Get, "/gen/param/x")!.Json);
+        Assert.True(router.Match(Method.Get, "/gen/param-json/x")!.Json);
+    }
+
+    [Fact]
     public async Task AttributeRouteResolvesTheController() {
         var container = new DiContainer().AddServices();
         var router = new Router();

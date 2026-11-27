@@ -169,9 +169,12 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
         var hasBody = method.Parameters.Any(p => IsContract(p.Type));
         var async = awaitable || hasBody;
         var needsRequest = method.Parameters.Length > 0;
+        var json = hasBody
+            || HasJson(method.ContainingType.GetAttributes())
+            || HasJson(method.GetAttributes());
 
         var builder = new StringBuilder();
-        builder.Append("router.Map(global::Hydris.Routing.Method.").Append(httpMethod).Append(", ").Append(literal).Append(", ").Append(chain).Append(", true, ").Append(noCsrf).Append(", ");
+        builder.Append("router.Map(global::Hydris.Routing.Method.").Append(httpMethod).Append(", ").Append(literal).Append(", ").Append(chain).Append(", ").Append(json ? "true" : "false").Append(", ").Append(noCsrf).Append(", ");
         builder.Append(async ? "static async scope => { " : "static scope => { ");
         builder.Append("var handler = scope.Get<").Append(controller).Append(">(); ");
         if (needsRequest)
