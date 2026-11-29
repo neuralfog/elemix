@@ -23,7 +23,7 @@
     },
     "scripts": {
         "clean": "rm -rf ./dist",
-        "build": "npm run clean && tsc -p tsconfig.build.json",
+        "build": "pnpm run clean && tsc -p tsconfig.build.json",
         "lint": "tsc --noEmit && biome format && biome lint --error-on-warnings",
         "lint:fix": "biome format --write . && biome lint --write . --error-on-warnings && tsc --noEmit",
         "test": "cargo build --manifest-path ../compiler/Cargo.toml --quiet && vitest run"

@@ -26,7 +26,7 @@
     ],
     "scripts": {
         "clean": "rm -rf ./dist",
-        "build": "npm run clean && esbuild src/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/index.js --banner:js='#!/usr/bin/env node' && chmod +x dist/index.js",
+        "build": "pnpm run clean && esbuild src/index.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/index.js --banner:js='#!/usr/bin/env node' && chmod +x dist/index.js",
         "lint": "tsc --noEmit && biome format && biome lint --error-on-warnings",
         "lint:fix": "biome format --write . && biome lint --write . --error-on-warnings && tsc --noEmit"
     },

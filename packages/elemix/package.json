@@ -61,18 +61,18 @@
     },
     "scripts": {
         "clean": "rm -rf ./dist ./bundle ./coverage",
-        "clean-npm": "rm -rf ./node_modules/ && rm package-lock.json && npm i",
+        "clean-deps": "rm -rf ./node_modules/ && pnpm install",
         "emit-declarations": "tsc --emitDeclarationOnly --declaration --outDir ./dist",
         "build-lib": "vite build",
-        "build": "npm run clean && npm run build-lib && npm run emit-declarations",
+        "build": "pnpm run clean && pnpm run build-lib && pnpm run emit-declarations",
         "build:bundle": "vite build --config vite.bundle.config.mjs",
-        "test": "vitest run --coverage --reporter verbose && npm run render-cost",
-        "test-nc": "vitest run && npm run render-cost",
+        "test": "vitest run --coverage --reporter verbose && pnpm run render-cost",
+        "test-nc": "vitest run && pnpm run render-cost",
         "render-cost": "vitest run --config vitest.harness.config.mjs",
-        "test-ui": "npx vitest --api.host 0.0.0.0 --ui",
+        "test-ui": "pnpm exec vitest --api.host 0.0.0.0 --ui",
         "lint": "tsc --noEmit && biome format && biome lint --error-on-warnings",
         "lint:fix": "biome format --write && biome lint --fix --error-on-warnings",
-        "release": "npm run clean && npm run build && npm publish --access public"
+        "release": "pnpm run clean && pnpm run build && pnpm publish --access public"
     },
     "devDependencies": {
         "@biomejs/biome": "2.6.8",

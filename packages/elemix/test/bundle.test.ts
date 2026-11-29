@@ -14,7 +14,7 @@ const bundleUrl = pathToFileURL(bundlePath).href;
 
 describe(`Vendored bundle (elemix-v${pkg.version}.js)`, () => {
     beforeAll(() => {
-        execSync('npm run build:bundle --silent', {
+        execSync('pnpm run --silent build:bundle', {
             cwd: repoRoot,
             stdio: 'inherit',
         });

@@ -38,13 +38,13 @@
         "clean": "rm -rf ./dist",
         "emit-declarations": "tsc --emitDeclarationOnly --declaration --outDir ./dist",
         "build-lib": "vite build",
-        "build": "npm run clean && npm run build-lib && npm run emit-declarations",
+        "build": "pnpm run clean && pnpm run build-lib && pnpm run emit-declarations",
         "lint": "tsc --noEmit && biome format && biome lint --error-on-warnings",
         "lint:fix": "biome format --write . && biome lint --write . --error-on-warnings && tsc --noEmit",
         "test": "vitest run",
         "test:watch": "vitest --watch",
         "test:coverage": "vitest run --coverage",
-        "release": "npm run clean && npm run build && npm publish --access public"
+        "release": "pnpm run clean && pnpm run build && pnpm publish --access public"
     },
     "peerDependencies": {
         "@neuralfog/elemix": "workspace:*"
