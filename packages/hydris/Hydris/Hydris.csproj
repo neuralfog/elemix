@@ -22,6 +22,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Hydris.Tests" />
     <InternalsVisibleTo Include="Hydris.QuickJs" />
+    <InternalsVisibleTo Include="Hydris.Dev" />
   </ItemGroup>
 
 </Project>

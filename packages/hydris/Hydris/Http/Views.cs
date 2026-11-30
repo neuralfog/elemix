@@ -20,6 +20,10 @@ internal static class Views {
 
     internal static void UseManifest(ElemixManifest manifest) => Manifest = manifest;
 
+    internal static Func<byte[], byte[]>? Decorate { get; set; }
+
+    internal static void Reload() => Bundles = LoadBundles(Root);
+
     private static FrozenDictionary<string, byte[]> LoadBundles(string root) {
         if (!Directory.Exists(root))
             return FrozenDictionary<string, byte[]>.Empty;
@@ -38,7 +42,8 @@ internal static class Views {
         if (!Bundles.TryGetValue(bundle, out var bytecode))
             throw new InvalidOperationException($"view bundle not found: {bundle}");
 
-        return Inject(view, renderer.Render(bundle, bytecode, context));
+        var html = Inject(view, renderer.Render(bundle, bytecode, context));
+        return Decorate is { } decorate ? decorate(html) : html;
     }
 
     private static byte[] Inject(string view, byte[] html) {

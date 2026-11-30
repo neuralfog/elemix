@@ -837,7 +837,8 @@ jobs:
             Hydris.QuickJs/Hydris.QuickJs.csproj \
             Hydris.Generators/Hydris.Generators.csproj \
             Hydris.Build/Hydris.Build.csproj \
-            Hydris.Cli/Hydris.Cli.csproj; do
+            Hydris.Cli/Hydris.Cli.csproj \
+            Hydris.Dev/Hydris.Dev.csproj; do
             dotnet pack "$proj" -c Release -p:Version="$VERSION" -o "$GITHUB_WORKSPACE/nupkgs"
           done
           ls -l "$GITHUB_WORKSPACE/nupkgs"

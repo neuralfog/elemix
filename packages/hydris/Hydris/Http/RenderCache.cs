@@ -32,6 +32,8 @@ internal sealed class RenderCache<TValue> : IDisposable {
 
     internal int Count => Entries.Count;
 
+    internal void Clear() => Entries.Clear();
+
     internal static UInt128 Key(string view, string viewData, string stores, string context) {
         Debug.Assert(view is not null);
         Debug.Assert(viewData is not null);

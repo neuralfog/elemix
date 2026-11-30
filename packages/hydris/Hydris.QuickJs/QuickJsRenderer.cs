@@ -9,6 +9,7 @@ public sealed class QuickJsRenderer : IRenderer, IDisposable {
     private sealed class Engine {
         public IntPtr Handle { get; init; }
         public string? LoadedPath { get; set; }
+        public byte[]? LoadedBytecode { get; set; }
         public long LastUsed { get; set; }
     }
 
@@ -37,7 +38,7 @@ public sealed class QuickJsRenderer : IRenderer, IDisposable {
         }
 
         try {
-            if (engine.LoadedPath != key) {
+            if (engine.LoadedPath != key || !ReferenceEquals(engine.LoadedBytecode, bytecode)) {
                 var error = QuickJs.LoadBytecode(engine.Handle, bytecode, bytecode.Length);
                 if (error != IntPtr.Zero) {
                     var message = Marshal.PtrToStringUTF8(error) ?? "bundle failed to load";
@@ -45,6 +46,7 @@ public sealed class QuickJsRenderer : IRenderer, IDisposable {
                     throw new InvalidOperationException($"{key}: {message}");
                 }
                 engine.LoadedPath = key;
+                engine.LoadedBytecode = bytecode;
             }
 
             var pointer = QuickJs.Render(engine.Handle, data ?? string.Empty, out var length);

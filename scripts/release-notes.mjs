@@ -17,6 +17,7 @@ const NUGET_PACKAGES = [
     'Hydris.Generators',
     'Hydris.Build',
     'Hydris.Cli',
+    'Hydris.Dev',
 ];
 
 const version = process.argv[2];

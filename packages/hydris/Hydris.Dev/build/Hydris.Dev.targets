@@ -1,0 +1,7 @@
+<Project>
+
+  <Target Name="HydrisDevGuard" BeforeTargets="BeforeBuild;PrepareForPublish" Condition="'$(Configuration)' != 'Debug' or '$(_IsPublishing)' == 'true'">
+    <Error Text="Hydris.Dev is a development-only package and must never reach a release or published build. Reference it with Condition=&quot;'%24(Configuration)' == 'Debug'&quot;." />
+  </Target>
+
+</Project>

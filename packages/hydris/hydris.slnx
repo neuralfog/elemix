@@ -6,6 +6,7 @@
   <Project Path="Hydris.Build/Hydris.Build.csproj" />
   <Project Path="Hydris.Cli/Hydris.Cli.csproj" />
   <Project Path="Hydris.QuickJs/Hydris.QuickJs.csproj" />
+  <Project Path="Hydris.Dev/Hydris.Dev.csproj" />
   <Project Path="Hydris.Generators/Hydris.Generators.csproj" />
   <Project Path="Hydris/Hydris.csproj" />
 </Solution>

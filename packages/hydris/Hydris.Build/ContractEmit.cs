@@ -8,6 +8,12 @@ namespace Hydris.Build;
 internal static class ContractEmit {
     private static readonly string[] SkipSegments = ["obj", "bin", "node_modules", ".git"];
 
+    private static void WriteIfChanged(string path, string content) {
+        if (File.Exists(path) && File.ReadAllText(path) == content)
+            return;
+        File.WriteAllText(path, content);
+    }
+
     public static int Run(string root, string viewsRoot) {
         var contracts = new Dictionary<string, ContractDef>();
         var enums = new Dictionary<string, EnumDef>();
@@ -40,9 +46,9 @@ internal static class ContractEmit {
         var dir = Path.Combine(viewsRoot, "Views", "actions");
         Directory.CreateDirectory(dir);
 
-        File.WriteAllText(Path.Combine(dir, "index.ts"), EmitIndex());
+        WriteIfChanged(Path.Combine(dir, "index.ts"), EmitIndex());
         foreach (var action in actions)
-            File.WriteAllText(Path.Combine(dir, action.Name + ".ts"), EmitActionFile(action, contracts, enums));
+            WriteIfChanged(Path.Combine(dir, action.Name + ".ts"), EmitActionFile(action, contracts, enums));
 
         Brand.Info($"generated {actions.Count} action(s) and {contracts.Count} contract(s) to Views/actions");
         return actions.Count;
