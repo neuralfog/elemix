@@ -308,3 +308,18 @@ fn match_form2_dispatches_on_key_and_binds_the_member() {
     assert!(out.contains("(this.load)['k'] === 'busy' ?"));
     assert!(out.contains(")(this.load)"));
 }
+
+#[test]
+fn keeps_a_space_between_inline_elements_on_one_line() {
+    let out = gen(&["<p>the <code>a</code> <a href=\"/x\">b</a></p>"], &[]);
+    assert!(out.contains("<code>a</code> <a href=\"/x\">b</a>"));
+}
+
+#[test]
+fn drops_formatting_whitespace_between_elements_on_separate_lines() {
+    let out = gen(
+        &["<div>\n    <span>a</span>\n    <span>b</span>\n</div>"],
+        &[],
+    );
+    assert!(out.contains("<div><span>a</span><span>b</span></div>"));
+}

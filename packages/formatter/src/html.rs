@@ -593,7 +593,22 @@ fn raw_element_doc(e: &Element, holes: &[String], open: Doc, close: Doc) -> Doc 
     }
 }
 
+fn inline_element(node: &Node) -> bool {
+    matches!(node, Node::Element(e) if !is_block(&e.tag))
+}
+
+fn same_line_gap(children: &[Node]) -> bool {
+    children.windows(3).any(|w| {
+        matches!(w[1], Node::Text(ref t) if t.trim().is_empty() && !t.contains('\n'))
+            && inline_element(&w[0])
+            && inline_element(&w[2])
+    })
+}
+
 fn force_block(children: &[Node]) -> bool {
+    if same_line_gap(children) {
+        return false;
+    }
     let has_element = children.iter().any(|n| matches!(n, Node::Element(_)));
     let has_text = children
         .iter()
@@ -626,50 +641,78 @@ fn edge_sensitive(children: &[Node]) -> bool {
 
 fn inline_content(children: &[Node], holes: &[String]) -> Doc {
     let mut units: Vec<Doc> = Vec::new();
+    let mut hard: Vec<bool> = Vec::new();
     let mut cur: Vec<Doc> = Vec::new();
     let mut pending_ws = false;
+    let mut gap: Option<bool> = None;
+    let mut after_element = false;
 
-    let add = |atom: Doc, ws_before: bool, units: &mut Vec<Doc>, cur: &mut Vec<Doc>| {
-        if ws_before && !cur.is_empty() {
+    let mut next_hard = false;
+    let mut flush = |units: &mut Vec<Doc>, hard: &mut Vec<bool>, cur: &mut Vec<Doc>, br: bool| {
+        if !cur.is_empty() {
             units.push(collapse(std::mem::take(cur)));
+            hard.push(next_hard);
+            next_hard = br;
         }
-        cur.push(atom);
     };
 
     for n in children {
         match n {
+            Node::Text(t) if t.trim().is_empty() => {
+                if after_element {
+                    gap = Some(t.contains('\n'));
+                }
+                pending_ws = true;
+            }
             Node::Text(t) => {
                 let leading = t.starts_with(char::is_whitespace);
                 let trailing = t.ends_with(char::is_whitespace);
-                let toks: Vec<&str> = t.split_whitespace().collect();
-                for (wi, tok) in toks.iter().enumerate() {
-                    let atom = atom_doc(tok, holes);
+                for (wi, tok) in t.split_whitespace().enumerate() {
                     let ws_before = if wi == 0 { pending_ws || leading } else { true };
-                    add(atom, ws_before, &mut units, &mut cur);
+                    if ws_before {
+                        flush(&mut units, &mut hard, &mut cur, false);
+                    }
+                    cur.push(atom_doc(tok, holes));
                 }
-                pending_ws = if toks.is_empty() {
-                    pending_ws || leading || trailing
-                } else {
-                    trailing
+                pending_ws = trailing;
+                gap = None;
+                after_element = false;
+            }
+            Node::Element(_) | Node::Comment(_) => {
+                let doc = match n {
+                    Node::Element(e) => element_doc(e, holes),
+                    Node::Comment(c) => comment_doc(c, holes),
+                    _ => unreachable!(),
                 };
-            }
-            Node::Element(e) => {
-                add(element_doc(e, holes), pending_ws, &mut units, &mut cur);
+                match gap.take() {
+                    Some(false) => cur.push(text(" ")),
+                    Some(true) => flush(&mut units, &mut hard, &mut cur, true),
+                    None if pending_ws => flush(&mut units, &mut hard, &mut cur, false),
+                    None => {}
+                }
+                cur.push(doc);
                 pending_ws = false;
-            }
-            Node::Comment(c) => {
-                let atom = comment_doc(c, holes);
-                add(atom, pending_ws, &mut units, &mut cur);
-                pending_ws = false;
+                after_element = true;
             }
             Node::Doctype(_) => {}
         }
     }
-    if !cur.is_empty() {
-        units.push(collapse(cur));
-    }
+    flush(&mut units, &mut hard, &mut cur, false);
 
-    fill_lines(units)
+    match units.len() {
+        0 => nil(),
+        1 => units.pop().unwrap(),
+        _ => {
+            let mut parts = Vec::new();
+            for (i, unit) in units.into_iter().enumerate() {
+                if i > 0 {
+                    parts.push(if hard[i] { hardline() } else { line() });
+                }
+                parts.push(unit);
+            }
+            fill(parts)
+        }
+    }
 }
 
 fn collapse(mut v: Vec<Doc>) -> Doc {
@@ -816,6 +859,40 @@ mod tests {
             fmt(&["<p>hi <b>there</b> friend</p>"], &[]),
             "<p>hi <b>there</b> friend</p>"
         );
+    }
+
+    #[test]
+    fn a_space_between_inline_elements_never_becomes_a_line_break() {
+        let out = fmt(
+            &["<p class=\"long\">the <code>#state</code> <a href=\"/docs/compiler-hints\">compiler hint</a> and <b>bold</b> <i>italic</i> words</p>"],
+            &[],
+        );
+        assert!(
+            out.contains("<code>#state</code> <a"),
+            "space kept on one line: {out:?}"
+        );
+        assert!(
+            out.contains("<b>bold</b> <i>italic</i>"),
+            "space kept on one line: {out:?}"
+        );
+    }
+
+    #[test]
+    fn inline_elements_with_spaces_are_not_laid_out_as_blocks() {
+        let out = fmt(
+            &["<p><b>Hello</b> <span class=\"name\">someone</span> <em>there</em></p>"],
+            &[],
+        );
+        assert!(
+            out.contains("<b>Hello</b> <span class=\"name\">someone</span> <em>there</em>"),
+            "gaps stay spaces: {out:?}"
+        );
+    }
+
+    #[test]
+    fn a_line_break_between_inline_elements_is_kept() {
+        let out = fmt(&["<div>x <b>a</b>\n<i>b</i></div>"], &[]);
+        assert!(!out.contains("</b> <i>"), "no space invented: {out:?}");
     }
 
     #[test]

@@ -1,0 +1,36 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/WhitespaceApp.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class WhitespaceApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'whitespace-app'}><template shadowrootmode="open" shadowrootserializable=""><p class="inline">the <code>#state</code> <a href="#x">hint</a> and <b>bold</b> <i>italic</i></p><p class="dynamic"><b>Hello</b> <span class="name">`, $__ssrText(this.name), `</span> <em>there</em></p><div class="stacked"><span>a</span><span>b</span></div><button class="rename">Rename</button></template></${this.$$__tag ?? 'whitespace-app'}>`];
+}
+
+    #__name = $__state('Ada');
+    #__name_dep = $__dep();
+    get name() {
+        $__track(this.#__name_dep);
+        return this.#__name;
+    }
+    set name(value) {
+        const next = $__state(value);
+        if (this.#__name === next) return;
+        this.#__name = next;
+        $__trigger(this.#__name_dep);
+    }
+
+    rename = (): void => {
+        this.name = 'Grace';
+    };
+
+    
+}
+$__defineComponent('whitespace-app', WhitespaceApp);
+WhitespaceApp.prototype.$$__tag = 'whitespace-app';
+WhitespaceApp.$$__propSafe = true;

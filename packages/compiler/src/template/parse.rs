@@ -371,6 +371,10 @@ fn is_raw_elem(tag: &str) -> bool {
 }
 
 fn normalize(children: &mut Vec<Child>) {
+    let breaks: Vec<bool> = children
+        .iter()
+        .map(|c| matches!(c, Child::Text(t) if t.contains('\n')))
+        .collect();
     for ch in children.iter_mut() {
         match ch {
             Child::Text(t) => *t = collapse_ws(t),
@@ -397,7 +401,7 @@ fn normalize(children: &mut Vec<Child>) {
                 let right_inline = children
                     .get(idx + 1)
                     .is_some_and(|c| matches!(c, Child::Anchor(..)));
-                !(left_inline || right_inline)
+                breaks[idx] && !(left_inline || right_inline)
             }
             _ => false,
         };

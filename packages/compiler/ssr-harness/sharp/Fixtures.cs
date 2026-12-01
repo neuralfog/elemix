@@ -418,6 +418,9 @@ public sealed class Fixtures {
     [Get("/resume-app")]
     public Reply ResumeApp() => Reply.View("fixtures/ResumeApp");
 
+    [Get("/whitespace-app")]
+    public Reply WhitespaceApp() => Reply.View("fixtures/WhitespaceApp");
+
     [Get("/render-app")]
     public Reply RenderApp() => Reply.View("fixtures/RenderApp");
 

@@ -446,5 +446,9 @@
     {
         "tag": "resume-app",
         "fixture": "ResumeApp"
+    },
+    {
+        "tag": "whitespace-app",
+        "fixture": "WhitespaceApp"
     }
 ]

@@ -1,0 +1,42 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/WhitespaceApp.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const _t0 = $__template('<p class="inline">the <code>#state</code> <a href="#x">hint</a> and <b>bold</b> <i>italic</i></p><p class="dynamic"><b>Hello</b> <span class="name"> </span> <em>there</em></p><div class="stacked"><span>a</span><span>b</span></div><button class="rename">Rename</button>');
+
+export class WhitespaceApp extends Component {
+    #__name = $__state('Ada');
+    #__name_dep = $__dep();
+    get name() {
+        $__track(this.#__name_dep);
+        return this.#__name;
+    }
+    set name(value) {
+        const next = $__state(value);
+        if (this.#__name === next) return;
+        this.#__name = next;
+        $__trigger(this.#__name_dep);
+    }
+
+    rename = (): void => {
+        this.name = 'Grace';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.nextSibling!;
+const _n2 = _n1.firstChild!.nextSibling!.nextSibling!.firstChild!;
+const _n3 = _n1.nextSibling!.nextSibling!;
+(_n3 as HTMLElement).onclick = (this.rename);
+$__effect(() => {
+$__setText(_n2, this.name);
+});
+return _r0;
+}
+}
+$__defineComponent('whitespace-app', WhitespaceApp);
+WhitespaceApp.prototype.$$__tag = 'whitespace-app';
