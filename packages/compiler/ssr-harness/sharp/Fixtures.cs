@@ -391,6 +391,33 @@ public sealed class Fixtures {
     [Get("/ref-app")]
     public Reply RefApp() => Reply.View("fixtures/RefApp");
 
+    [Get("/ref-prop-app")]
+    public Reply RefPropApp() => Reply.View("fixtures/RefPropApp");
+
+    [Get("/ref-forward-app")]
+    public Reply RefForwardApp() => Reply.View("fixtures/RefForwardApp");
+
+    [Get("/ref-component-app")]
+    public Reply RefComponentApp() => Reply.View("fixtures/RefComponentApp");
+
+    [Get("/ref-conditional-app")]
+    public Reply RefConditionalApp() => Reply.View("fixtures/RefConditionalApp");
+
+    [Get("/ref-list-app")]
+    public Reply RefListApp() => Reply.View("fixtures/RefListApp");
+
+    [Get("/ref-state-app")]
+    public Reply RefStateApp() => Reply.View("fixtures/RefStateApp");
+
+    [Get("/ref-mixed-app")]
+    public Reply RefMixedApp() => Reply.View("fixtures/RefMixedApp");
+
+    [Get("/ref-light-app")]
+    public Reply RefLightApp() => Reply.View("fixtures/RefLightApp");
+
+    [Get("/resume-app")]
+    public Reply ResumeApp() => Reply.View("fixtures/ResumeApp");
+
     [Get("/render-app")]
     public Reply RenderApp() => Reply.View("fixtures/RenderApp");
 

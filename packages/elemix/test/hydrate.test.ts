@@ -6,7 +6,12 @@ import {
     $__setText,
     $__template,
 } from '../src/runtime/dom';
-import { $__dynLens, $__splitRun } from '../src/runtime/hydrate';
+import {
+    $__bounds,
+    $__dynLens,
+    $__reanchor,
+    $__splitRun,
+} from '../src/runtime/hydrate';
 import { $__effect } from '../src/runtime/reactive';
 import { $__state } from '../src/runtime/state';
 
@@ -72,5 +77,32 @@ describe('hydration', () => {
 
         button?.dispatchEvent(new Event('click'));
         expect(button?.textContent).toBe('count is 2');
+    });
+});
+
+describe('$__bounds with an empty region between text', () => {
+    test('splits the merged text so the nodes after the region stay where hydration expects them', () => {
+        const host = document.createElement('div');
+        host.innerHTML = '<b>first</b>  <i>last</i><u>end</u>';
+        expect(host.childNodes.length).toBe(4);
+
+        const [first, count] = $__bounds(host, 2, 3);
+        expect(count).toBe(0);
+        expect(host.childNodes.length).toBe(5);
+        expect(host.textContent).toBe('first  lastend');
+
+        const anchor = $__reanchor(host, first, count);
+        expect(anchor.previousSibling?.nodeType).toBe(3);
+        expect(anchor.nextSibling?.nodeType).toBe(3);
+        expect(anchor.nextSibling?.nextSibling).toBe(host.querySelector('i'));
+    });
+
+    test('leaves a region that already has the expected nodes alone', () => {
+        const host = document.createElement('div');
+        host.innerHTML = '<b>first</b> <p>open</p> <i>last</i>';
+        const [first, count] = $__bounds(host, 2, 2);
+        expect(count).toBe(1);
+        expect(first).toBe(host.querySelector('p'));
+        expect(host.childNodes.length).toBe(5);
     });
 });

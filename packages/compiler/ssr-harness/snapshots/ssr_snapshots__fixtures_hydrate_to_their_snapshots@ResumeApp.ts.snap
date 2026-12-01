@@ -1,0 +1,59 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/ResumeApp.ts
+---
+import { $__template, $__clone, $__effect, $__setProp, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './ResumeBadge';
+
+type State = {
+    kind: 'info' | 'plain';
+};
+
+const _t0 = $__template('<resume-badge></resume-badge><resume-badge></resume-badge><button class="flip">Flip</button>');
+
+export class ResumeApp extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _n1 = _n0.nextSibling!;
+const _n2 = _n1.nextSibling!;
+(_n2 as HTMLElement).onclick = (this.flip);
+$__effect(() => {
+$__setProp(_n0, 'kind', this.state.kind);
+});
+$__effect(() => {
+$__setProp(_n0, 'label', ('Heads up'));
+});
+$__effect(() => {
+$__setProp(_n1, 'kind', ('info'));
+});
+$__effect(() => {
+$__setProp(_n1, 'label', ('Static'));
+});
+}
+
+    state = $__state<State>({ kind: 'info' });
+
+    flip = (): void => {
+        this.state.kind = this.state.kind === 'info' ? 'plain' : 'info';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+(_n3 as HTMLElement).onclick = (this.flip);
+$__setProp(_n1, 'label', ('Heads up'));
+$__setProp(_n2, 'kind', ('info'));
+$__setProp(_n2, 'label', ('Static'));
+$__effect(() => {
+$__setProp(_n1, 'kind', this.state.kind);
+});
+return _r0;
+}
+}
+$__defineComponent('resume-app', ResumeApp);
+ResumeApp.prototype.$$__tag = 'resume-app';

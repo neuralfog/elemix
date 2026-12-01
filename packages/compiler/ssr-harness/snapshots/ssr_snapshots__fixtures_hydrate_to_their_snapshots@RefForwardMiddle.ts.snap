@@ -1,0 +1,44 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/RefForwardMiddle.ts
+---
+import { $__template, $__clone, $__effect, $__setProp, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+import './RefPropField';
+
+type Props = {
+    input: Ref<HTMLInputElement | undefined>;
+};
+
+const _t0 = $__template('<ref-prop-field></ref-prop-field>');
+
+export class RefForwardMiddle extends Component<Props> {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+$__effect(() => {
+$__setProp(_n0, 'input', this.props.input);
+});
+$__effect(() => {
+$__setProp(_n0, 'box', this.box);
+});
+}
+
+    box = ref('middle');
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+$__effect(() => {
+$__setProp(_n1, 'input', this.props.input);
+});
+$__effect(() => {
+$__setProp(_n1, 'box', this.box);
+});
+return _r0;
+}
+}
+$__defineComponent('ref-forward-middle', RefForwardMiddle);
+RefForwardMiddle.prototype.$$__tag = 'ref-forward-middle';

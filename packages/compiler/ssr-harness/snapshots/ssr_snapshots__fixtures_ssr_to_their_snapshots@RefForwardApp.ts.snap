@@ -1,0 +1,38 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefForwardApp.ts
+---
+import { $__ssrText, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+import './RefForwardMiddle';
+
+type State = {
+    read: string;
+};
+
+export class RefForwardApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-forward-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('ref-forward-middle', {input: (this.input)}), `<button class="focus">Focus</button><button class="read">Read</button><div class="out">`, $__ssrText(this.state.read), `</div></template></${this.$$__tag ?? 'ref-forward-app'}>`];
+}
+
+    input = ref<HTMLInputElement>();
+
+    state = $__state<State>({ read: '' });
+
+    focusField = (): void => {
+        this.input.value?.focus();
+    };
+
+    readField = (): void => {
+        const el = this.input.value;
+        this.state.read = el ? `${el.tagName}.${el.className}` : 'none';
+    };
+
+    
+}
+$__defineComponent('ref-forward-app', RefForwardApp);
+RefForwardApp.prototype.$$__tag = 'ref-forward-app';
+RefForwardApp.$$__propSafe = true;

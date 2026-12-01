@@ -1,0 +1,28 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefForwardMiddle.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+import './RefPropField';
+
+type Props = {
+    input: Ref<HTMLInputElement | undefined>;
+};
+
+export class RefForwardMiddle extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-forward-middle'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('ref-prop-field', {input: (this.props.input), box: (this.box)}), `</template></${this.$$__tag ?? 'ref-forward-middle'}>`];
+}
+
+    box = ref('middle');
+
+    
+}
+$__defineComponent('ref-forward-middle', RefForwardMiddle);
+RefForwardMiddle.prototype.$$__tag = 'ref-forward-middle';
+RefForwardMiddle.$$__propSafe = true;

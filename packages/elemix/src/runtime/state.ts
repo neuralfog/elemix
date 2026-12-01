@@ -298,6 +298,7 @@ export const $__reactive = (value: unknown): unknown => {
     if (cached) return cached;
     if (obj[RAW] !== undefined) return obj;
     if (obj[RAW_SKIP] === true) return obj;
+    if (typeof Node !== 'undefined' && obj instanceof Node) return obj;
     const handler = isPlain(obj)
         ? objectHandler
         : Array.isArray(obj)

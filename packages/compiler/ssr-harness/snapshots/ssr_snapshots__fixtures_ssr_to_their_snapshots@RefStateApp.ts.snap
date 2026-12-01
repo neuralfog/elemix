@@ -1,0 +1,41 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefStateApp.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+type State = {
+    field: Ref<HTMLInputElement | undefined>;
+    width: number;
+    same: string;
+};
+
+export class RefStateApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-state-app'}><template shadowrootmode="open" shadowrootserializable=""><input class="field" type="text"/><button class="focus">Focus</button><button class="measure">Measure</button><button class="compare">Compare</button><div class="width">`, $__ssrText(this.state.width), `</div><div class="same">`, $__ssrText(this.state.same), `</div></template></${this.$$__tag ?? 'ref-state-app'}>`];
+}
+
+    state = $__state<State>({ field: ref<HTMLInputElement>(), width: 0, same: '' });
+
+    focusField = (): void => {
+        this.state.field.value?.focus();
+    };
+
+    measure = (): void => {
+        this.state.width = this.state.field.value?.offsetWidth ?? 0;
+    };
+
+    compare = (): void => {
+        const live = (this.shadowRoot ?? this).querySelector('.field');
+        this.state.same = String(this.state.field.value === live);
+    };
+
+    
+}
+$__defineComponent('ref-state-app', RefStateApp);
+RefStateApp.prototype.$$__tag = 'ref-state-app';
+RefStateApp.$$__propSafe = true;

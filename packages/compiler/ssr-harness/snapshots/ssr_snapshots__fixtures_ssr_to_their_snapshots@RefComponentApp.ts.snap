@@ -1,0 +1,44 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefComponentApp.ts
+---
+import { $__ssrText, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+import { RefComponentChild } from './RefComponentChild';
+
+type State = {
+    read: string;
+};
+
+export class RefComponentApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-component-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('ref-component-child', {label: ('Counter')}), `<button class="bump">Bump</button><button class="reset">Reset</button><button class="read">Read</button><div class="out">`, $__ssrText(this.state.read), `</div></template></${this.$$__tag ?? 'ref-component-app'}>`];
+}
+
+    child = ref<RefComponentChild>();
+
+    state = $__state<State>({ read: '' });
+
+    bump = (): void => {
+        this.child.value?.bump();
+    };
+
+    reset = (): void => {
+        this.child.value?.reset();
+    };
+
+    readChild = (): void => {
+        const child = this.child.value;
+        this.state.read = child
+            ? `${child.tagName.toLowerCase()}:${child instanceof RefComponentChild}:${child.state.count}:${child.props.label}`
+            : 'none';
+    };
+
+    
+}
+$__defineComponent('ref-component-app', RefComponentApp);
+RefComponentApp.prototype.$$__tag = 'ref-component-app';
+RefComponentApp.$$__propSafe = true;

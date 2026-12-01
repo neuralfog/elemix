@@ -157,3 +157,31 @@ describe('effect self-recursion guard', () => {
         expect(s.count).toBe(11);
     });
 });
+
+describe('DOM nodes in state', () => {
+    test('a node stored in state comes back as the node itself, not a proxy', () => {
+        const el = document.createElement('input');
+        document.body.appendChild(el);
+        const s = state({
+            field: { value: undefined as HTMLInputElement | undefined },
+        });
+        s.field.value = el;
+        expect(s.field.value).toBe(el);
+        expect(() => s.field.value?.focus()).not.toThrow();
+        expect(document.activeElement).toBe(el);
+        el.remove();
+    });
+
+    test('a node held in state stays reactive at the holding key', () => {
+        const s = state({
+            field: { value: undefined as HTMLElement | undefined },
+        });
+        const seen: (HTMLElement | undefined)[] = [];
+        effect(() => {
+            seen.push(s.field.value);
+        });
+        const el = document.createElement('div');
+        s.field.value = el;
+        expect(seen).toEqual([undefined, el]);
+    });
+});

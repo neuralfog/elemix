@@ -1,0 +1,84 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/RefMixedApp.ts
+---
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__setAttr, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+type State = {
+    open: boolean;
+    tone: string;
+    clicks: number;
+    probe: string;
+};
+
+const _t0 = $__template('<button class="first">First</button> <!----> <button class="last">Last</button><svg width="10" height="10"><circle cx="5" cy="5" r="4"></circle></svg><button class="probe">Probe</button><div class="clicks"> </div><div class="out"> </div>');
+const _t1 = $__templateEl('<p class="panel">Open</p>');
+
+export class RefMixedApp extends Component {
+    first = ref<HTMLButtonElement>();
+
+    last = ref<HTMLButtonElement>();
+
+    icon = ref<SVGCircleElement>();
+
+    state = $__state<State>({ open: false, tone: 'calm', clicks: 0, probe: '' });
+
+    hit = (): void => {
+        this.state.clicks++;
+    };
+
+    toggle = (): void => {
+        this.state.open = !this.state.open;
+        this.state.tone = this.state.open ? 'loud' : 'calm';
+    };
+
+    probe = (): void => {
+        const f = this.first.value;
+        const l = this.last.value;
+        const c = this.icon.value;
+        this.state.probe = [
+            f ? `${f.className}:${f.dataset.tone}` : 'none',
+            l ? `${l.className}:${l.dataset.tone}` : 'none',
+            c ? `${c.tagName}:${c.namespaceURI === 'http://www.w3.org/2000/svg'}` : 'none',
+        ].join(' ');
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _n2 = _n1.nextSibling!.nextSibling!;
+const _n3 = _r0.firstChild!;
+const _n4 = _n3.nextSibling!.nextSibling!;
+const _n5 = _n4.nextSibling!.nextSibling!;
+const _n6 = _n1.firstChild!;
+const _n7 = _n1.nextSibling!;
+const _n8 = _n2.firstChild!;
+const _n9 = _n2.nextSibling!.firstChild!;
+(this.first).value = _n3;
+(_n3 as HTMLElement).onclick = (this.hit);
+$__child(_n4, () => (this.state.open ? (() => {
+const _r11 = $__cloneEl(_t1);
+return _r11;
+})() : ''));
+(this.last).value = _n5;
+(_n5 as HTMLElement).onclick = (this.toggle);
+(this.icon).value = _n6;
+(_n7 as HTMLElement).onclick = (this.probe);
+$__effect(() => {
+const _v10 = this.state.tone;
+$__setAttr(_n3, 'data-tone', _v10);
+$__setAttr(_n5, 'data-tone', _v10);
+});
+$__effect(() => {
+$__setText(_n8, this.state.clicks);
+});
+$__effect(() => {
+$__setText(_n9, this.state.probe);
+});
+return _r0;
+}
+}
+$__defineComponent('ref-mixed-app', RefMixedApp);
+RefMixedApp.prototype.$$__tag = 'ref-mixed-app';

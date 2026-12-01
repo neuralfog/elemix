@@ -1,0 +1,32 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/RefPropField.ts
+---
+import { $__template, $__clone, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+type Props = {
+    input: Ref<HTMLInputElement | undefined>;
+    box: Ref<string>;
+};
+
+const _t0 = $__template('<input class="field" type="text"/><button class="write">Write box</button>');
+
+export class RefPropField extends Component<Props> {
+    write = (): void => {
+        this.props.box.value = 'from child';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+(this.props.input).value = _n1;
+(_n2 as HTMLElement).onclick = (this.write);
+return _r0;
+}
+}
+$__defineComponent('ref-prop-field', RefPropField);
+RefPropField.prototype.$$__tag = 'ref-prop-field';

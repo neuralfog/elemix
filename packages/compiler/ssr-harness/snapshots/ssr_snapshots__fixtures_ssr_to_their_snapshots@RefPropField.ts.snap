@@ -1,0 +1,27 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefPropField.ts
+---
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+type Props = {
+    input: Ref<HTMLInputElement | undefined>;
+    box: Ref<string>;
+};
+
+export class RefPropField extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-prop-field'}><template shadowrootmode="open" shadowrootserializable=""><input class="field" type="text"/><button class="write">Write box</button></template></${this.$$__tag ?? 'ref-prop-field'}>`];
+}
+
+    write = (): void => {
+        this.props.box.value = 'from child';
+    };
+
+    
+}
+$__defineComponent('ref-prop-field', RefPropField);
+RefPropField.prototype.$$__tag = 'ref-prop-field';

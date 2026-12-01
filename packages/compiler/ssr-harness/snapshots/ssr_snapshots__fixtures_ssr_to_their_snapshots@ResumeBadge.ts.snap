@@ -1,0 +1,29 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/ResumeBadge.ts
+---
+import { $__ssrText, $__ssrChild, $__ssrTpl, $__ssrMatch } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './ResumeIcon';
+
+type Props = {
+    kind: 'info' | 'plain';
+    label: string;
+};
+
+export class ResumeBadge extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'resume-badge'}><template shadowrootmode="open" shadowrootserializable=""><span class="icon">`, ($__ssrMatch(this.props.kind, {
+            info: () => $__ssrTpl($__ssrChild('resume-icon', {})),
+            plain: () => $__ssrTpl(`<em class="dot">-</em>`),
+        })), `</span><span class="label">`, $__ssrText(this.props.label), `</span></template></${this.$$__tag ?? 'resume-badge'}>`];
+}
+
+    
+}
+$__defineComponent('resume-badge', ResumeBadge);
+ResumeBadge.prototype.$$__tag = 'resume-badge';
+ResumeBadge.$$__propSafe = true;

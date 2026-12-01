@@ -410,5 +410,41 @@
     {
         "tag": "multi-root-delegation-app",
         "fixture": "MultiRootDelegationApp"
+    },
+    {
+        "tag": "ref-prop-app",
+        "fixture": "RefPropApp"
+    },
+    {
+        "tag": "ref-forward-app",
+        "fixture": "RefForwardApp"
+    },
+    {
+        "tag": "ref-component-app",
+        "fixture": "RefComponentApp"
+    },
+    {
+        "tag": "ref-conditional-app",
+        "fixture": "RefConditionalApp"
+    },
+    {
+        "tag": "ref-list-app",
+        "fixture": "RefListApp"
+    },
+    {
+        "tag": "ref-state-app",
+        "fixture": "RefStateApp"
+    },
+    {
+        "tag": "ref-mixed-app",
+        "fixture": "RefMixedApp"
+    },
+    {
+        "tag": "ref-light-app",
+        "fixture": "RefLightApp"
+    },
+    {
+        "tag": "resume-app",
+        "fixture": "ResumeApp"
     }
 ]

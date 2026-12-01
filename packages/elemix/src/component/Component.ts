@@ -19,6 +19,8 @@ type LifecycleHooks = {
     $$__onDispose?(): void;
 };
 
+type Waiting = { $$__waiting?: Component[] };
+
 const DEFAULT_CLOAK = '[data-cloak],:not(:defined){visibility:hidden}';
 
 let cloakSheet: CSSStyleSheet | undefined;
@@ -88,6 +90,7 @@ export class Component<
     private $$__scopes: Scope | null = null;
     private $$__effectScopes: Scope | null = null;
     private connected = false;
+    public $$__hydrated = false;
     public isMounted = false;
     public internals!: ElementInternals;
 
@@ -140,10 +143,27 @@ export class Component<
 
     connectedCallback(): void {
         if (this.connected) return;
-        this.connected = true;
 
         const root = this.shadowRoot ?? this;
         const hydrating = Boolean(this.$$__hydrate && root.firstChild);
+
+        if (hydrating) {
+            const owner = this.getRootNode();
+            if (owner instanceof ShadowRoot) {
+                const host = owner.host as Element & Waiting;
+                if (
+                    host instanceof Component
+                        ? !host.$$__hydrated
+                        : host.localName.includes('-')
+                ) {
+                    if (host.$$__waiting === undefined) host.$$__waiting = [];
+                    host.$$__waiting.push(this);
+                    return;
+                }
+            }
+        }
+
+        this.connected = true;
 
         $__untrack(() => {
             if (!hydrating) cloak();
@@ -164,6 +184,15 @@ export class Component<
                 const frag = collect(() => view.call(this));
                 this.$$__scopes = takeScopes();
                 root.appendChild(frag);
+            }
+
+            this.$$__hydrated = true;
+            const waiting = (this as Waiting).$$__waiting;
+            if (waiting !== undefined) {
+                (this as Waiting).$$__waiting = undefined;
+                for (const child of waiting) {
+                    if (child.isConnected) child.connectedCallback();
+                }
             }
 
             if (this.$$__effects) {

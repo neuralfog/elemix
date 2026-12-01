@@ -1,0 +1,74 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefListApp.ts
+---
+import { $__ssrText, $__ssrTpl, $__ssrRepeat } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+type Item = {
+    id: string;
+    label: string;
+};
+
+type State = {
+    items: Item[];
+    probe: string;
+};
+
+export class RefListApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-list-app'}><template shadowrootmode="open" shadowrootserializable=""><ul>`, ($__ssrRepeat(
+                this.state.items,
+                (item) => $__ssrTpl(`<li>`, $__ssrText(item.label), `</li>`),
+                (item) => item.id,
+            )), `</ul><button class="reverse">Reverse</button><button class="add">Add</button><button class="remove">Remove first</button><button class="probe">Probe</button><div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-list-app'}>`];
+}
+
+    rows: Record<string, Ref<HTMLLIElement | undefined>> = {
+        a: ref<HTMLLIElement>(),
+        b: ref<HTMLLIElement>(),
+        c: ref<HTMLLIElement>(),
+        d: ref<HTMLLIElement>(),
+    };
+
+    state = $__state<State>({
+        items: [
+            { id: 'a', label: 'Alpha' },
+            { id: 'b', label: 'Beta' },
+            { id: 'c', label: 'Gamma' },
+        ],
+        probe: '',
+    });
+
+    reverse = (): void => {
+        this.state.items = [...this.state.items].reverse();
+    };
+
+    add = (): void => {
+        this.state.items = [...this.state.items, { id: 'd', label: 'Delta' }];
+    };
+
+    removeFirst = (): void => {
+        this.state.items = this.state.items.slice(1);
+    };
+
+    probe = (): void => {
+        const live = [...(this.shadowRoot ?? this).querySelectorAll('li')];
+        this.state.probe = Object.entries(this.rows)
+            .map(([id, r]) => {
+                const el = r.value;
+                if (!el) return `${id}=none`;
+                const at = live.indexOf(el);
+                return `${id}=${el.textContent}@${at}:${el.isConnected}`;
+            })
+            .join(' ');
+    };
+
+    
+}
+$__defineComponent('ref-list-app', RefListApp);
+RefListApp.prototype.$$__tag = 'ref-list-app';
+RefListApp.$$__propSafe = true;

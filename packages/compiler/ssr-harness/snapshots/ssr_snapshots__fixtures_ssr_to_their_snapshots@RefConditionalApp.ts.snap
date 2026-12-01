@@ -1,0 +1,44 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefConditionalApp.ts
+---
+import { $__ssrText, $__ssrTpl } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+type State = {
+    show: boolean;
+    probe: string;
+};
+
+export class RefConditionalApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-conditional-app'}><template shadowrootmode="open" shadowrootserializable=""><button class="toggle">Toggle</button><button class="mark">Mark</button><button class="probe">Probe</button> `, (this.state.show ? $__ssrTpl(`<input class="cond" type="text"/>`) : ''), ` <div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-conditional-app'}>`];
+}
+
+    field = ref<HTMLInputElement>();
+
+    state = $__state<State>({ show: true, probe: '' });
+
+    toggle = (): void => {
+        this.state.show = !this.state.show;
+    };
+
+    mark = (): void => {
+        this.field.value?.setAttribute('data-marked', 'yes');
+    };
+
+    probe = (): void => {
+        const el = this.field.value;
+        const live = (this.shadowRoot ?? this).querySelector('.cond');
+        this.state.probe = el
+            ? `${el.isConnected}:${el === live}:${el.getAttribute('data-marked') ?? 'fresh'}`
+            : 'none';
+    };
+
+    
+}
+$__defineComponent('ref-conditional-app', RefConditionalApp);
+RefConditionalApp.prototype.$$__tag = 'ref-conditional-app';
+RefConditionalApp.$$__propSafe = true;

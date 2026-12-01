@@ -1,0 +1,45 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefPropApp.ts
+---
+import { $__ssrText, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+import './RefPropField';
+
+type State = {
+    read: string;
+    boxed: string;
+};
+
+export class RefPropApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-prop-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('ref-prop-field', {input: (this.input), box: (this.box)}), `<button class="focus">Focus</button><button class="read">Read</button><button class="read-box">Read box</button><div class="out">`, $__ssrText(this.state.read), `</div><div class="boxed">`, $__ssrText(this.state.boxed), `</div></template></${this.$$__tag ?? 'ref-prop-app'}>`];
+}
+
+    input = ref<HTMLInputElement>();
+
+    box = ref('start');
+
+    state = $__state<State>({ read: '', boxed: '' });
+
+    focusField = (): void => {
+        this.input.value?.focus();
+    };
+
+    readField = (): void => {
+        const el = this.input.value;
+        this.state.read = el ? `${el.tagName}.${el.className}` : 'none';
+    };
+
+    readBox = (): void => {
+        this.state.boxed = this.box.value;
+    };
+
+    
+}
+$__defineComponent('ref-prop-app', RefPropApp);
+RefPropApp.prototype.$$__tag = 'ref-prop-app';
+RefPropApp.$$__propSafe = true;

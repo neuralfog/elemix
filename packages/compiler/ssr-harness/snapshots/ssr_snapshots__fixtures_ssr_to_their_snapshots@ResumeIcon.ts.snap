@@ -1,0 +1,18 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/ResumeIcon.ts
+---
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class ResumeIcon extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'resume-icon'}><template shadowrootmode="open" shadowrootserializable=""><b class="glyph">i</b></template></${this.$$__tag ?? 'resume-icon'}>`];
+}
+
+    
+}
+$__defineComponent('resume-icon', ResumeIcon);
+ResumeIcon.prototype.$$__tag = 'resume-icon';
+ResumeIcon.$$__propSafe = true;

@@ -1,0 +1,37 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefComponentChild.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+};
+
+type State = {
+    count: number;
+};
+
+export class RefComponentChild extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-component-child'}><template shadowrootmode="open" shadowrootserializable=""><span class="label">`, $__ssrText(this.props.label), `</span><span class="count">`, $__ssrText(this.state.count), `</span></template></${this.$$__tag ?? 'ref-component-child'}>`];
+}
+
+    state = $__state<State>({ count: 0 });
+
+    bump = (): void => {
+        this.state.count++;
+    };
+
+    reset = (): void => {
+        this.state.count = 0;
+    };
+
+    
+}
+$__defineComponent('ref-component-child', RefComponentChild);
+RefComponentChild.prototype.$$__tag = 'ref-component-child';
+RefComponentChild.$$__propSafe = true;

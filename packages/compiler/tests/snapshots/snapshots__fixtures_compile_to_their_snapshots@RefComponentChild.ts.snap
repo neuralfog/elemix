@@ -1,0 +1,45 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/RefComponentChild.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+};
+
+type State = {
+    count: number;
+};
+
+const _t0 = $__template('<span class="label"> </span><span class="count"> </span>');
+
+export class RefComponentChild extends Component<Props> {
+    state = $__state<State>({ count: 0 });
+
+    bump = (): void => {
+        this.state.count++;
+    };
+
+    reset = (): void => {
+        this.state.count = 0;
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.firstChild!;
+const _n3 = _n1.nextSibling!.firstChild!;
+$__effect(() => {
+$__setText(_n2, this.props.label);
+});
+$__effect(() => {
+$__setText(_n3, this.state.count);
+});
+return _r0;
+}
+}
+$__defineComponent('ref-component-child', RefComponentChild);
+RefComponentChild.prototype.$$__tag = 'ref-component-child';

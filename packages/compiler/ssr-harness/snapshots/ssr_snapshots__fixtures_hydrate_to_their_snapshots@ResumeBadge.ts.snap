@@ -1,0 +1,68 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/ResumeBadge.ts
+---
+import { $__bounds, $__seat, $__resume, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+const _h0 = $__templateEl('<em class="dot">-</em>');
+const _h1 = $__templateEl('<resume-icon></resume-icon>');
+
+import { Component } from '@neuralfog/elemix';
+
+import './ResumeIcon';
+
+type Props = {
+    kind: 'info' | 'plain';
+    label: string;
+};
+
+const _t0 = $__template('<span class="icon"><!----></span><span class="label"> </span>');
+const _t1 = $__templateEl('<em class="dot">-</em>');
+const _t2 = $__templateEl('<resume-icon></resume-icon>');
+
+export class ResumeBadge extends Component<Props> {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _b1 = $__bounds(_n0, 0, 0);
+const _n2 = _n0.nextSibling!;
+const _n3 = $__text(_n2);
+$__effect(() => {
+$__setText(_n3, this.props.label);
+});
+const _s4 = $__seat(_n0, _b1[0], _b1[1]);
+$__child(_s4[0], $__resume(_s4[1], (_r5) => (this.props.kind === 'info' ? (() => {
+
+return _r5;
+})() : this.props.kind === 'plain' ? (() => {
+
+return _r5;
+})() : ''), () => (this.props.kind === 'info' ? (() => {
+const _r7 = $__cloneEl(_h1);
+return _r7;
+})() : this.props.kind === 'plain' ? (() => {
+const _r6 = $__cloneEl(_h0);
+return _r6;
+})() : '')));
+}
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.firstChild!;
+const _n3 = _n1.nextSibling!.firstChild!;
+$__child(_n2, () => (this.props.kind === 'info' ? (() => {
+const _r5 = $__cloneEl(_t2);
+return _r5;
+})() : this.props.kind === 'plain' ? (() => {
+const _r4 = $__cloneEl(_t1);
+return _r4;
+})() : ''));
+$__effect(() => {
+$__setText(_n3, this.props.label);
+});
+return _r0;
+}
+}
+$__defineComponent('resume-badge', ResumeBadge);
+ResumeBadge.prototype.$$__tag = 'resume-badge';

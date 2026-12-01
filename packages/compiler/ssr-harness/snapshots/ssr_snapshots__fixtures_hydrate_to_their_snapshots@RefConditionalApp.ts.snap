@@ -1,0 +1,86 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/RefConditionalApp.ts
+---
+import { $__bounds, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+const _h0 = $__templateEl('<input class="cond" type="text"/>');
+
+import { Component, ref } from '@neuralfog/elemix';
+
+type State = {
+    show: boolean;
+    probe: string;
+};
+
+const _t0 = $__template('<button class="toggle">Toggle</button><button class="mark">Mark</button><button class="probe">Probe</button> <!----> <div class="out"> </div>');
+const _t1 = $__templateEl('<input class="cond" type="text"/>');
+
+export class RefConditionalApp extends Component {
+$$__hydrate(root: Node): void {
+const _b0 = $__bounds(root, 4, 2);
+const _a1 = $__reanchor(root, _b0[0], _b0[1]);
+const _n2 = root.firstChild!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _n6 = $__text(_n5);
+(_n2 as HTMLElement).onclick = (this.toggle);
+(_n3 as HTMLElement).onclick = (this.mark);
+(_n4 as HTMLElement).onclick = (this.probe);
+$__effect(() => {
+$__setText(_n6, this.state.probe);
+});
+$__fresh(() => {
+$__child(_a1, () => (this.state.show ? (() => {
+const _r7 = $__cloneEl(_h0);
+(this.field).value = _r7;
+return _r7;
+})() : ''));
+});
+}
+
+    field = ref<HTMLInputElement>();
+
+    state = $__state<State>({ show: true, probe: '' });
+
+    toggle = (): void => {
+        this.state.show = !this.state.show;
+    };
+
+    mark = (): void => {
+        this.field.value?.setAttribute('data-marked', 'yes');
+    };
+
+    probe = (): void => {
+        const el = this.field.value;
+        const live = (this.shadowRoot ?? this).querySelector('.cond');
+        this.state.probe = el
+            ? `${el.isConnected}:${el === live}:${el.getAttribute('data-marked') ?? 'fresh'}`
+            : 'none';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n3.nextSibling!.nextSibling!;
+const _n5 = _n4.nextSibling!.nextSibling!.firstChild!;
+(_n1 as HTMLElement).onclick = (this.toggle);
+(_n2 as HTMLElement).onclick = (this.mark);
+(_n3 as HTMLElement).onclick = (this.probe);
+$__child(_n4, () => (this.state.show ? (() => {
+const _r6 = $__cloneEl(_t1);
+(this.field).value = _r6;
+return _r6;
+})() : ''));
+$__effect(() => {
+$__setText(_n5, this.state.probe);
+});
+return _r0;
+}
+}
+$__defineComponent('ref-conditional-app', RefConditionalApp);
+RefConditionalApp.prototype.$$__tag = 'ref-conditional-app';

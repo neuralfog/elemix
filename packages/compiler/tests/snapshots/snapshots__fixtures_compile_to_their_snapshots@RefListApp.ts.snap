@@ -1,0 +1,93 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/RefListApp.ts
+---
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__list, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+import type { Ref } from '@neuralfog/elemix/types';
+
+type Item = {
+    id: string;
+    label: string;
+};
+
+type State = {
+    items: Item[];
+    probe: string;
+};
+
+const _t0 = $__template('<ul><!----></ul><button class="reverse">Reverse</button><button class="add">Add</button><button class="remove">Remove first</button><button class="probe">Probe</button><div class="out"> </div>');
+const _t1 = $__templateEl('<li> </li>');
+
+export class RefListApp extends Component {
+    rows: Record<string, Ref<HTMLLIElement | undefined>> = {
+        a: ref<HTMLLIElement>(),
+        b: ref<HTMLLIElement>(),
+        c: ref<HTMLLIElement>(),
+        d: ref<HTMLLIElement>(),
+    };
+
+    state = $__state<State>({
+        items: [
+            { id: 'a', label: 'Alpha' },
+            { id: 'b', label: 'Beta' },
+            { id: 'c', label: 'Gamma' },
+        ],
+        probe: '',
+    });
+
+    reverse = (): void => {
+        this.state.items = [...this.state.items].reverse();
+    };
+
+    add = (): void => {
+        this.state.items = [...this.state.items, { id: 'd', label: 'Delta' }];
+    };
+
+    removeFirst = (): void => {
+        this.state.items = this.state.items.slice(1);
+    };
+
+    probe = (): void => {
+        const live = [...(this.shadowRoot ?? this).querySelectorAll('li')];
+        this.state.probe = Object.entries(this.rows)
+            .map(([id, r]) => {
+                const el = r.value;
+                if (!el) return `${id}=none`;
+                const at = live.indexOf(el);
+                return `${id}=${el.textContent}@${at}:${el.isConnected}`;
+            })
+            .join(' ');
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.firstChild!;
+const _n3 = _n1.nextSibling!;
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!;
+const _n6 = _n5.nextSibling!;
+const _n7 = _n6.nextSibling!.firstChild!;
+$__list(_n2, () => (this.state.items), (item) => item.id, (item) => {
+const _r8 = $__cloneEl(_t1);
+const _n9 = _r8.firstChild!;
+(this.rows[item.id]).value = _r8;
+$__effect(() => {
+$__setText(_n9, item.label);
+});
+return _r8;
+});
+(_n3 as HTMLElement).onclick = (this.reverse);
+(_n4 as HTMLElement).onclick = (this.add);
+(_n5 as HTMLElement).onclick = (this.removeFirst);
+(_n6 as HTMLElement).onclick = (this.probe);
+$__effect(() => {
+$__setText(_n7, this.state.probe);
+});
+return _r0;
+}
+}
+$__defineComponent('ref-list-app', RefListApp);
+RefListApp.prototype.$$__tag = 'ref-list-app';

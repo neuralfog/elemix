@@ -1,0 +1,31 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/ResumeApp.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './ResumeBadge';
+
+type State = {
+    kind: 'info' | 'plain';
+};
+
+export class ResumeApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'resume-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('resume-badge', {kind: (this.state.kind), label: ('Heads up')}), $__ssrChild('resume-badge', {kind: ('info'), label: ('Static')}), `<button class="flip">Flip</button></template></${this.$$__tag ?? 'resume-app'}>`];
+}
+
+    state = $__state<State>({ kind: 'info' });
+
+    flip = (): void => {
+        this.state.kind = this.state.kind === 'info' ? 'plain' : 'info';
+    };
+
+    
+}
+$__defineComponent('resume-app', ResumeApp);
+ResumeApp.prototype.$$__tag = 'resume-app';
+ResumeApp.$$__propSafe = true;

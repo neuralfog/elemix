@@ -1,0 +1,54 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefMixedApp.ts
+---
+import { $__ssrText, $__ssrAttr, $__ssrTpl } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+type State = {
+    open: boolean;
+    tone: string;
+    clicks: number;
+    probe: string;
+};
+
+export class RefMixedApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-mixed-app'}><template shadowrootmode="open" shadowrootserializable=""><button class="first"${$__ssrAttr('data-tone', this.state.tone)}>First</button> `, (this.state.open ? $__ssrTpl(`<p class="panel">Open</p>`) : ''), ` <button class="last"${$__ssrAttr('data-tone', this.state.tone)}>Last</button><svg width="10" height="10"><circle cx="5" cy="5" r="4"></circle></svg><button class="probe">Probe</button><div class="clicks">`, $__ssrText(this.state.clicks), `</div><div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-mixed-app'}>`];
+}
+
+    first = ref<HTMLButtonElement>();
+
+    last = ref<HTMLButtonElement>();
+
+    icon = ref<SVGCircleElement>();
+
+    state = $__state<State>({ open: false, tone: 'calm', clicks: 0, probe: '' });
+
+    hit = (): void => {
+        this.state.clicks++;
+    };
+
+    toggle = (): void => {
+        this.state.open = !this.state.open;
+        this.state.tone = this.state.open ? 'loud' : 'calm';
+    };
+
+    probe = (): void => {
+        const f = this.first.value;
+        const l = this.last.value;
+        const c = this.icon.value;
+        this.state.probe = [
+            f ? `${f.className}:${f.dataset.tone}` : 'none',
+            l ? `${l.className}:${l.dataset.tone}` : 'none',
+            c ? `${c.tagName}:${c.namespaceURI === 'http://www.w3.org/2000/svg'}` : 'none',
+        ].join(' ');
+    };
+
+    
+}
+$__defineComponent('ref-mixed-app', RefMixedApp);
+RefMixedApp.prototype.$$__tag = 'ref-mixed-app';
+RefMixedApp.$$__propSafe = true;

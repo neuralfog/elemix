@@ -128,10 +128,18 @@ export const $__bounds = (
     parent: Node,
     before: number,
     after: number,
-): [Node | null, number] => [
-    parent.childNodes[before] ?? null,
-    parent.childNodes.length - before - after,
-];
+): [Node | null, number] => {
+    if (parent.childNodes.length - before - after < 0 && before > 0) {
+        const merged = parent.childNodes[before - 1];
+        if (merged?.nodeType === 3 && (merged as Text).length > 1) {
+            (merged as Text).splitText(Math.ceil((merged as Text).length / 2));
+        }
+    }
+    return [
+        parent.childNodes[before] ?? null,
+        Math.max(0, parent.childNodes.length - before - after),
+    ];
+};
 
 export const $__span = (
     parent: Node,

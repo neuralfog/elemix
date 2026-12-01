@@ -1,0 +1,35 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/RefLightApp.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+type State = {
+    read: string;
+};
+
+export class RefLightApp extends Component {
+    static $$__noShadow = true;
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'ref-light-app'}><input class="light-field" type="text"/><button class="read">Read</button><div class="out">`, $__ssrText(this.state.read), `</div></${this.$$__tag ?? 'ref-light-app'}>`];
+}
+
+    field = ref<HTMLInputElement>();
+
+    state = $__state<State>({ read: '' });
+
+    read = (): void => {
+        const el = this.field.value;
+        this.state.read = el
+            ? `${el.className}:${el.parentElement === this}:${this.shadowRoot === null}`
+            : 'none';
+    };
+
+    
+}
+$__defineComponent('ref-light-app', RefLightApp);
+RefLightApp.prototype.$$__tag = 'ref-light-app';
+RefLightApp.$$__propSafe = true;
