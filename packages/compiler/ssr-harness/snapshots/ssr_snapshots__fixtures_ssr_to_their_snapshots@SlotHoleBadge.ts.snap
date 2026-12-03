@@ -1,0 +1,23 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/SlotHoleBadge.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+};
+
+export class SlotHoleBadge extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'slot-hole-badge'}><template shadowrootmode="open" shadowrootserializable=""><b class="badge">`, $__ssrText(this.props.label), `</b></template></${this.$$__tag ?? 'slot-hole-badge'}>`];
+}
+
+    
+}
+$__defineComponent('slot-hole-badge', SlotHoleBadge);
+SlotHoleBadge.prototype.$$__tag = 'slot-hole-badge';
+SlotHoleBadge.$$__propSafe = true;

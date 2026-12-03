@@ -25,13 +25,13 @@ export class ResumeBadge extends Component<Props> {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
 const _b1 = $__bounds(_n0, 0, 0);
-const _n2 = _n0.nextSibling!;
-const _n3 = $__text(_n2);
+const _s2 = $__seat(_n0, _b1[0], _b1[1]);
+const _n3 = _n0.nextSibling!;
+const _n4 = $__text(_n3);
 $__effect(() => {
-$__setText(_n3, this.props.label);
+$__setText(_n4, this.props.label);
 });
-const _s4 = $__seat(_n0, _b1[0], _b1[1]);
-$__child(_s4[0], $__resume(_s4[1], (_r5) => (this.props.kind === 'info' ? (() => {
+$__child(_s2[0], $__resume(_s2[1], (_r5) => (this.props.kind === 'info' ? (() => {
 
 return _r5;
 })() : this.props.kind === 'plain' ? (() => {

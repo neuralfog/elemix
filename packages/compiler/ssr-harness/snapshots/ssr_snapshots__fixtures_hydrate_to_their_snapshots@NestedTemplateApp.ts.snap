@@ -73,18 +73,18 @@ export class NestedTemplateApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
 const _b1 = $__bounds(_n0, 0, 4);
-const _n2 = _n0.firstChild!.nextSibling!.nextSibling!;
-const _b3 = $__span(_n2, 0, 0);
-const _b4 = $__span(_n2, 1, 1);
-const _a5 = $__reanchor(_n0, _b1[0], _b1[1]);
-const _a6 = $__reanchor(_n2, _b3[0], _b3[1]);
-const _a7 = $__reanchor(_n2, _b4[0], _b4[1]);
-const _n8 = _n2.nextSibling!;
+const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
+const _n3 = _n0.firstChild!.nextSibling!.nextSibling!;
+const _b4 = $__span(_n3, 0, 0);
+const _b5 = $__span(_n3, 1, 1);
+const _a6 = $__reanchor(_n3, _b4[0], _b4[1]);
+const _a7 = $__reanchor(_n3, _b5[0], _b5[1]);
+const _n8 = _n3.nextSibling!;
 const _n9 = _n8.nextSibling!;
 (_n8 as HTMLElement).onclick = (this.changeTitle);
 (_n9 as HTMLElement).onclick = (this.changeTag);
 $__fresh(() => {
-$__child(_a5, () => ((() => {
+$__child(_a2, () => ((() => {
 const _r10 = $__cloneEl(_h0);
 const _n11 = _r10.firstChild!;
 $__effect(() => {

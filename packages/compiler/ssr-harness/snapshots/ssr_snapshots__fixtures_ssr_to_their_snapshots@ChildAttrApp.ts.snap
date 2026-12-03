@@ -1,0 +1,21 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/ChildAttrApp.ts
+---
+import { $__ssrText, $__ssrAttr, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class ChildAttrApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'child-attr-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('nav-link', {label: (this.state.label)}, [`<a${$__ssrAttr('href', this.state.href)}>`, $__ssrText(this.state.label), `</a>`], `${$__ssrAttr('route', this.state.href)}`), `</template></${this.$$__tag ?? 'child-attr-app'}>`];
+}
+
+    state = $__state({ href: '/docs/next', label: 'Next' });
+
+    
+}
+$__defineComponent('child-attr-app', ChildAttrApp);
+ChildAttrApp.prototype.$$__tag = 'child-attr-app';
+ChildAttrApp.$$__propSafe = true;

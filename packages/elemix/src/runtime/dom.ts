@@ -8,7 +8,7 @@ import {
     takeScopes,
     $__untrack,
 } from './reactive';
-import { $__toRaw } from './state';
+import { $__toRaw, $__trackList } from './state';
 
 type Getter<T> = () => T;
 
@@ -345,6 +345,7 @@ export const $__list = <T>(
             });
         }
         const list = items();
+        $__trackList(list);
         const rawList = $__toRaw(list);
         const len = rawList.length;
         const keys: unknown[] = new Array(len);

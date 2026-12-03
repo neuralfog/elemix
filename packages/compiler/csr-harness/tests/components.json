@@ -208,8 +208,16 @@
         "fixture": "SlotCard"
     },
     {
+        "tag": "slot-holes-app",
+        "fixture": "SlotHolesApp"
+    },
+    {
         "tag": "inline-this-app",
         "fixture": "InlineThisApp"
+    },
+    {
+        "tag": "nested-region-app",
+        "fixture": "NestedRegionApp"
     },
     {
         "tag": "status-app",

@@ -52,30 +52,30 @@ const _n0 = root.firstChild!.firstChild!;
 const _b1 = $__span(_n0, 8, 0);
 const _b2 = $__span(_n0, 1, 1);
 const _b3 = $__span(_n0, 1, 2);
-const _n4 = _n0.nextSibling!;
-const _b5 = $__span(_n4, 4, 0);
-const _b6 = $__span(_n4, 1, 1);
-const _n7 = _n4.nextSibling!;
-const _b8 = $__span(_n7, 3, 0);
+const _a4 = $__reanchor(_n0, _b1[0], _b1[1]);
+const _a5 = $__reanchor(_n0, _b2[0], _b2[1]);
+const _a6 = $__reanchor(_n0, _b3[0], _b3[1]);
+const _n7 = _n0.nextSibling!;
+const _b8 = $__span(_n7, 4, 0);
 const _b9 = $__span(_n7, 1, 1);
-const _n10 = _n7.nextSibling!;
-const _b11 = $__bounds(_n10, 3, 0);
-const _n12 = _n10.nextSibling!;
-const _b13 = $__span(_n12, 8, 0);
+const _a10 = $__reanchor(_n7, _b8[0], _b8[1]);
+const _a11 = $__reanchor(_n7, _b9[0], _b9[1]);
+const _n12 = _n7.nextSibling!;
+const _b13 = $__span(_n12, 3, 0);
 const _b14 = $__span(_n12, 1, 1);
-const _n15 = _n12.nextSibling!;
-const _b16 = $__bounds(_n15, 4, 0);
-const _a17 = $__reanchor(_n0, _b1[0], _b1[1]);
-const _a18 = $__reanchor(_n0, _b2[0], _b2[1]);
-const _a19 = $__reanchor(_n0, _b3[0], _b3[1]);
-const _a20 = $__reanchor(_n4, _b5[0], _b5[1]);
-const _a21 = $__reanchor(_n4, _b6[0], _b6[1]);
-const _a22 = $__reanchor(_n7, _b8[0], _b8[1]);
-const _a23 = $__reanchor(_n7, _b9[0], _b9[1]);
-const _a24 = $__reanchor(_n10, _b11[0], _b11[1]);
-const _a25 = $__reanchor(_n12, _b13[0], _b13[1]);
-const _a26 = $__reanchor(_n12, _b14[0], _b14[1]);
-const _a27 = $__reanchor(_n15, _b16[0], _b16[1]);
+const _a15 = $__reanchor(_n12, _b13[0], _b13[1]);
+const _a16 = $__reanchor(_n12, _b14[0], _b14[1]);
+const _n17 = _n12.nextSibling!;
+const _b18 = $__bounds(_n17, 3, 0);
+const _a19 = $__reanchor(_n17, _b18[0], _b18[1]);
+const _n20 = _n17.nextSibling!;
+const _b21 = $__span(_n20, 8, 0);
+const _b22 = $__span(_n20, 1, 1);
+const _a23 = $__reanchor(_n20, _b21[0], _b21[1]);
+const _a24 = $__reanchor(_n20, _b22[0], _b22[1]);
+const _n25 = _n20.nextSibling!;
+const _b26 = $__bounds(_n25, 4, 0);
+const _a27 = $__reanchor(_n25, _b26[0], _b26[1]);
 const _n28 = _n0.firstChild!.nextSibling!.firstChild!.nextSibling!;
 const _n29 = _n0.firstChild!.nextSibling!.nextSibling!.firstChild!.nextSibling!;
 const _n30 = _n0.firstChild!.nextSibling!.nextSibling!.nextSibling!.firstChild!.nextSibling!;
@@ -83,18 +83,18 @@ const _n31 = _n0.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!
 const _n32 = _n0.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
 const _n33 = _n32.nextSibling!;
 const _n34 = $__text(_n33);
-const _n35 = _n4.firstChild!.nextSibling!.firstChild!.nextSibling!;
-const _n36 = _n4.firstChild!.nextSibling!.nextSibling!;
-const _n37 = _n7.firstChild!.nextSibling!;
-const _n38 = _n10.firstChild!.nextSibling!;
-const _n39 = _n12.firstChild!.nextSibling!.firstChild!.nextSibling!;
-const _n40 = _n12.firstChild!.nextSibling!.nextSibling!.firstChild!.nextSibling!;
-const _n41 = _n12.firstChild!.nextSibling!.nextSibling!.nextSibling!;
+const _n35 = _n7.firstChild!.nextSibling!.firstChild!.nextSibling!;
+const _n36 = _n7.firstChild!.nextSibling!.nextSibling!;
+const _n37 = _n12.firstChild!.nextSibling!;
+const _n38 = _n17.firstChild!.nextSibling!;
+const _n39 = _n20.firstChild!.nextSibling!.firstChild!.nextSibling!;
+const _n40 = _n20.firstChild!.nextSibling!.nextSibling!.firstChild!.nextSibling!;
+const _n41 = _n20.firstChild!.nextSibling!.nextSibling!.nextSibling!;
 const _n42 = _n41.nextSibling!;
 const _n43 = _n42.nextSibling!;
 const _n44 = _n43.nextSibling!;
 const _n45 = $__text(_n44);
-const _n46 = _n15.firstChild!.nextSibling!;
+const _n46 = _n25.firstChild!.nextSibling!;
 const _n47 = _n46.nextSibling!;
 const _n48 = $__text(_n47);
 $__model(_n28 as HTMLInputElement, () => (this.name));
@@ -122,11 +122,11 @@ $__effect(() => {
 $__setText(_n48, (this.stateOf(this.runConflict)));
 });
 $__fresh(() => {
-$__child(_a17, () => (this.create.loading ? (() => {
+$__child(_a4, () => (this.create.loading ? (() => {
 const _r49 = $__cloneEl(_h0);
 return _r49;
 })() : ''));
-$__child(_a18, () => (this.create.data
+$__child(_a5, () => (this.create.data
                         ? (() => {
 const _r50 = $__cloneEl(_h1);
 const _n51 = _r50.firstChild!;
@@ -150,8 +150,8 @@ $__setText(_x56, this.create.data.handle);
 return _r50;
 })()
                         : ''));
-$__child(_a19, () => (this.errors('create', this.create)));
-$__child(_a20, () => (this.fetchUser.data
+$__child(_a6, () => (this.errors('create', this.create)));
+$__child(_a10, () => (this.fetchUser.data
                         ? (() => {
 const _r57 = $__cloneEl(_h2);
 const _n58 = _r57.firstChild!;
@@ -175,8 +175,8 @@ $__setText(_x63, this.fetchUser.data.handle);
 return _r57;
 })()
                         : ''));
-$__child(_a21, () => (this.errors('get', this.fetchUser)));
-$__child(_a22, () => (this.saveUser.data
+$__child(_a11, () => (this.errors('get', this.fetchUser)));
+$__child(_a15, () => (this.saveUser.data
                         ? (() => {
 const _r64 = $__cloneEl(_h3);
 const _n65 = _r64.firstChild!;
@@ -194,8 +194,8 @@ $__setText(_x68, this.saveUser.data.name);
 return _r64;
 })()
                         : ''));
-$__child(_a23, () => (this.errors('update', this.saveUser)));
-$__child(_a24, () => (this.dropUser.data
+$__child(_a16, () => (this.errors('update', this.saveUser)));
+$__child(_a19, () => (this.dropUser.data
                         ? (() => {
 const _r69 = $__cloneEl(_h4);
 const _n70 = _r69.firstChild!;
@@ -213,11 +213,11 @@ $__setText(_x73, this.dropUser.data.name);
 return _r69;
 })()
                         : ''));
-$__child(_a25, () => (this.runEcho.loading ? (() => {
+$__child(_a23, () => (this.runEcho.loading ? (() => {
 const _r74 = $__cloneEl(_h5);
 return _r74;
 })() : ''));
-$__child(_a26, () => (this.runEcho.data
+$__child(_a24, () => (this.runEcho.data
                         ? (() => {
 const _r75 = $__cloneEl(_h6);
 const _n76 = _r75.firstChild!;

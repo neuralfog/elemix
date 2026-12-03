@@ -1,0 +1,26 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/SlotHoleCard.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    heading: string;
+};
+
+const _t0 = $__template('<section class="card"><h2 class="heading"> </h2><header class="header"><slot name="header"></slot></header><div class="body"><slot></slot></div></section>');
+
+export class SlotHoleCard extends Component<Props> {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!.firstChild!;
+$__effect(() => {
+$__setText(_n1, this.props.heading);
+});
+return _r0;
+}
+}
+$__defineComponent('slot-hole-card', SlotHoleCard);
+SlotHoleCard.prototype.$$__tag = 'slot-hole-card';

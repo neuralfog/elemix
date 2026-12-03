@@ -190,16 +190,18 @@ export const $__seat = (
     first: Node | null,
     count: number,
 ): [Comment, Node | null] => {
-    let last: Node | null = null;
-    let n = first;
-    for (let i = 0; i < count && n; i++) {
-        last = n;
-        n = n.nextSibling;
-    }
-    const after = count > 0 ? (last ? last.nextSibling : null) : first;
     const anchor = document.createComment('');
-    parent.insertBefore(anchor, after);
-    return [anchor, count > 0 ? first : null];
+    parent.insertBefore(anchor, first);
+    let server: Node | null = null;
+    let n = anchor.nextSibling;
+    while (count-- > 0 && n) {
+        const next = n.nextSibling;
+        const marker = n.nodeType === 8 && (n as Comment).data === '$';
+        if (!marker && server === null) server = n;
+        parent.removeChild(n);
+        n = next;
+    }
+    return [anchor, server];
 };
 
 export const $__resume = <T>(

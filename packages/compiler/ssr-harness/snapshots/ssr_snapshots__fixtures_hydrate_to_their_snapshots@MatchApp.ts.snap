@@ -82,23 +82,23 @@ const _t6 = $__templateEl('<span class="mode">compact</span>');
 
 export class MatchApp extends Component {
 $$__hydrate(root: Node): void {
-const _n0 = root.firstChild!.nextSibling!;
-const _b1 = $__bounds(_n0, 0, 0);
-const _b2 = $__bounds(root, 4, 0);
-const _a3 = $__reanchor(_n0, _b1[0], _b1[1]);
-const _a4 = $__reanchor(root, _b2[0], _b2[1]);
+const _b0 = $__bounds(root, 4, 0);
+const _a1 = $__reanchor(root, _b0[0], _b0[1]);
+const _n2 = root.firstChild!.nextSibling!;
+const _b3 = $__bounds(_n2, 0, 0);
+const _a4 = $__reanchor(_n2, _b3[0], _b3[1]);
 const _n5 = root.firstChild!.firstChild!;
 const _n6 = _n5.nextSibling!;
 const _n7 = _n6.nextSibling!;
 const _n8 = _n7.nextSibling!;
-const _n9 = _n0.nextSibling!;
+const _n9 = _n2.nextSibling!;
 (_n5 as HTMLElement).onclick = (this.idle);
 (_n6 as HTMLElement).onclick = (this.loading);
 (_n7 as HTMLElement).onclick = (this.ready);
 (_n8 as HTMLElement).onclick = (this.failed);
 (_n9 as HTMLElement).onclick = (this.toggleMode);
 $__fresh(() => {
-$__child(_a3, () => ((this.state.load)['kind'] === 'idle' ? (() =>
+$__child(_a4, () => ((this.state.load)['kind'] === 'idle' ? (() =>
                     (() => {
 const _r19 = $__cloneEl(_h3);
 return _r19;
@@ -132,7 +132,7 @@ $__setText(_x12, m.error);
 });
 return _r10;
 })())(this.state.load) : ''));
-$__child(_a4, () => (this.state.mode === 'compact' ? (() => {
+$__child(_a1, () => (this.state.mode === 'compact' ? (() => {
 const _r21 = $__cloneEl(_h5);
 return _r21;
 })() : this.state.mode === 'full' ? (() => {

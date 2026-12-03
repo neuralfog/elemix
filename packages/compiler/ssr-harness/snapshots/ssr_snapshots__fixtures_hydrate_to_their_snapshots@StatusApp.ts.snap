@@ -104,16 +104,16 @@ const _t5 = $__templateEl('<pre class="log">status = <!----></pre>');
 
 export class StatusApp extends Component {
 $$__hydrate(root: Node): void {
-const _n0 = root.firstChild!.nextSibling!;
-const _b1 = $__bounds(_n0, 0, 0);
-const _b2 = $__bounds(root, 4, 0);
-const _a3 = $__reanchor(_n0, _b1[0], _b1[1]);
-const _a4 = $__reanchor(root, _b2[0], _b2[1]);
+const _b0 = $__bounds(root, 4, 0);
+const _a1 = $__reanchor(root, _b0[0], _b0[1]);
+const _n2 = root.firstChild!.nextSibling!;
+const _b3 = $__bounds(_n2, 0, 0);
+const _a4 = $__reanchor(_n2, _b3[0], _b3[1]);
 const _n5 = root.firstChild!.firstChild!;
 const _n6 = _n5.nextSibling!;
 const _n7 = _n6.nextSibling!;
 const _n8 = _n7.nextSibling!;
-const _n9 = _n0.nextSibling!;
+const _n9 = _n2.nextSibling!;
 const _d10 = $__dynLens(_n9);
 const _v11 = $__splitRun(_n9.firstChild as Text, [0], _d10);
 (_n5 as HTMLElement).onclick = (() => this.set('idle'));
@@ -125,7 +125,7 @@ $__effect(() => {
 $__setText(_v11[0], (this.state.showLog ? 'Hide' : 'Show'));
 });
 $__fresh(() => {
-$__child(_a3, () => (this.state.status === 'loading' ? (() => {
+$__child(_a4, () => (this.state.status === 'loading' ? (() => {
 const _r15 = $__cloneEl(_h3);
 return _r15;
 })() : this.state.status === 'ready' ? (() => {
@@ -138,7 +138,7 @@ return _r13;
 const _r12 = $__cloneEl(_h0);
 return _r12;
 })() : ''));
-$__child(_a4, () => (this.state.showLog ? (() => {
+$__child(_a1, () => (this.state.showLog ? (() => {
 const _r16 = $__cloneEl(_h4);
 const _n17 = _r16.firstChild!.nextSibling!;
 const _x18 = document.createTextNode('');

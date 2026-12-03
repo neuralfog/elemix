@@ -1,0 +1,68 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/NestedRegionApp.ts
+---
+import { $__ssrText, $__ssrAttr, $__ssrChild, $__ssrTpl, $__ssrRepeat, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './SlotHoleBadge';
+
+export class NestedRegionApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'nested-region-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap"><b class="lead">`, $__ssrText(this.count), `</b> `, ($__ssrWhen(this.show, () => $__ssrTpl(`<p class="plain">plain</p>`))), `<!--$--> `, ($__ssrWhen(
+                this.show,
+                () => $__ssrTpl($__ssrChild('slot-hole-badge', {label: (`seat ${this.count}`)}, undefined, ` class="seated"`)),
+            )), `<!--$--> <ul class="list">`, ($__ssrRepeat(
+                    this.items,
+                    (item) => $__ssrTpl(`<li>`, $__ssrText(item), `</li>`),
+                    (item) => item,
+                )), `</ul><span class="tail"${$__ssrAttr('data-count', this.count)}>`, $__ssrText(this.count), `</span><button class="inc">inc</button><button class="toggle">toggle</button><button class="push">push</button></div></template></${this.$$__tag ?? 'nested-region-app'}>`];
+}
+
+    #__count = $__state(0);
+    #__count_dep = $__dep();
+    get count() {
+        $__track(this.#__count_dep);
+        return this.#__count;
+    }
+    set count(value) {
+        const next = $__state(value);
+        if (this.#__count === next) return;
+        this.#__count = next;
+        $__trigger(this.#__count_dep);
+    }
+
+    #__show = $__state(true);
+    #__show_dep = $__dep();
+    get show() {
+        $__track(this.#__show_dep);
+        return this.#__show;
+    }
+    set show(value) {
+        const next = $__state(value);
+        if (this.#__show === next) return;
+        this.#__show = next;
+        $__trigger(this.#__show_dep);
+    }
+
+    items = $__state(['one', 'two']);
+
+    inc = (): void => {
+        this.count++;
+    };
+
+    toggle = (): void => {
+        this.show = !this.show;
+    };
+
+    push = (): void => {
+        this.items.push(`item-${this.items.length + 1}`);
+    };
+
+    
+}
+$__defineComponent('nested-region-app', NestedRegionApp);
+NestedRegionApp.prototype.$$__tag = 'nested-region-app';
+NestedRegionApp.$$__propSafe = true;

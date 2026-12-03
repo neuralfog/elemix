@@ -715,7 +715,7 @@ fn serialize_ssr(children: &[Child], r: &mut Rope, counter: &mut usize, hydratab
                 }
                 let mut slot = Rope::new();
                 serialize_ssr(&el.children, &mut slot, counter, hydratable);
-                let attrs = esc_tpl(&el.static_attrs);
+                let attrs = format!("{}{}", esc_tpl(&el.static_attrs), attr_holes_str(el));
                 let names = collect_slot_names(&el.children);
                 r.content(emit_child(&el.tag, &props, &slot.chunks, &attrs, &names));
             }
@@ -844,7 +844,7 @@ fn serialize_element(el: &El, r: &mut Rope, counter: &mut usize, hydratable: boo
 fn attr_holes_str(el: &El) -> String {
     let mut out = String::new();
     for (name, expr, _) in &el.attr_holes {
-        if name == "~model" {
+        if name == "~model" && !el.tag.contains('-') {
             out.push_str(&format!("${{$__ssrAttr('value', ({expr}).value)}}"));
             continue;
         }
@@ -902,6 +902,7 @@ fn ssr_body(statics: &[String], holes: &[String], hydratable: bool) -> Vec<Chunk
     r.chunks
 }
 
+#[derive(Clone)]
 pub struct StructHole {
     pub parent: NodePath,
     pub before: usize,
@@ -966,7 +967,7 @@ fn collect_struct(children: &[Child], path: &NodePath, out: &mut Vec<StructHole>
                     list: expr.trim_start().starts_with("repeat("),
                 });
             }
-            Child::Elem(el) if !el.tag.contains('-') => {
+            Child::Elem(el) => {
                 let mut child_path = path.clone();
                 child_path.push(Step::Child(idx));
                 collect_struct(&el.children, &child_path, out);

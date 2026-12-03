@@ -46,6 +46,12 @@ export const $__depOf = (obj: object, key: PropertyKey): Dep => {
     return depFor((t as object) ?? obj, key);
 };
 
+export const $__trackList = (list: unknown): void => {
+    if ($__activeScope === null || list == null) return;
+    const raw = (list as Record<PropertyKey, unknown>)[RAW];
+    if (Array.isArray(raw)) $__track(depFor(raw, ARRAY));
+};
+
 export const $__toRaw = <T>(obj: T): T => {
     const t =
         obj == null ? undefined : (obj as Record<PropertyKey, unknown>)[RAW];

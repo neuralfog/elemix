@@ -173,39 +173,46 @@ fn hydrate_bind(
 
     let all_holes = structural_holes(statics, holes);
     let region_meta = region_meta(&all_holes);
-    let mut prepared: Vec<(String, String, StructHole, bool)> = Vec::new();
-    for (i, sh) in all_holes.into_iter().enumerate() {
-        let parent = grab(
-            ctx,
-            emitter,
-            root,
-            &adj(&sh.parent),
-            &mut grabbed,
-            &mut lines,
-        );
-        let bounds = ctx.var("b");
-        let (multi, ordinal, lead) = region_meta[i];
-        if multi {
-            lines.push(emitter.span(&bounds, &parent, lead, ordinal));
-        } else {
-            lines.push(emitter.bounds(&bounds, &parent, sh.before, sh.after));
+    let mut groups: Vec<(NodePath, Vec<usize>)> = Vec::new();
+    for (i, sh) in all_holes.iter().enumerate() {
+        match groups.iter_mut().find(|(p, _)| *p == sh.parent) {
+            Some(g) => g.1.push(i),
+            None => groups.push((sh.parent.clone(), vec![i])),
         }
-        let resumable = !sh.list
-            && !sh.expr.contains("repeat(")
-            && branch_has_component(&sh.expr)
-            && branches_single_root(&sh.expr);
-        prepared.push((parent, bounds, sh, resumable));
     }
+    groups.sort_by_key(|(p, _)| p.len());
 
-    let mut seated: Vec<(String, String, StructHole)> = Vec::new();
-    let mut mounts: Vec<(String, StructHole)> = Vec::new();
-    for (parent, bounds, sh, resumable) in prepared {
-        if resumable {
-            seated.push((parent, bounds, sh));
-        } else {
-            let anchor = ctx.var("a");
-            lines.push(emitter.reanchor(&anchor, &parent, &bounds));
-            mounts.push((anchor, sh));
+    let mut seated: Vec<Option<(String, StructHole)>> = vec![None; all_holes.len()];
+    let mut mounts: Vec<Option<(String, StructHole)>> = vec![None; all_holes.len()];
+    for (path, idxs) in groups {
+        let parent = grab(ctx, emitter, root, &adj(&path), &mut grabbed, &mut lines);
+        let mut bounds: Vec<String> = Vec::with_capacity(idxs.len());
+        for &i in &idxs {
+            let sh = &all_holes[i];
+            let var = ctx.var("b");
+            let (multi, ordinal, lead) = region_meta[i];
+            if multi {
+                lines.push(emitter.span(&var, &parent, lead, ordinal));
+            } else {
+                lines.push(emitter.bounds(&var, &parent, sh.before, sh.after));
+            }
+            bounds.push(var);
+        }
+        for (&i, b) in idxs.iter().zip(&bounds) {
+            let sh = &all_holes[i];
+            let resumable = !sh.list
+                && !sh.expr.contains("repeat(")
+                && branch_has_component(&sh.expr)
+                && branches_single_root(&sh.expr);
+            if resumable {
+                let seat = ctx.var("s");
+                lines.push(emitter.seat(&seat, &parent, b));
+                seated[i] = Some((seat, sh.clone()));
+            } else {
+                let anchor = ctx.var("a");
+                lines.push(emitter.reanchor(&anchor, &parent, b));
+                mounts[i] = Some((anchor, sh.clone()));
+            }
         }
     }
 
@@ -323,9 +330,7 @@ fn hydrate_bind(
 
     emit_effects(&group, &reactive_hoist, &mut lines, emitter);
 
-    for (parent, bounds, sh) in seated {
-        let seat = ctx.var("s");
-        lines.push(emitter.seat(&seat, &parent, &bounds));
+    for (seat, sh) in seated.into_iter().flatten() {
         let root_var = ctx.var("r");
         let hydrate_getter = child_getter(&sh.expr, ctx, emitter, Some(&root_var));
         let fresh_getter = child_getter(&sh.expr, ctx, emitter, None);
@@ -339,7 +344,7 @@ fn hydrate_bind(
     }
 
     let mut fresh: Vec<String> = Vec::new();
-    for (anchor, sh) in mounts {
+    for (anchor, sh) in mounts.into_iter().flatten() {
         if sh.list {
             fresh.push(lower_list(&sh.expr, &anchor, ctx, emitter));
         } else {

@@ -1,0 +1,184 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/SlotHolesApp.ts
+---
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__list, $__effect, $__setText, $__setAttr, $__setProp, $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './SlotHoleBadge';
+import './SlotHoleCard';
+
+type Tab = 'a' | 'b' | 'c';
+
+const NEXT: Record<Tab, Tab> = { a: 'b', b: 'c', c: 'a' };
+
+const _t0 = $__template('<div class="bar"><button class="inc">inc</button><button class="toggle">toggle</button><button class="next">next</button><button class="push">push</button></div><slot-hole-card><span slot="header" class="named"> </span><p class="text">Count is <!----></p><p class="attr">attr</p><button class="slotted-inc">slotted inc</button> <!----> <!----> <ul class="list"><!----></ul> <!----> <slot-hole-badge class="prop-badge"></slot-hole-badge> <!----> <slot-hole-card class="inner"><!----></slot-hole-card></slot-hole-card>');
+const _t1 = $__templateEl('<p class="when">shown</p>');
+const _t2 = $__templateEl('<p class="when-else">hidden</p>');
+const _t3 = $__templateEl('<p class="tab tab-c">C</p>');
+const _t4 = $__templateEl('<p class="tab tab-b">B</p>');
+const _t5 = $__templateEl('<p class="tab tab-a">A</p>');
+const _t6 = $__templateEl('<li> </li>');
+const _t7 = $__templateEl('<i class="direct"> </i>');
+const _t8 = $__templateEl('<slot-hole-badge class="cond-badge"></slot-hole-badge>');
+const _t9 = $__templateEl('<em class="inner-tab">inner C</em>');
+const _t10 = $__templateEl('<em class="inner-tab">inner B</em>');
+const _t11 = $__templateEl('<em class="inner-tab">inner A</em>');
+
+export class SlotHolesApp extends Component {
+    #__count = $__state(0);
+    #__count_dep = $__dep();
+    get count() {
+        $__track(this.#__count_dep);
+        return this.#__count;
+    }
+    set count(value) {
+        const next = $__state(value);
+        if (this.#__count === next) return;
+        this.#__count = next;
+        $__trigger(this.#__count_dep);
+    }
+
+    #__show = $__state(false);
+    #__show_dep = $__dep();
+    get show() {
+        $__track(this.#__show_dep);
+        return this.#__show;
+    }
+    set show(value) {
+        const next = $__state(value);
+        if (this.#__show === next) return;
+        this.#__show = next;
+        $__trigger(this.#__show_dep);
+    }
+
+    #__tab: Tab = $__state<Tab>('a');
+    #__tab_dep = $__dep();
+    get tab(): Tab {
+        $__track(this.#__tab_dep);
+        return this.#__tab;
+    }
+    set tab(value: Tab) {
+        const next = $__state<Tab>(value);
+        if (this.#__tab === next) return;
+        this.#__tab = next;
+        $__trigger(this.#__tab_dep);
+    }
+
+    items = $__state(['one']);
+
+    inc = (): void => {
+        this.count++;
+    };
+
+    toggle = (): void => {
+        this.show = !this.show;
+    };
+
+    next = (): void => {
+        this.tab = NEXT[this.tab];
+    };
+
+    push = (): void => {
+        this.items.push(`item-${this.items.length + 1}`);
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!.firstChild!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n3.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _n5 = _n1.firstChild!;
+const _n6 = _n5.nextSibling!;
+const _n7 = _n6.nextSibling!;
+const _n8 = _n7.nextSibling!;
+const _n9 = _n1.nextSibling!;
+const _n10 = _n2.firstChild!;
+const _n11 = _n3.firstChild!.nextSibling!;
+const _n12 = _n3.nextSibling!;
+const _n13 = _n12.nextSibling!;
+const _n14 = _n13.nextSibling!.nextSibling!;
+const _n15 = _n14.nextSibling!.nextSibling!;
+const _n16 = _n4.firstChild!;
+const _n17 = _n4.nextSibling!.nextSibling!;
+const _n18 = _n17.nextSibling!.nextSibling!;
+const _n19 = _n18.nextSibling!.nextSibling!;
+const _n20 = _n19.nextSibling!.nextSibling!;
+const _n21 = _n20.firstChild!;
+(_n5 as HTMLElement).onclick = (this.inc);
+(_n6 as HTMLElement).onclick = (this.toggle);
+(_n7 as HTMLElement).onclick = (this.next);
+(_n8 as HTMLElement).onclick = (this.push);
+const _x23 = document.createTextNode('');
+_n11.replaceWith(_x23);
+(_n13 as HTMLElement).onclick = (this.inc);
+$__child(_n14, () => (this.show ? (() => {
+const _r24 = $__cloneEl(_t1);
+return _r24;
+})() : (() => {
+const _r25 = $__cloneEl(_t2);
+return _r25;
+})()));
+$__child(_n15, () => (this.tab === 'a' ? (() => {
+const _r28 = $__cloneEl(_t5);
+return _r28;
+})() : this.tab === 'b' ? (() => {
+const _r27 = $__cloneEl(_t4);
+return _r27;
+})() : this.tab === 'c' ? (() => {
+const _r26 = $__cloneEl(_t3);
+return _r26;
+})() : ''));
+$__list(_n16, () => (this.items), (item) => item, (item) => {
+const _r29 = $__cloneEl(_t6);
+const _n30 = _r29.firstChild!;
+$__effect(() => {
+$__setText(_n30, item);
+});
+return _r29;
+});
+$__list(_n17, () => (this.items), (item) => item, (item) => {
+const _r31 = $__cloneEl(_t7);
+const _n32 = _r31.firstChild!;
+$__effect(() => {
+$__setText(_n32, item);
+});
+return _r31;
+});
+$__child(_n19, () => (this.show ? (() => {
+const _r33 = $__cloneEl(_t8);
+$__effect(() => {
+$__setProp(_r33, 'label', (`cond ${this.count}`));
+});
+return _r33;
+})() : ''));
+$__child(_n21, () => (this.tab === 'a' ? (() => {
+const _r36 = $__cloneEl(_t11);
+return _r36;
+})() : this.tab === 'b' ? (() => {
+const _r35 = $__cloneEl(_t10);
+return _r35;
+})() : this.tab === 'c' ? (() => {
+const _r34 = $__cloneEl(_t9);
+return _r34;
+})() : ''));
+$__setProp(_n20, 'heading', ('Inner'));
+$__effect(() => {
+$__setProp(_n9, 'heading', (`Count ${this.count}`));
+});
+$__effect(() => {
+const _v22 = this.count;
+$__setText(_n10, _v22);
+$__setText(_x23, _v22);
+$__setAttr(_n12, 'data-count', _v22);
+});
+$__effect(() => {
+$__setProp(_n18, 'label', (`badge ${this.count}`));
+});
+return _r0;
+}
+}
+$__defineComponent('slot-holes-app', SlotHolesApp);
+SlotHolesApp.prototype.$$__tag = 'slot-holes-app';
