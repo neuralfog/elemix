@@ -740,8 +740,8 @@ fn child_getter(expr: &str, ctx: &mut Ctx, emitter: &dyn Emitter, hy: Option<&st
     if trimmed.starts_with("when(") {
         let args = split_call_args(expr);
         let cond = args.first().cloned().unwrap_or_default();
-        let body = sub(&arrow_body(args.get(1)), ctx, emitter, true, hy);
-        let els = sub(&arrow_body(args.get(2)), ctx, emitter, true, hy);
+        let body = sub(&branch(args.get(1)), ctx, emitter, true, hy);
+        let els = sub(&branch(args.get(2)), ctx, emitter, true, hy);
         format!("{cond} ? {body} : {els}")
     } else if trimmed.starts_with("choose(") {
         lower_choose(expr, ctx, emitter, hy)
@@ -858,11 +858,19 @@ fn lower_choose(expr: &str, ctx: &mut Ctx, emitter: &dyn Emitter, hy: Option<&st
         return "''".into();
     };
     let inner = strip_brackets(arr);
+    let mut cases = split_commas(&inner);
     let mut chain = String::from("''");
-    for pair in split_commas(&inner).into_iter().rev() {
+    if cases
+        .last()
+        .is_some_and(|c| !c.trim_start().starts_with('['))
+    {
+        let default = cases.pop();
+        chain = sub(&branch(default.as_ref()), ctx, emitter, true, hy);
+    }
+    for pair in cases.into_iter().rev() {
         let parts = split_commas(&strip_brackets(&pair));
         let cond = parts.first().cloned().unwrap_or_default();
-        let body = sub(&arrow_body(parts.get(1)), ctx, emitter, true, hy);
+        let body = sub(&branch(parts.get(1)), ctx, emitter, true, hy);
         chain = format!("{cond} ? {body} : {chain}");
     }
     chain
@@ -890,7 +898,7 @@ fn lower_match(expr: &str, ctx: &mut Ctx, emitter: &dyn Emitter, hy: Option<&str
             let arm = sub(&val, ctx, emitter, true, hy);
             format!("({arm})({value})")
         } else {
-            sub(&arrow_body(Some(&val)), ctx, emitter, true, hy)
+            sub(&branch(Some(&val)), ctx, emitter, true, hy)
         };
         chain = format!("{dispatch} === {rhs} ? {body} : {chain}");
     }
@@ -924,15 +932,8 @@ fn flatten_iife_body(render: &str) -> String {
     render.to_string()
 }
 
-fn arrow_body(factory: Option<&String>) -> String {
-    let Some(f) = factory else {
-        return "''".into();
-    };
-    let t = f.trim();
-    match t.find("=>") {
-        Some(idx) => t[idx + 2..].trim().to_string(),
-        None => format!("({t})()"),
-    }
+fn branch(arm: Option<&String>) -> String {
+    arm.map_or_else(|| "''".into(), |a| a.trim().to_string())
 }
 
 fn substitute_html(expr: &str, ctx: &mut Ctx, emitter: &dyn Emitter, multi_root: bool) -> String {

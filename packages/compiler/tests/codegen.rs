@@ -241,10 +241,7 @@ fn ternary_with_empty_branch_is_preserved() {
 
 #[test]
 fn when_lowers_to_child_without_a_double_iife() {
-    let out = gen(
-        &["<div>", "</div>"],
-        &["when(this.show, () => tpl`<a></a>`)"],
-    );
+    let out = gen(&["<div>", "</div>"], &["when(this.show, tpl`<a></a>`)"]);
     assert!(out.contains("$__child(_n1, () => (this.show ? (() => {"));
     assert!(out.contains(": ''));"));
     assert!(!out.contains("(() => (() =>"));
@@ -269,7 +266,7 @@ fn repeat_in_a_ternary_becomes_list_plus_child() {
 fn choose_lowers_to_a_ternary_chain() {
     let out = gen(
         &["<div>", "</div>"],
-        &["choose([[a, () => tpl`<x></x>`], [true, () => tpl`<y></y>`]])"],
+        &["choose([[a, tpl`<x></x>`], [true, tpl`<y></y>`]])"],
     );
     assert!(out.contains("$__child(_n1, () => (a ? (() => {"));
     assert!(out.contains("true ? (() => {"));
@@ -278,10 +275,21 @@ fn choose_lowers_to_a_ternary_chain() {
 }
 
 #[test]
+fn choose_takes_a_bare_template_as_the_default() {
+    let out = gen(
+        &["<div>", "</div>"],
+        &["choose([[a, tpl`<x></x>`], tpl`<y></y>`])"],
+    );
+    assert!(out.contains("$__child(_n1, () => (a ? (() => {"));
+    assert!(out.contains("})() : (() => {"));
+    assert!(!out.contains(": ''"));
+}
+
+#[test]
 fn match_form1_lowers_to_an_equality_chain() {
     let out = gen(
         &["<div>", "</div>"],
-        &["match(this.s, { idle: () => tpl`<x></x>`, busy: () => tpl`<y></y>` })"],
+        &["match(this.s, { idle: tpl`<x></x>`, busy: tpl`<y></y>` })"],
     );
     assert!(out.contains("$__child(_n1, () => (this.s === 'idle' ? (() => {"));
     assert!(out.contains("this.s === 'busy' ? (() => {"));
@@ -292,7 +300,7 @@ fn match_form1_lowers_to_an_equality_chain() {
 fn match_form1_quotes_computed_and_passes_string_keys() {
     let out = gen(
         &["<div>", "</div>"],
-        &["match(this.c, { [Color.Red]: () => tpl`<x></x>`, 'lit': () => tpl`<y></y>` })"],
+        &["match(this.c, { [Color.Red]: tpl`<x></x>`, 'lit': tpl`<y></y>` })"],
     );
     assert!(out.contains("this.c === (Color.Red) ?"));
     assert!(out.contains("this.c === 'lit' ?"));

@@ -13,8 +13,8 @@ type Props = {
 export class ResumeBadge extends Component<Props> {
     template = (): Template => tpl`
         <span class="icon">${match(this.props.kind, {
-            info: () => tpl`<resume-icon />`,
-            plain: () => tpl`<em class="dot">-</em>`,
+            info: tpl`<resume-icon />`,
+            plain: tpl`<em class="dot">-</em>`,
         })}</span>
         <span class="label">${this.props.label}</span>
     `;

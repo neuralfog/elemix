@@ -114,8 +114,8 @@ export class MatchApp extends Component {
         </div>
         <button class="link" @click=${this.toggleMode}>toggle mode</button>
         ${match(this.state.mode, {
-            compact: () => tpl`<span class="mode">compact</span>`,
-            full: () => tpl`<span class="mode">full view</span>`,
+            compact: tpl`<span class="mode">compact</span>`,
+            full: tpl`<span class="mode">full view</span>`,
         })}
     `;
 }

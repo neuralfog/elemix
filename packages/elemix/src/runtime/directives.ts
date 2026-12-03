@@ -9,14 +9,16 @@ export const repeat = <T = unknown>(
 
 export const when = (
     _condition: unknown,
-    _then: () => Template,
-    _otherwise?: () => Template,
+    _then: Template,
+    _otherwise?: Template,
 ): Template => uncompiled('when');
 
 export const html = (_markup: string): Template => uncompiled('html');
 
+type ChooseCase = [condition: unknown, template: Template];
+
 export const choose = (
-    _cases: Array<[condition: unknown, template: () => Template]>,
+    _cases: ChooseCase[] | [...ChooseCase[], Template],
 ): Template => uncompiled('choose');
 
 type MatchWidened<T> =
@@ -27,9 +29,7 @@ type MatchOpenError =
 
 export function match<T extends PropertyKey>(
     value: T,
-    cases: MatchWidened<T> extends true
-        ? MatchOpenError
-        : Record<T, () => Template>,
+    cases: MatchWidened<T> extends true ? MatchOpenError : Record<T, Template>,
 ): Template;
 export function match<T extends object, K extends keyof T>(
     value: T,

@@ -20,7 +20,7 @@ export class HoverTipApp extends Component {
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'hover-tip-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="plot" style="width: 400px; height: 100px; background: #eee">`, ($__ssrWhen(
                 this.hover >= 0,
-                () => $__ssrTpl(`<div class="tip"><strong class="label">`, $__ssrText(this.point().label), `</strong><b class="value">`, $__ssrText(this.current(this.point())), `</b></div>`),
+                () => ($__ssrTpl(`<div class="tip"><strong class="label">`, $__ssrText(this.point().label), `</strong><b class="value">`, $__ssrText(this.current(this.point())), `</b></div>`)),
             )), `</div><button class="metric">`, $__ssrText(this.metric), `</button></template></${this.$$__tag ?? 'hover-tip-app'}>`];
 }
 

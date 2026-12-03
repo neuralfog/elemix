@@ -6,5 +6,5 @@ enum Color { Red, Green }
 export class MatchEnumOk extends Component {
     // #state
     state = { c: Color.Red };
-    template = (): Template => tpl`<div>${match(this.state.c, { [Color.Red]: () => tpl`<span>r</span>`, [Color.Green]: () => tpl`<span>g</span>` })}</div>`;
+    template = (): Template => tpl`<div>${match(this.state.c, { [Color.Red]: tpl`<span>r</span>`, [Color.Green]: tpl`<span>g</span>` })}</div>`;
 }

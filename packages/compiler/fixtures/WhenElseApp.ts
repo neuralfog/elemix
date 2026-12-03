@@ -18,8 +18,8 @@ export class WhenElseApp extends Component {
             <div class="stage">
                 ${when(
                     this.state.loggedIn,
-                    () => tpl`<div class="card ready">✓ Welcome back</div>`,
-                    () => tpl`<div class="card idle">Please log in</div>`,
+                    tpl`<div class="card ready">✓ Welcome back</div>`,
+                    tpl`<div class="card idle">Please log in</div>`,
                 )}
             </div>
             <button class="toggle" @click=${this.toggle}>toggle</button>

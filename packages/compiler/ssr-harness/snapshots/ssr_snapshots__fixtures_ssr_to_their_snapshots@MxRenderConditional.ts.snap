@@ -11,12 +11,12 @@ export class MxRenderConditional extends Component {
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'mx-render-conditional'}><template shadowrootmode="open" shadowrootserializable=""><div class="when">`, ($__ssrWhen(
                 this.s.show,
-                () => $__ssrTpl(`<span class="shown">`, $__ssrText(this.s.inner), `</span>`),
-                () => $__ssrTpl(`<span class="hidden">off</span>`),
+                () => ($__ssrTpl(`<span class="shown">`, $__ssrText(this.s.inner), `</span>`)),
+                () => ($__ssrTpl(`<span class="hidden">off</span>`)),
             )), `</div><div class="choose">`, ($__ssrChoose([
-                [this.s.n === 0, () => $__ssrTpl(`<span class="zero">zero</span>`)],
-                [this.s.n === 1, () => $__ssrTpl(`<span class="one">one</span>`)],
-                [true, () => $__ssrTpl(`<span class="two">two</span>`)],
+                [this.s.n === 0, () => ($__ssrTpl(`<span class="zero">zero</span>`))],
+                [this.s.n === 1, () => ($__ssrTpl(`<span class="one">one</span>`))],
+                () => ($__ssrTpl(`<span class="two">two</span>`)),
             ])), `</div><button class="toggle">toggle</button><button class="edit-inner">edit inner</button><button class="grade">grade</button></template></${this.$$__tag ?? 'mx-render-conditional'}>`];
 }
 

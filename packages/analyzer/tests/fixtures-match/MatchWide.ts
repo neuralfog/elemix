@@ -5,5 +5,5 @@ import type { Template } from '@neuralfog/elemix/types';
 export class MatchWide extends Component {
     // #state
     state: { s: string } = { s: 'x' };
-    template = (): Template => tpl`<div>${match(this.state.s, { x: () => tpl`<span>x</span>` })}</div>`;
+    template = (): Template => tpl`<div>${match(this.state.s, { x: tpl`<span>x</span>` })}</div>`;
 }

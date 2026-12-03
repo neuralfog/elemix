@@ -17,8 +17,8 @@ type Props = {
 export class ResumeBadge extends Component<Props> {
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'resume-badge'}><template shadowrootmode="open" shadowrootserializable=""><span class="icon">`, ($__ssrMatch(this.props.kind, {
-            info: () => $__ssrTpl($__ssrChild('resume-icon', {})),
-            plain: () => $__ssrTpl(`<em class="dot">-</em>`),
+            info: () => ($__ssrTpl($__ssrChild('resume-icon', {}))),
+            plain: () => ($__ssrTpl(`<em class="dot">-</em>`)),
         })), `</span><span class="label">`, $__ssrText(this.props.label), `</span></template></${this.$$__tag ?? 'resume-badge'}>`];
 }
 

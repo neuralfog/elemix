@@ -20,7 +20,7 @@ export class FragmentHoleApp extends Component {
 
     template = (): Template => tpl`
         <div class="box">
-            ${when(this.state.show, () => tpl`
+            ${when(this.state.show, tpl`
                 ${repeat(
                     this.state.items,
                     (i) => tpl`<span class="it">${i}</span>`,

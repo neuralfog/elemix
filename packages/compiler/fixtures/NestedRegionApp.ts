@@ -30,9 +30,9 @@ export class NestedRegionApp extends Component {
     template = (): Template => tpl`
         <div class="wrap">
             <b class="lead">${this.count}</b>
-            ${when(this.show, () => tpl`<p class="plain">plain</p>`)} ${when(
+            ${when(this.show, tpl`<p class="plain">plain</p>`)} ${when(
                 this.show,
-                () => tpl`
+                tpl`
                     <slot-hole-badge
                         class="seated"
                         :label=${`seat ${this.count}`}
