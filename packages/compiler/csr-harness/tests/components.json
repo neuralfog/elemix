@@ -212,6 +212,10 @@
         "fixture": "SlotHolesApp"
     },
     {
+        "tag": "hover-tip-app",
+        "fixture": "HoverTipApp"
+    },
+    {
         "tag": "inline-this-app",
         "fixture": "InlineThisApp"
     },

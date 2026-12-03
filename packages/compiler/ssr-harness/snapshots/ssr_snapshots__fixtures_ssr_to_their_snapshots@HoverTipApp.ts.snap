@@ -1,0 +1,81 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/HoverTipApp.ts
+---
+import { $__ssrText, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Point = { label: string; visitors: number; views: number };
+
+const points: Point[] = [
+    { label: 'Mon', visitors: 10, views: 30 },
+    { label: 'Tue', visitors: 20, views: 50 },
+    { label: 'Wed', visitors: 15, views: 40 },
+    { label: 'Thu', visitors: 25, views: 70 },
+];
+
+export class HoverTipApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'hover-tip-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="plot" style="width: 400px; height: 100px; background: #eee">`, ($__ssrWhen(
+                this.hover >= 0,
+                () => $__ssrTpl(`<div class="tip"><strong class="label">`, $__ssrText(this.point().label), `</strong><b class="value">`, $__ssrText(this.current(this.point())), `</b></div>`),
+            )), `</div><button class="metric">`, $__ssrText(this.metric), `</button></template></${this.$$__tag ?? 'hover-tip-app'}>`];
+}
+
+    #__hover = $__state(-1);
+    #__hover_dep = $__dep();
+    get hover() {
+        $__track(this.#__hover_dep);
+        return this.#__hover;
+    }
+    set hover(value) {
+        const next = $__state(value);
+        if (this.#__hover === next) return;
+        this.#__hover = next;
+        $__trigger(this.#__hover_dep);
+    }
+
+    #__metric = $__state('visitors');
+    #__metric_dep = $__dep();
+    get metric() {
+        $__track(this.#__metric_dep);
+        return this.#__metric;
+    }
+    set metric(value) {
+        const next = $__state(value);
+        if (this.#__metric === next) return;
+        this.#__metric = next;
+        $__trigger(this.#__metric_dep);
+    }
+
+    point = (): Point => points[this.hover];
+
+    current = (point: Point): number =>
+        this.metric === 'views' ? point.views : point.visitors;
+
+    move = (event: PointerEvent): void => {
+        const box = (
+            event.currentTarget as HTMLElement
+        ).getBoundingClientRect();
+        const ratio = Math.min(
+            Math.max((event.clientX - box.left) / box.width, 0),
+            1,
+        );
+        this.hover = Math.round(ratio * (points.length - 1));
+    };
+
+    leave = (): void => {
+        this.hover = -1;
+    };
+
+    toggle = (): void => {
+        this.metric = this.metric === 'views' ? 'visitors' : 'views';
+    };
+
+    
+}
+$__defineComponent('hover-tip-app', HoverTipApp);
+HoverTipApp.prototype.$$__tag = 'hover-tip-app';
+HoverTipApp.$$__propSafe = true;

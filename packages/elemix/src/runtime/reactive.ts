@@ -8,6 +8,7 @@ export type Scope = {
     depSlots: number | number[];
     fn: () => void;
     next: Scope | null;
+    id: number;
 };
 
 const noop = (): void => {};
@@ -18,6 +19,7 @@ export let $__activeScope: Scope | null = null;
 let sink: Scope | null = null;
 let collecting = false;
 let lastScopes: Scope | null = null;
+let nextId = 0;
 
 const removeSub = (d: Dep, slot: number): void => {
     const subs = d.subs;
@@ -179,11 +181,19 @@ export const $__track = (d: Dep): void => {
     }
 };
 
+const byId = (a: Scope, b: Scope): number => a.id - b.id;
+
 export const $__trigger = (d: Dep): void => {
     const subs = d.subs;
     if (subs === null) return;
     if (Array.isArray(subs)) {
         const copy = subs.slice();
+        for (let i = 1; i < copy.length; i++) {
+            if (copy[i - 1].id > copy[i].id) {
+                copy.sort(byId);
+                break;
+            }
+        }
         for (let i = 0; i < copy.length; i++) {
             if (copy[i] !== $__activeScope) runScope(copy[i]);
         }
@@ -193,7 +203,13 @@ export const $__trigger = (d: Dep): void => {
 };
 
 export const $__effect = (fn: () => void): void => {
-    const scope: Scope = { deps: null, depSlots: 0, fn, next: null };
+    const scope: Scope = {
+        deps: null,
+        depSlots: 0,
+        fn,
+        next: null,
+        id: nextId++,
+    };
     if (collecting) {
         scope.next = sink;
         sink = scope;

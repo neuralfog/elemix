@@ -1,0 +1,133 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/HoverTipApp.ts
+---
+import { $__bounds, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+const _h0 = $__templateEl('<div class="tip"><strong class="label"> </strong><b class="value"> </b></div>');
+
+import { Component } from '@neuralfog/elemix';
+
+type Point = { label: string; visitors: number; views: number };
+
+const points: Point[] = [
+    { label: 'Mon', visitors: 10, views: 30 },
+    { label: 'Tue', visitors: 20, views: 50 },
+    { label: 'Wed', visitors: 15, views: 40 },
+    { label: 'Thu', visitors: 25, views: 70 },
+];
+
+const _t0 = $__template('<div class="plot" style="width: 400px; height: 100px; background: #eee"><!----></div><button class="metric"> </button>');
+const _t1 = $__templateEl('<div class="tip"><strong class="label"> </strong><b class="value"> </b></div>');
+
+export class HoverTipApp extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _b1 = $__bounds(_n0, 0, 0);
+const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
+const _n3 = _n0.nextSibling!;
+const _n4 = $__text(_n3);
+(_n0 as HTMLElement).onpointermove = (this.move);
+(_n0 as HTMLElement).onpointerleave = (this.leave);
+(_n3 as HTMLElement).onclick = (this.toggle);
+$__effect(() => {
+$__setText(_n4, this.metric);
+});
+$__fresh(() => {
+$__child(_a2, () => (this.hover >= 0 ? (() => {
+const _r5 = $__cloneEl(_h0);
+const _n6 = _r5.firstChild!;
+const _n7 = _n6.firstChild!;
+const _n8 = _n6.nextSibling!.firstChild!;
+$__effect(() => {
+$__setText(_n7, (this.point().label));
+});
+$__effect(() => {
+$__setText(_n8, (this.current(this.point())));
+});
+return _r5;
+})() : ''));
+});
+}
+
+    #__hover = $__state(-1);
+    #__hover_dep = $__dep();
+    get hover() {
+        $__track(this.#__hover_dep);
+        return this.#__hover;
+    }
+    set hover(value) {
+        const next = $__state(value);
+        if (this.#__hover === next) return;
+        this.#__hover = next;
+        $__trigger(this.#__hover_dep);
+    }
+
+    #__metric = $__state('visitors');
+    #__metric_dep = $__dep();
+    get metric() {
+        $__track(this.#__metric_dep);
+        return this.#__metric;
+    }
+    set metric(value) {
+        const next = $__state(value);
+        if (this.#__metric === next) return;
+        this.#__metric = next;
+        $__trigger(this.#__metric_dep);
+    }
+
+    point = (): Point => points[this.hover];
+
+    current = (point: Point): number =>
+        this.metric === 'views' ? point.views : point.visitors;
+
+    move = (event: PointerEvent): void => {
+        const box = (
+            event.currentTarget as HTMLElement
+        ).getBoundingClientRect();
+        const ratio = Math.min(
+            Math.max((event.clientX - box.left) / box.width, 0),
+            1,
+        );
+        this.hover = Math.round(ratio * (points.length - 1));
+    };
+
+    leave = (): void => {
+        this.hover = -1;
+    };
+
+    toggle = (): void => {
+        this.metric = this.metric === 'views' ? 'visitors' : 'views';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.firstChild!;
+const _n3 = _n1.nextSibling!;
+const _n4 = _n3.firstChild!;
+(_n1 as HTMLElement).onpointermove = (this.move);
+(_n1 as HTMLElement).onpointerleave = (this.leave);
+$__child(_n2, () => (this.hover >= 0 ? (() => {
+const _r5 = $__cloneEl(_t1);
+const _n6 = _r5.firstChild!;
+const _n7 = _n6.firstChild!;
+const _n8 = _n6.nextSibling!.firstChild!;
+$__effect(() => {
+$__setText(_n7, (this.point().label));
+});
+$__effect(() => {
+$__setText(_n8, (this.current(this.point())));
+});
+return _r5;
+})() : ''));
+(_n3 as HTMLElement).onclick = (this.toggle);
+$__effect(() => {
+$__setText(_n4, this.metric);
+});
+return _r0;
+}
+}
+$__defineComponent('hover-tip-app', HoverTipApp);
+HoverTipApp.prototype.$$__tag = 'hover-tip-app';
