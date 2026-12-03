@@ -24,6 +24,20 @@ describe('cloak (default)', () => {
         expect(document.adoptedStyleSheets[0]).toBeInstanceOf(CSSStyleSheet);
     });
 
+    test('a component created with document.createElement mounts', () => {
+        const el = document.createElement('cloak-el');
+        expect(el).toBeInstanceOf(CloakEl);
+        document.body.append(el);
+        expect(el.hasAttribute('data-cloak')).toBe(false);
+    });
+
+    test('a component created with new mounts', () => {
+        const el = new CloakEl();
+        expect(el.hasAttribute('data-cloak')).toBe(false);
+        document.body.append(el);
+        expect(el.isMounted).toBe(true);
+    });
+
     test('does not pollute the component shadow root', () => {
         const el = mount('cloak-el') as CloakEl;
         expect(el.shadowRoot?.adoptedStyleSheets?.length ?? 0).toBe(0);

@@ -28,15 +28,11 @@ export const createApp = (root?: CustomElementConstructor): ElemixApp => {
             return app;
         },
         mount(target) {
-            if (!root) return app;
             const host =
                 typeof target === 'string'
                     ? document.querySelector(target)
                     : target;
-            const tag = customElements.getName(root);
-            if (host && tag) {
-                host.insertAdjacentHTML('beforeend', `<${tag}></${tag}>`);
-            }
+            if (root && host) host.append(new root());
             return app;
         },
     };
