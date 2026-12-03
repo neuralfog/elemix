@@ -15,4 +15,3 @@ return [`<${this.$$__tag ?? 'slot-text-icon'}><template shadowrootmode="open" sh
 }
 $__defineComponent('slot-text-icon', SlotTextIcon);
 SlotTextIcon.prototype.$$__tag = 'slot-text-icon';
-SlotTextIcon.$$__propSafe = true;

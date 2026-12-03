@@ -38,4 +38,3 @@ return [`<${this.$$__tag ?? 'ref-state-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('ref-state-app', RefStateApp);
 RefStateApp.prototype.$$__tag = 'ref-state-app';
-RefStateApp.$$__propSafe = true;

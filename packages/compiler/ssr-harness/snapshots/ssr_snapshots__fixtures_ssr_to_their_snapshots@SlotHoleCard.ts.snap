@@ -20,4 +20,3 @@ return [`<${this.$$__tag ?? 'slot-hole-card'}><template shadowrootmode="open" sh
 }
 $__defineComponent('slot-hole-card', SlotHoleCard);
 SlotHoleCard.prototype.$$__tag = 'slot-hole-card';
-SlotHoleCard.$$__propSafe = true;

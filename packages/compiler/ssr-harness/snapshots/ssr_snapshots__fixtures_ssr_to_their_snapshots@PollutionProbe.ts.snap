@@ -21,4 +21,3 @@ return [`<${this.$$__tag ?? 'pollution-probe'}><template shadowrootmode="open" s
 }
 $__defineComponent('pollution-probe', PollutionProbe);
 PollutionProbe.prototype.$$__tag = 'pollution-probe';
-PollutionProbe.$$__propSafe = true;

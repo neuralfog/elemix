@@ -91,4 +91,3 @@ return [`<${this.$$__tag ?? 'lifecycle-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('lifecycle-app', LifecycleApp);
 LifecycleApp.prototype.$$__tag = 'lifecycle-app';
-LifecycleApp.$$__propSafe = true;

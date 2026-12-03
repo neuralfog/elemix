@@ -95,4 +95,3 @@ return [`<${this.$$__tag ?? 'multi-state-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('multi-state-app', MultiStateApp);
 MultiStateApp.prototype.$$__tag = 'multi-state-app';
-MultiStateApp.$$__propSafe = true;

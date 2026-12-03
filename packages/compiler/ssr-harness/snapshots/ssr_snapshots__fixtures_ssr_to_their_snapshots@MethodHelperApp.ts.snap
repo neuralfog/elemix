@@ -31,4 +31,3 @@ return [`<${this.$$__tag ?? 'method-helper-app'}><template shadowrootmode="open"
 }
 $__defineComponent('method-helper-app', MethodHelperApp);
 MethodHelperApp.prototype.$$__tag = 'method-helper-app';
-MethodHelperApp.$$__propSafe = true;

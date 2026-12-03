@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'code-tabs-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('code-tabs-app', CodeTabsApp);
 CodeTabsApp.prototype.$$__tag = 'code-tabs-app';
-CodeTabsApp.$$__propSafe = true;

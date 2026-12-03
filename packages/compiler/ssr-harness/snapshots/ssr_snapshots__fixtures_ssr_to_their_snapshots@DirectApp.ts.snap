@@ -116,4 +116,3 @@ return [`<${this.$$__tag ?? 'direct-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('direct-app', DirectApp);
 DirectApp.prototype.$$__tag = 'direct-app';
-DirectApp.$$__propSafe = true;

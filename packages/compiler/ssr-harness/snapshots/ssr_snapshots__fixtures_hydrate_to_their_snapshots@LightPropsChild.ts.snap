@@ -1,0 +1,63 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/LightPropsChild.ts
+---
+import { $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+    tags: string[];
+    at: Date;
+    onBump: () => void;
+};
+
+const _t0 = $__template('<div class="light-child"><span class="label"> </span><span class="tags"> </span><span class="at"> </span><button class="bump">bump</button></div>');
+
+export class LightPropsChild extends Component<Props> {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!.firstChild!;
+const _n1 = $__text(_n0);
+const _n2 = _n0.nextSibling!;
+const _n3 = $__text(_n2);
+const _n4 = _n2.nextSibling!;
+const _n5 = $__text(_n4);
+const _n6 = _n4.nextSibling!;
+(_n6 as HTMLElement).onclick = (() => this.props.onBump());
+$__effect(() => {
+$__setText(_n1, this.props.label);
+});
+$__effect(() => {
+$__setText(_n3, (this.props.tags.join(',')));
+});
+$__effect(() => {
+$__setText(_n5, (this.props.at instanceof Date ? 'date' : typeof this.props.at));
+});
+}
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n1.firstChild!;
+const _n5 = _n2.firstChild!;
+const _n6 = _n3.firstChild!;
+const _n7 = _n3.nextSibling!;
+(_n7 as HTMLElement).onclick = (() => this.props.onBump());
+$__effect(() => {
+$__setText(_n4, this.props.label);
+});
+$__effect(() => {
+$__setText(_n5, (this.props.tags.join(',')));
+});
+$__effect(() => {
+$__setText(_n6, (this.props.at instanceof Date ? 'date' : typeof this.props.at));
+});
+return _r0;
+}
+}
+$__defineComponent('light-props-child', LightPropsChild);
+LightPropsChild.prototype.$$__tag = 'light-props-child';

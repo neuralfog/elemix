@@ -16,4 +16,3 @@ return [`<${this.$$__tag ?? 'iso-context'}><template shadowrootmode="open" shado
 }
 $__defineComponent('iso-context', IsoContext);
 IsoContext.prototype.$$__tag = 'iso-context';
-IsoContext.$$__propSafe = true;

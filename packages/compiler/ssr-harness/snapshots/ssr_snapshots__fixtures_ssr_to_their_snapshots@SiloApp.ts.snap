@@ -1,6 +1,5 @@
 ---
 source: ssr-harness/ssr_snapshots.rs
-assertion_line: 7
 expression: "compile_ssr(&source, false).0"
 input_file: fixtures/SiloApp.ts
 ---
@@ -65,4 +64,3 @@ return [`<${this.$$__tag ?? 'silo-app'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('silo-app', SiloApp);
 SiloApp.prototype.$$__tag = 'silo-app';
-SiloApp.$$__propSafe = true;

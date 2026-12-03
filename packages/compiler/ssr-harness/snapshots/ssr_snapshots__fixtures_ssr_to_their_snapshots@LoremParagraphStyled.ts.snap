@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'lorem-paragraph-styled'}><template shadowrootmode="
 }
 $__defineComponent('lorem-paragraph-styled', LoremParagraphStyled);
 LoremParagraphStyled.prototype.$$__tag = 'lorem-paragraph-styled';
-LoremParagraphStyled.$$__propSafe = true;

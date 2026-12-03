@@ -24,4 +24,3 @@ return [`<${this.$$__tag ?? 'inline-this-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('inline-this-app', InlineThisApp);
 InlineThisApp.prototype.$$__tag = 'inline-this-app';
-InlineThisApp.$$__propSafe = true;

@@ -143,4 +143,3 @@ return [`<${this.$$__tag ?? 'collection-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('collection-app', CollectionApp);
 CollectionApp.prototype.$$__tag = 'collection-app';
-CollectionApp.$$__propSafe = true;

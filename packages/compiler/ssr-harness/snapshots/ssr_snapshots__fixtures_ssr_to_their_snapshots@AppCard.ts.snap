@@ -46,4 +46,3 @@ return [`<${this.$$__tag ?? 'app-card'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('app-card', AppCard);
 AppCard.prototype.$$__tag = 'app-card';
-AppCard.$$__propSafe = true;

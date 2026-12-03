@@ -18,4 +18,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Stat
 }
 $__defineComponent('state-document', StateDocument);
 StateDocument.prototype.$$__tag = 'state-document';
-StateDocument.$$__propSafe = true;

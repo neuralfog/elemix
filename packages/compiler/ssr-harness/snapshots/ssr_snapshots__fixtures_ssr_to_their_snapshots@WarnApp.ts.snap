@@ -16,4 +16,3 @@ return [`<${this.$$__tag ?? 'warnapp'}><template shadowrootmode="open" shadowroo
 }
 $__defineComponent('warnapp', WarnApp);
 WarnApp.prototype.$$__tag = 'warnapp';
-WarnApp.$$__propSafe = true;

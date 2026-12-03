@@ -15,4 +15,3 @@ return [`<${this.$$__tag ?? 'resume-icon'}><template shadowrootmode="open" shado
 }
 $__defineComponent('resume-icon', ResumeIcon);
 ResumeIcon.prototype.$$__tag = 'resume-icon';
-ResumeIcon.$$__propSafe = true;

@@ -23,4 +23,3 @@ return [`<${this.$$__tag ?? 'cross-run-holes-app'}><template shadowrootmode="ope
 }
 $__defineComponent('cross-run-holes-app', CrossRunHolesApp);
 CrossRunHolesApp.prototype.$$__tag = 'cross-run-holes-app';
-CrossRunHolesApp.$$__propSafe = true;

@@ -41,4 +41,3 @@ return [`<${this.$$__tag ?? 'fragment-row-app'}><template shadowrootmode="open" 
 }
 $__defineComponent('fragment-row-app', FragmentRowApp);
 FragmentRowApp.prototype.$$__tag = 'fragment-row-app';
-FragmentRowApp.$$__propSafe = true;

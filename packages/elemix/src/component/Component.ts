@@ -110,13 +110,10 @@ export class Component<
         const el = this as unknown as {
             $$__pendingProps?: Record<string, unknown>;
         };
-        let props = el.$$__pendingProps ?? {};
-        const data = this.getAttribute('data-h');
-        if (data !== null) {
-            props = { ...JSON.parse(data), ...props };
-            this.removeAttribute('data-h');
-        }
-        this.$$__props = $__reactive(props) as Record<string, unknown>;
+        this.$$__props = $__reactive(el.$$__pendingProps ?? {}) as Record<
+            string,
+            unknown
+        >;
         el.$$__pendingProps = undefined;
     }
 
@@ -149,17 +146,12 @@ export class Component<
 
         if (hydrating) {
             const owner = this.getRootNode();
-            if (owner instanceof ShadowRoot) {
-                const host = owner.host as Element & Waiting;
-                if (
-                    host instanceof Component
-                        ? !host.$$__hydrated
-                        : host.localName.includes('-')
-                ) {
-                    if (host.$$__waiting === undefined) host.$$__waiting = [];
-                    host.$$__waiting.push(this);
-                    return;
-                }
+            const host = owner instanceof ShadowRoot ? owner.host : null;
+            if (host instanceof Component && !host.$$__hydrated) {
+                const waiting = host as unknown as Waiting;
+                if (waiting.$$__waiting === undefined) waiting.$$__waiting = [];
+                waiting.$$__waiting.push(this);
+                return;
             }
         }
 

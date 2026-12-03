@@ -18,4 +18,3 @@ return [`<${this.$$__tag ?? 'prop-safe-child'}><template shadowrootmode="open" s
 }
 $__defineComponent('prop-safe-child', PropSafeChild);
 PropSafeChild.prototype.$$__tag = 'prop-safe-child';
-PropSafeChild.$$__propSafe = true;

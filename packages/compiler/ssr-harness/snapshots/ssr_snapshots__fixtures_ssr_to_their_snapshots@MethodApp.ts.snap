@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'method-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('method-app', MethodApp);
 MethodApp.prototype.$$__tag = 'method-app';
-MethodApp.$$__propSafe = true;

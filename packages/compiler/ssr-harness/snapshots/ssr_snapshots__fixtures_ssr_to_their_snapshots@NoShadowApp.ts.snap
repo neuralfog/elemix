@@ -31,4 +31,3 @@ return [`<${this.$$__tag ?? 'no-shadow-app'}><div class="light"><span class="cou
 }
 $__defineComponent('no-shadow-app', NoShadowApp);
 NoShadowApp.prototype.$$__tag = 'no-shadow-app';
-NoShadowApp.$$__propSafe = true;

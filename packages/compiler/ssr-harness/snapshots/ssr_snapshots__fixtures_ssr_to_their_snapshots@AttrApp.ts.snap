@@ -95,4 +95,3 @@ return [`<${this.$$__tag ?? 'attr-app'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('attr-app', AttrApp);
 AttrApp.prototype.$$__tag = 'attr-app';
-AttrApp.$$__propSafe = true;

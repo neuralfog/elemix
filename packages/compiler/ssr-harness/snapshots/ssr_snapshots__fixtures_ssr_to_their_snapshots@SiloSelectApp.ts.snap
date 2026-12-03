@@ -66,4 +66,3 @@ return [`<${this.$$__tag ?? 'silo-select-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('silo-select-app', SiloSelectApp);
 SiloSelectApp.prototype.$$__tag = 'silo-select-app';
-SiloSelectApp.$$__propSafe = true;

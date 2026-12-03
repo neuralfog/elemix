@@ -42,4 +42,3 @@ return [`<${this.$$__tag ?? 'twin-list-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('twin-list-app', TwinListApp);
 TwinListApp.prototype.$$__tag = 'twin-list-app';
-TwinListApp.$$__propSafe = true;

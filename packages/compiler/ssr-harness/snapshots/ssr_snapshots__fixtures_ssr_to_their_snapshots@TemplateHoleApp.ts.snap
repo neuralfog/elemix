@@ -23,4 +23,3 @@ return [`<${this.$$__tag ?? 'template-hole-app'}><template shadowrootmode="open"
 }
 $__defineComponent('template-hole-app', TemplateHoleApp);
 TemplateHoleApp.prototype.$$__tag = 'template-hole-app';
-TemplateHoleApp.$$__propSafe = true;

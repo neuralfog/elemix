@@ -78,4 +78,3 @@ return [`<${this.$$__tag ?? 'hover-tip-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('hover-tip-app', HoverTipApp);
 HoverTipApp.prototype.$$__tag = 'hover-tip-app';
-HoverTipApp.$$__propSafe = true;

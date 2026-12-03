@@ -37,7 +37,6 @@ return [`<${this.$$__tag ?? 'icon-button'}><template shadowrootmode="open" shado
 }
 $__defineComponent('icon-button', IconButton);
 IconButton.prototype.$$__tag = 'icon-button';
-IconButton.$$__propSafe = true;
 
 type State = {
     label: string;
@@ -67,4 +66,3 @@ return [`<${this.$$__tag ?? 'icon-button-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('icon-button-app', IconButtonApp);
 IconButtonApp.prototype.$$__tag = 'icon-button-app';
-IconButtonApp.$$__propSafe = true;

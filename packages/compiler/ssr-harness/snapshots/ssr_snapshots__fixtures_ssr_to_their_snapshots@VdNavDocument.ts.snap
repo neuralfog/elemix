@@ -20,4 +20,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $
 }
 $__defineComponent('vd-nav-document', VdNavDocument);
 VdNavDocument.prototype.$$__tag = 'vd-nav-document';
-VdNavDocument.$$__propSafe = true;

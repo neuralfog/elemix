@@ -41,4 +41,3 @@ return [`<${this.$$__tag ?? 'ref-conditional-app'}><template shadowrootmode="ope
 }
 $__defineComponent('ref-conditional-app', RefConditionalApp);
 RefConditionalApp.prototype.$$__tag = 'ref-conditional-app';
-RefConditionalApp.$$__propSafe = true;

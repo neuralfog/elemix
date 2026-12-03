@@ -75,4 +75,3 @@ return [`<${this.$$__tag ?? 'lifecycle-child'}><template shadowrootmode="open" s
 }
 $__defineComponent('lifecycle-child', LifecycleChild);
 LifecycleChild.prototype.$$__tag = 'lifecycle-child';
-LifecycleChild.$$__propSafe = true;

@@ -22,4 +22,3 @@ return [`<${this.$$__tag ?? 'empty-trailing-hole-app'}><template shadowrootmode=
 }
 $__defineComponent('empty-trailing-hole-app', EmptyTrailingHoleApp);
 EmptyTrailingHoleApp.prototype.$$__tag = 'empty-trailing-hole-app';
-EmptyTrailingHoleApp.$$__propSafe = true;

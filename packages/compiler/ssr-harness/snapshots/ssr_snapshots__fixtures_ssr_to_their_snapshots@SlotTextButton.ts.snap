@@ -20,4 +20,3 @@ return [`<${this.$$__tag ?? 'slot-text-button'}><template shadowrootmode="open" 
 }
 $__defineComponent('slot-text-button', SlotTextButton);
 SlotTextButton.prototype.$$__tag = 'slot-text-button';
-SlotTextButton.$$__propSafe = true;

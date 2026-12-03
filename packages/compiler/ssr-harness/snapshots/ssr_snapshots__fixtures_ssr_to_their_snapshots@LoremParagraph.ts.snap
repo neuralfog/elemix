@@ -21,4 +21,3 @@ return [`<${this.$$__tag ?? 'lorem-paragraph'}><template shadowrootmode="open" s
 }
 $__defineComponent('lorem-paragraph', LoremParagraph);
 LoremParagraph.prototype.$$__tag = 'lorem-paragraph';
-LoremParagraph.$$__propSafe = true;

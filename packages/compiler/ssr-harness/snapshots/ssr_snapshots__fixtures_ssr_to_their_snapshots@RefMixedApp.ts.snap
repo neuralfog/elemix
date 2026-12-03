@@ -51,4 +51,3 @@ return [`<${this.$$__tag ?? 'ref-mixed-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('ref-mixed-app', RefMixedApp);
 RefMixedApp.prototype.$$__tag = 'ref-mixed-app';
-RefMixedApp.$$__propSafe = true;

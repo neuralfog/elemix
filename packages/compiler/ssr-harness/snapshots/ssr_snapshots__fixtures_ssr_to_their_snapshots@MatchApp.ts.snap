@@ -110,4 +110,3 @@ return [`<${this.$$__tag ?? 'match-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('match-app', MatchApp);
 MatchApp.prototype.$$__tag = 'match-app';
-MatchApp.$$__propSafe = true;

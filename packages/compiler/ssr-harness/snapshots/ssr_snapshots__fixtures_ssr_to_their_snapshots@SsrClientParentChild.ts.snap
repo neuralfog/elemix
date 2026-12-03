@@ -28,4 +28,3 @@ return [`<${this.$$__tag ?? 'ssr-client-parent-child'}><template shadowrootmode=
 }
 $__defineComponent('ssr-client-parent-child', SsrClientParentChild);
 SsrClientParentChild.prototype.$$__tag = 'ssr-client-parent-child';
-SsrClientParentChild.$$__propSafe = true;

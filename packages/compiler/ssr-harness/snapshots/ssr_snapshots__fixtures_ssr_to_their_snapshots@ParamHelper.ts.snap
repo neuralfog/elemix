@@ -50,4 +50,3 @@ return [`<${this.$$__tag ?? 'row-list'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('row-list', RowList);
 RowList.prototype.$$__tag = 'row-list';
-RowList.$$__propSafe = true;

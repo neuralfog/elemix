@@ -27,4 +27,3 @@ return [`<${this.$$__tag ?? 'model-forward-app'}><template shadowrootmode="open"
 }
 $__defineComponent('model-forward-app', ModelForwardApp);
 ModelForwardApp.prototype.$$__tag = 'model-forward-app';
-ModelForwardApp.$$__propSafe = true;

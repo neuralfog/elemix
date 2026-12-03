@@ -125,4 +125,3 @@ return [`<${this.$$__tag ?? 'chat-app'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('chat-app', ChatApp);
 ChatApp.prototype.$$__tag = 'chat-app';
-ChatApp.$$__propSafe = true;

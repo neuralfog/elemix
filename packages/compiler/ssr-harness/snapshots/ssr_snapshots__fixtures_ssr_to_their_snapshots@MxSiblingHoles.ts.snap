@@ -44,4 +44,3 @@ return [`<${this.$$__tag ?? 'mx-sibling-holes'}><template shadowrootmode="open" 
 }
 $__defineComponent('mx-sibling-holes', MxSiblingHoles);
 MxSiblingHoles.prototype.$$__tag = 'mx-sibling-holes';
-MxSiblingHoles.$$__propSafe = true;

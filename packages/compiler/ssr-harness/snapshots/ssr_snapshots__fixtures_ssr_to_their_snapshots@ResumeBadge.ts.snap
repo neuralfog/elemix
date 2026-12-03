@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'resume-badge'}><template shadowrootmode="open" shad
 }
 $__defineComponent('resume-badge', ResumeBadge);
 ResumeBadge.prototype.$$__tag = 'resume-badge';
-ResumeBadge.$$__propSafe = true;

@@ -60,4 +60,3 @@ return [`<${this.$$__tag ?? 'mx-deep-nest'}><template shadowrootmode="open" shad
 }
 $__defineComponent('mx-deep-nest', MxDeepNest);
 MxDeepNest.prototype.$$__tag = 'mx-deep-nest';
-MxDeepNest.$$__propSafe = true;

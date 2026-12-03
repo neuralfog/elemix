@@ -77,4 +77,3 @@ return [`<${this.$$__tag ?? 'style-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('style-app', StyleApp);
 StyleApp.prototype.$$__tag = 'style-app';
-StyleApp.$$__propSafe = true;

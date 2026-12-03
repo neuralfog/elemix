@@ -55,4 +55,3 @@ return [`<${this.$$__tag ?? 'mx-render-nested'}><template shadowrootmode="open" 
 }
 $__defineComponent('mx-render-nested', MxRenderNested);
 MxRenderNested.prototype.$$__tag = 'mx-render-nested';
-MxRenderNested.$$__propSafe = true;

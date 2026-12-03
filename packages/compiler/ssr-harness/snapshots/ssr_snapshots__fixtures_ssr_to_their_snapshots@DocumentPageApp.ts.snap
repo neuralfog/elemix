@@ -29,5 +29,4 @@ return [`<${this.$$__tag ?? 'document-page-app'}><template shadowrootmode="open"
 }
 $__defineComponent('document-page-app', DocumentPageApp);
 DocumentPageApp.prototype.$$__tag = 'document-page-app';
-DocumentPageApp.$$__propSafe = true;
 DocumentPageApp.$$__document = DocumentFrame;

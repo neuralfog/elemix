@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'ssr-mixed-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('ssr-mixed-app', SsrMixedApp);
 SsrMixedApp.prototype.$$__tag = 'ssr-mixed-app';
-SsrMixedApp.$$__propSafe = true;

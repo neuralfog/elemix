@@ -23,4 +23,3 @@ return [`<${this.$$__tag ?? 'emoji-prefix-app'}><template shadowrootmode="open" 
 }
 $__defineComponent('emoji-prefix-app', EmojiPrefixApp);
 EmojiPrefixApp.prototype.$$__tag = 'emoji-prefix-app';
-EmojiPrefixApp.$$__propSafe = true;

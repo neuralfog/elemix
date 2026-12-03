@@ -41,4 +41,3 @@ return [`<${this.$$__tag ?? 'mx-render-conditional'}><template shadowrootmode="o
 }
 $__defineComponent('mx-render-conditional', MxRenderConditional);
 MxRenderConditional.prototype.$$__tag = 'mx-render-conditional';
-MxRenderConditional.$$__propSafe = true;

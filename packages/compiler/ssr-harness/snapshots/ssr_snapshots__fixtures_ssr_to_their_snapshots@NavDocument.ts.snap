@@ -22,4 +22,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $
 }
 $__defineComponent('nav-document', NavDocument);
 NavDocument.prototype.$$__tag = 'nav-document';
-NavDocument.$$__propSafe = true;

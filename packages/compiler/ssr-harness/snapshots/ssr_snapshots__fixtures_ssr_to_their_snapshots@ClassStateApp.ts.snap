@@ -106,4 +106,3 @@ return [`<${this.$$__tag ?? 'class-state-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('class-state-app', ClassStateApp);
 ClassStateApp.prototype.$$__tag = 'class-state-app';
-ClassStateApp.$$__propSafe = true;

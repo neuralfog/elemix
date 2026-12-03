@@ -21,4 +21,3 @@ return [`<${this.$$__tag ?? 'model-forward-input'}><template shadowrootmode="ope
 }
 $__defineComponent('model-forward-input', ModelForwardInput);
 ModelForwardInput.prototype.$$__tag = 'model-forward-input';
-ModelForwardInput.$$__propSafe = true;

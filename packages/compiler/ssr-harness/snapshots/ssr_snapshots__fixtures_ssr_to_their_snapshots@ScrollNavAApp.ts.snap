@@ -19,5 +19,4 @@ return [`<${this.$$__tag ?? 'scroll-nav-a-app'}><template shadowrootmode="open" 
 }
 $__defineComponent('scroll-nav-a-app', ScrollNavAApp);
 ScrollNavAApp.prototype.$$__tag = 'scroll-nav-a-app';
-ScrollNavAApp.$$__propSafe = true;
 ScrollNavAApp.$$__document = ScrollNavDocument;

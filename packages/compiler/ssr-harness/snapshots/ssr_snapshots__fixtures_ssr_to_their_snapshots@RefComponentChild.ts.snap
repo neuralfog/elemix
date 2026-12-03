@@ -34,4 +34,3 @@ return [`<${this.$$__tag ?? 'ref-component-child'}><template shadowrootmode="ope
 }
 $__defineComponent('ref-component-child', RefComponentChild);
 RefComponentChild.prototype.$$__tag = 'ref-component-child';
-RefComponentChild.$$__propSafe = true;

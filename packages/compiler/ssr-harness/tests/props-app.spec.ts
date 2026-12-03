@@ -9,7 +9,7 @@ test.describe('PropsApp', () => {
         expect(served).toContain('>hello</span>');
         expect(served).toContain('class="flag">yes</span>');
         expect(served).toContain('class="tags">a</span>');
-        expect(served).toContain('data-h=');
+        expect(served).not.toContain('data-h');
 
         await page.waitForFunction(
             () =>

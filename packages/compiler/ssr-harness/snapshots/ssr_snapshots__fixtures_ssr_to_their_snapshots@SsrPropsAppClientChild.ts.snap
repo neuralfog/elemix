@@ -36,4 +36,3 @@ return [`<${this.$$__tag ?? 'ssr-props-app-client-child'}><template shadowrootmo
 }
 $__defineComponent('ssr-props-app-client-child', SsrPropsAppClientChild);
 SsrPropsAppClientChild.prototype.$$__tag = 'ssr-props-app-client-child';
-SsrPropsAppClientChild.$$__propSafe = true;

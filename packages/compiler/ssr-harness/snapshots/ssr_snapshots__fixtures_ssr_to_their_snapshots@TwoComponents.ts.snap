@@ -20,7 +20,6 @@ return [`<${this.$$__tag ?? 'first-widget'}><template shadowrootmode="open" shad
 }
 $__defineComponent('first-widget', FirstWidget);
 FirstWidget.prototype.$$__tag = 'first-widget';
-FirstWidget.$$__propSafe = true;
 
 export class SecondWidget extends Component {
 $$__ssr(): unknown[] {
@@ -35,4 +34,3 @@ return [`<${this.$$__tag ?? 'second-widget'}><template shadowrootmode="open" sha
 }
 $__defineComponent('second-widget', SecondWidget);
 SecondWidget.prototype.$$__tag = 'second-widget';
-SecondWidget.$$__propSafe = true;

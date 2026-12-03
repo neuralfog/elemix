@@ -24,4 +24,3 @@ return [`<${this.$$__tag ?? 'ssr-mixed-leaf'}><template shadowrootmode="open" sh
 }
 $__defineComponent('ssr-mixed-leaf', SsrMixedLeaf);
 SsrMixedLeaf.prototype.$$__tag = 'ssr-mixed-leaf';
-SsrMixedLeaf.$$__propSafe = true;

@@ -18,4 +18,3 @@ return [`<${this.$$__tag ?? 'view-data-leaf'}><template shadowrootmode="open" sh
 }
 $__defineComponent('view-data-leaf', ViewDataLeaf);
 ViewDataLeaf.prototype.$$__tag = 'view-data-leaf';
-ViewDataLeaf.$$__propSafe = true;

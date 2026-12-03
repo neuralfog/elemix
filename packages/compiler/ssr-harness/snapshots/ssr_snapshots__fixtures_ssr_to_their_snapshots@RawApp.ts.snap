@@ -70,4 +70,3 @@ return [`<${this.$$__tag ?? 'raw-app'}><template shadowrootmode="open" shadowroo
 }
 $__defineComponent('raw-app', RawApp);
 RawApp.prototype.$$__tag = 'raw-app';
-RawApp.$$__propSafe = true;

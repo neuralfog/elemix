@@ -33,4 +33,3 @@ return [`<${this.$$__tag ?? 'before-mount-app'}><template shadowrootmode="open" 
 }
 $__defineComponent('before-mount-app', BeforeMountApp);
 BeforeMountApp.prototype.$$__tag = 'before-mount-app';
-BeforeMountApp.$$__propSafe = true;

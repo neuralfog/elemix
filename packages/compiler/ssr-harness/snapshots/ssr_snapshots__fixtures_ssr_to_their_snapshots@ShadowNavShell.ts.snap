@@ -17,4 +17,3 @@ return [`<${this.$$__tag ?? 'shadow-nav-shell'}><template shadowrootmode="open" 
 }
 $__defineComponent('shadow-nav-shell', ShadowNavShell);
 ShadowNavShell.prototype.$$__tag = 'shadow-nav-shell';
-ShadowNavShell.$$__propSafe = true;

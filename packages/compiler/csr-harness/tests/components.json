@@ -460,6 +460,10 @@
         "fixture": "RefLightApp"
     },
     {
+        "tag": "light-props-app",
+        "fixture": "LightPropsApp"
+    },
+    {
         "tag": "resume-app",
         "fixture": "ResumeApp"
     },

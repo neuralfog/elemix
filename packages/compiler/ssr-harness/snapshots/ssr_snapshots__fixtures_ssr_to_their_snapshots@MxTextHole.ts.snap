@@ -44,4 +44,3 @@ return [`<${this.$$__tag ?? 'mx-text-hole'}><template shadowrootmode="open" shad
 }
 $__defineComponent('mx-text-hole', MxTextHole);
 MxTextHole.prototype.$$__tag = 'mx-text-hole';
-MxTextHole.$$__propSafe = true;

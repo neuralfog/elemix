@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'signal-value'}><template shadowrootmode="open" shad
 }
 $__defineComponent('signal-value', SignalValue);
 SignalValue.prototype.$$__tag = 'signal-value';
-SignalValue.$$__propSafe = true;

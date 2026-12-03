@@ -65,4 +65,3 @@ return [`<${this.$$__tag ?? 'nested-region-app'}><template shadowrootmode="open"
 }
 $__defineComponent('nested-region-app', NestedRegionApp);
 NestedRegionApp.prototype.$$__tag = 'nested-region-app';
-NestedRegionApp.$$__propSafe = true;

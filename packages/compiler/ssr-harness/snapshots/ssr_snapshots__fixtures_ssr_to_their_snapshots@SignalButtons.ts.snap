@@ -47,4 +47,3 @@ return [`<${this.$$__tag ?? 'signal-buttons'}><template shadowrootmode="open" sh
 }
 $__defineComponent('signal-buttons', SignalButtons);
 SignalButtons.prototype.$$__tag = 'signal-buttons';
-SignalButtons.$$__propSafe = true;

@@ -19,4 +19,3 @@ return [`<${this.$$__tag ?? 'reset-mixed'}><template shadowrootmode="open" shado
 }
 $__defineComponent('reset-mixed', ResetMixed);
 ResetMixed.prototype.$$__tag = 'reset-mixed';
-ResetMixed.$$__propSafe = true;

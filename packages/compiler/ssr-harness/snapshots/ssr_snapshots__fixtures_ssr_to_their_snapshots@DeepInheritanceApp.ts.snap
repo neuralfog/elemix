@@ -37,7 +37,6 @@ return [`<${this.$$__tag ?? 'deep-base'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('deep-base', DeepBase);
 DeepBase.prototype.$$__tag = 'deep-base';
-DeepBase.$$__propSafe = true;
 
 export class DeepMiddle extends DeepBase {
 
@@ -51,7 +50,6 @@ export class DeepMiddle extends DeepBase {
 }
 $__defineComponent('deep-middle', DeepMiddle);
 DeepMiddle.prototype.$$__tag = 'deep-middle';
-DeepMiddle.$$__propSafe = true;
 
 export class DeepLeg extends DeepMiddle {
 
@@ -65,7 +63,6 @@ export class DeepLeg extends DeepMiddle {
 }
 $__defineComponent('deep-leg', DeepLeg);
 DeepLeg.prototype.$$__tag = 'deep-leg';
-DeepLeg.$$__propSafe = true;
 
 export class DeepLeaf extends DeepLeg {
 
@@ -79,4 +76,3 @@ export class DeepLeaf extends DeepLeg {
 }
 $__defineComponent('deep-leaf', DeepLeaf);
 DeepLeaf.prototype.$$__tag = 'deep-leaf';
-DeepLeaf.$$__propSafe = true;

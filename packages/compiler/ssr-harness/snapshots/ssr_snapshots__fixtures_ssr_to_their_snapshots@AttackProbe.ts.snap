@@ -16,4 +16,3 @@ return [`<${this.$$__tag ?? 'attack-probe'}><template shadowrootmode="open" shad
 }
 $__defineComponent('attack-probe', AttackProbe);
 AttackProbe.prototype.$$__tag = 'attack-probe';
-AttackProbe.$$__propSafe = true;

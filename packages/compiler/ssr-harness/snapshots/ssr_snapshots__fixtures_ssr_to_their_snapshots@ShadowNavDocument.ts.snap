@@ -21,4 +21,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $
 }
 $__defineComponent('shadow-nav-document', ShadowNavDocument);
 ShadowNavDocument.prototype.$$__tag = 'shadow-nav-document';
-ShadowNavDocument.$$__propSafe = true;

@@ -21,4 +21,3 @@ return [`<${this.$$__tag ?? 'model-deep-inner'}><template shadowrootmode="open" 
 }
 $__defineComponent('model-deep-inner', ModelDeepInner);
 ModelDeepInner.prototype.$$__tag = 'model-deep-inner';
-ModelDeepInner.$$__propSafe = true;

@@ -57,4 +57,3 @@ return [`<${this.$$__tag ?? 'rating-input'}><template shadowrootmode="open" shad
 }
 $__defineComponent('rating-input', RatingInput);
 RatingInput.prototype.$$__tag = 'rating-input';
-RatingInput.$$__propSafe = true;

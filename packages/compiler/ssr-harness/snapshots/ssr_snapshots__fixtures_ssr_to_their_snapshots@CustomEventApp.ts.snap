@@ -30,4 +30,3 @@ return [`<${this.$$__tag ?? 'custom-event-app'}><template shadowrootmode="open" 
 }
 $__defineComponent('custom-event-app', CustomEventApp);
 CustomEventApp.prototype.$$__tag = 'custom-event-app';
-CustomEventApp.$$__propSafe = true;

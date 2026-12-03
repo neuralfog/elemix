@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'mx-render-effect'}><template shadowrootmode="open" 
 }
 $__defineComponent('mx-render-effect', MxRenderEffect);
 MxRenderEffect.prototype.$$__tag = 'mx-render-effect';
-MxRenderEffect.$$__propSafe = true;

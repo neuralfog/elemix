@@ -72,4 +72,3 @@ return [`<${this.$$__tag ?? 'svg-app'}><template shadowrootmode="open" shadowroo
 }
 $__defineComponent('svg-app', SvgApp);
 SvgApp.prototype.$$__tag = 'svg-app';
-SvgApp.$$__propSafe = true;

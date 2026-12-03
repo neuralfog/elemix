@@ -36,4 +36,3 @@ return [`<${this.$$__tag ?? 'effect-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('effect-app', EffectApp);
 EffectApp.prototype.$$__tag = 'effect-app';
-EffectApp.$$__propSafe = true;

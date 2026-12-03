@@ -83,4 +83,3 @@ return [`<${this.$$__tag ?? 'panel-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('panel-app', PanelApp);
 PanelApp.prototype.$$__tag = 'panel-app';
-PanelApp.$$__propSafe = true;

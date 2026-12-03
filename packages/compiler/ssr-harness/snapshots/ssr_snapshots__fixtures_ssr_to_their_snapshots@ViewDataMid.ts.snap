@@ -19,4 +19,3 @@ return [`<${this.$$__tag ?? 'view-data-mid'}><template shadowrootmode="open" sha
 }
 $__defineComponent('view-data-mid', ViewDataMid);
 ViewDataMid.prototype.$$__tag = 'view-data-mid';
-ViewDataMid.$$__propSafe = true;

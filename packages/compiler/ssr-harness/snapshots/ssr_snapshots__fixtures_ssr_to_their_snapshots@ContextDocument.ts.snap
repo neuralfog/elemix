@@ -18,4 +18,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Cont
 }
 $__defineComponent('context-document', ContextDocument);
 ContextDocument.prototype.$$__tag = 'context-document';
-ContextDocument.$$__propSafe = true;

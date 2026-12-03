@@ -36,4 +36,3 @@ return [`<${this.$$__tag ?? 'mx-attr-hole'}><template shadowrootmode="open" shad
 }
 $__defineComponent('mx-attr-hole', MxAttrHole);
 MxAttrHole.prototype.$$__tag = 'mx-attr-hole';
-MxAttrHole.$$__propSafe = true;

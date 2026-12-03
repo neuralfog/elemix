@@ -32,4 +32,3 @@ return [`<${this.$$__tag ?? 'mx-nested-conditional'}><template shadowrootmode="o
 }
 $__defineComponent('mx-nested-conditional', MxNestedConditional);
 MxNestedConditional.prototype.$$__tag = 'mx-nested-conditional';
-MxNestedConditional.$$__propSafe = true;

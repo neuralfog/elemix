@@ -68,4 +68,3 @@ return [`<${this.$$__tag ?? 'ui-stepper'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('ui-stepper', StepperWidget);
 StepperWidget.prototype.$$__tag = 'ui-stepper';
-StepperWidget.$$__propSafe = true;

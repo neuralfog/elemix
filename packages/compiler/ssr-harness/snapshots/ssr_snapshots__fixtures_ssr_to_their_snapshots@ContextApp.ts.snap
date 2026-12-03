@@ -19,5 +19,4 @@ return [`<${this.$$__tag ?? 'context-app'}><template shadowrootmode="open" shado
 }
 $__defineComponent('context-app', ContextApp);
 ContextApp.prototype.$$__tag = 'context-app';
-ContextApp.$$__propSafe = true;
 ContextApp.$$__document = ContextDocument;

@@ -427,6 +427,9 @@ public sealed class Fixtures {
     [Get("/ref-light-app")]
     public Reply RefLightApp() => Reply.View("fixtures/RefLightApp");
 
+    [Get("/light-props-app")]
+    public Reply LightPropsApp() => Reply.View("fixtures/LightPropsApp");
+
     [Get("/resume-app")]
     public Reply ResumeApp() => Reply.View("fixtures/ResumeApp");
 

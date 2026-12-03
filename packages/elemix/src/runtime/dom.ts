@@ -94,13 +94,37 @@ export const $__sheet = (
         ? input.map(toSheet)
         : [toSheet(input as string | CSSStyleSheet)];
 
+let pending: Array<[string, CustomElementConstructor]> | null = null;
+
+const define = (tag: string, component: CustomElementConstructor): void => {
+    if (customElements.get(tag) === undefined) {
+        customElements.define(tag, component);
+    }
+};
+
+const flushDefinitions = (): void => {
+    const queue = pending ?? [];
+    pending = null;
+    for (let i = queue.length - 1; i >= 0; i--) define(...queue[i]);
+};
+
 export const $__defineComponent = (
     tag: string,
     component: CustomElementConstructor,
 ): void => {
-    if (customElements.get(tag) === undefined) {
+    if (customElements.get(tag) !== undefined) return;
+    if (
+        (globalThis as { __elemix_ssr?: boolean }).__elemix_ssr ||
+        document.getElementById('__hydris_stores') === null
+    ) {
         customElements.define(tag, component);
+        return;
     }
+    if (pending === null) {
+        pending = [];
+        queueMicrotask(flushDefinitions);
+    }
+    pending.push([tag, component]);
 };
 
 type PropTarget = {

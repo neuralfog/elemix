@@ -1,0 +1,42 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/LightPropsChild.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+    tags: string[];
+    at: Date;
+    onBump: () => void;
+};
+
+const _t0 = $__template('<div class="light-child"><span class="label"> </span><span class="tags"> </span><span class="at"> </span><button class="bump">bump</button></div>');
+
+export class LightPropsChild extends Component<Props> {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n1.firstChild!;
+const _n5 = _n2.firstChild!;
+const _n6 = _n3.firstChild!;
+const _n7 = _n3.nextSibling!;
+(_n7 as HTMLElement).onclick = (() => this.props.onBump());
+$__effect(() => {
+$__setText(_n4, this.props.label);
+});
+$__effect(() => {
+$__setText(_n5, (this.props.tags.join(',')));
+});
+$__effect(() => {
+$__setText(_n6, (this.props.at instanceof Date ? 'date' : typeof this.props.at));
+});
+return _r0;
+}
+}
+$__defineComponent('light-props-child', LightPropsChild);
+LightPropsChild.prototype.$$__tag = 'light-props-child';

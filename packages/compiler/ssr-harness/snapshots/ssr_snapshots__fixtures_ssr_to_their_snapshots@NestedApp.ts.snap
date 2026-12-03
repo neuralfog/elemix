@@ -112,4 +112,3 @@ return [`<${this.$$__tag ?? 'nested-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('nested-app', NestedApp);
 NestedApp.prototype.$$__tag = 'nested-app';
-NestedApp.$$__propSafe = true;

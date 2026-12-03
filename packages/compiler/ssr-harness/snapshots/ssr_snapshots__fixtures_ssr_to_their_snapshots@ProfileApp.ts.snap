@@ -58,4 +58,3 @@ return [`<${this.$$__tag ?? 'profile-app'}><template shadowrootmode="open" shado
 }
 $__defineComponent('profile-app', ProfileApp);
 ProfileApp.prototype.$$__tag = 'profile-app';
-ProfileApp.$$__propSafe = true;
