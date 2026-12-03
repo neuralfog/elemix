@@ -8,7 +8,7 @@ import {
     type Scope,
 } from '../runtime/reactive';
 import { $__island } from '../runtime/island';
-import { $__reactive } from '../runtime/state';
+import { $__props } from '../runtime/props';
 import { $__viewData } from '../runtime/viewdata';
 import { $__hydrating, $__sheet } from '../runtime/dom';
 import type { Template } from '../types';
@@ -110,10 +110,7 @@ export class Component<
         const el = this as unknown as {
             $$__pendingProps?: Record<string, unknown>;
         };
-        this.$$__props = $__reactive(el.$$__pendingProps ?? {}) as Record<
-            string,
-            unknown
-        >;
+        this.$$__props = $__props(el.$$__pendingProps);
         el.$$__pendingProps = undefined;
     }
 
