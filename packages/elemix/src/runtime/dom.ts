@@ -9,6 +9,7 @@ import {
     $__untrack,
 } from './reactive';
 import { $__toRaw, $__trackList } from './state';
+import { $__writeProp } from './props';
 
 type Getter<T> = () => T;
 
@@ -674,7 +675,7 @@ export const $__setStyle = (el: HTMLElement, value: unknown): void => {
 export const $__setProp = (el: Element, name: string, value: unknown): void => {
     const target = el as unknown as PropTarget;
     if (target.props) {
-        target.props[name] = value;
+        $__writeProp(target.props, name, value);
         return;
     }
     if (!target.$$__pendingProps) target.$$__pendingProps = {};

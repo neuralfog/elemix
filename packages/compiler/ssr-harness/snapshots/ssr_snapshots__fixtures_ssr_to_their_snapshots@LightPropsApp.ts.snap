@@ -6,19 +6,24 @@ input_file: fixtures/LightPropsApp.ts
 import { $__ssrText, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
 import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
+import { Wallet } from './LightPropsChild';
 import './LightPropsChild';
 
-type State = { count: number; tags: string[] };
+type State = { count: number; tags: string[]; note?: string };
 
 export class LightPropsApp extends Component {
     static $$__noShadow = true;
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'light-props-app'}><div class="count">`, $__ssrText(this.state.count), `</div>`, $__ssrChild('light-props-child', {label: (`count ${this.state.count}`), tags: (this.state.tags), at: (this.at), onBump: (this.bump)}), `<button class="push">push</button></${this.$$__tag ?? 'light-props-app'}>`];
+return [`<${this.$$__tag ?? 'light-props-app'}><div class="count">`, $__ssrText(this.state.count), `</div>`, $__ssrChild('light-props-child', {label: (`count ${this.state.count}`), tags: (this.state.tags), at: (this.at), wallet: (this.wallet), item: (this.item), note: (this.state.note), onBump: (this.bump)}), `<button class="push">push</button><button class="note-set">note</button></${this.$$__tag ?? 'light-props-app'}>`];
 }
 
     at = new Date(0);
 
-    state = $__state<State>({ count: 0, tags: ['a'] });
+    wallet = new Wallet(5);
+
+    item = { n: 1 };
+
+    state = $__state<State>({ count: 0, tags: ['a'], note: undefined });
 
     bump = (): void => {
         this.state.count++;
@@ -26,6 +31,10 @@ return [`<${this.$$__tag ?? 'light-props-app'}><div class="count">`, $__ssrText(
 
     push = (): void => {
         this.state.tags.push('b');
+    };
+
+    setNote = (): void => {
+        this.state.note = 'set';
     };
 
     

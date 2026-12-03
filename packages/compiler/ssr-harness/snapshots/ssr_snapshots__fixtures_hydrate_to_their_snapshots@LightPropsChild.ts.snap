@@ -7,14 +7,29 @@ import { $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
+export class Wallet {
+    #balance: number;
+
+    constructor(balance: number) {
+        this.#balance = balance;
+    }
+
+    balance(): number {
+        return this.#balance;
+    }
+}
+
 type Props = {
     label: string;
     tags: string[];
     at: Date;
+    wallet: Wallet;
+    item: { n: number };
+    note?: string;
     onBump: () => void;
 };
 
-const _t0 = $__template('<div class="light-child"><span class="label"> </span><span class="tags"> </span><span class="at"> </span><button class="bump">bump</button></div>');
+const _t0 = $__template('<div class="light-child"><span class="label"> </span><span class="tags"> </span><span class="at"> </span><span class="time"> </span><span class="wallet"> </span><span class="item"> </span><span class="note"> </span><button class="bump">bump</button></div>');
 
 export class LightPropsChild extends Component<Props> {
 $$__hydrate(root: Node): void {
@@ -25,7 +40,15 @@ const _n3 = $__text(_n2);
 const _n4 = _n2.nextSibling!;
 const _n5 = $__text(_n4);
 const _n6 = _n4.nextSibling!;
-(_n6 as HTMLElement).onclick = (() => this.props.onBump());
+const _n7 = $__text(_n6);
+const _n8 = _n6.nextSibling!;
+const _n9 = $__text(_n8);
+const _n10 = _n8.nextSibling!;
+const _n11 = $__text(_n10);
+const _n12 = _n10.nextSibling!;
+const _n13 = $__text(_n12);
+const _n14 = _n12.nextSibling!;
+(_n14 as HTMLElement).onclick = (() => this.props.onBump());
 $__effect(() => {
 $__setText(_n1, this.props.label);
 });
@@ -35,6 +58,18 @@ $__setText(_n3, (this.props.tags.join(',')));
 $__effect(() => {
 $__setText(_n5, (this.props.at instanceof Date ? 'date' : typeof this.props.at));
 });
+$__effect(() => {
+$__setText(_n7, (this.props.at.getTime()));
+});
+$__effect(() => {
+$__setText(_n9, (this.props.wallet.balance()));
+});
+$__effect(() => {
+$__setText(_n11, this.props.item.n);
+});
+$__effect(() => {
+$__setText(_n13, (this.props.note ?? 'none'));
+});
 }
 
     $$__view(): DocumentFragment {
@@ -42,19 +77,39 @@ const _r0 = $__clone(_t0);
 const _n1 = _r0.firstChild!.firstChild!;
 const _n2 = _n1.nextSibling!;
 const _n3 = _n2.nextSibling!;
-const _n4 = _n1.firstChild!;
-const _n5 = _n2.firstChild!;
-const _n6 = _n3.firstChild!;
-const _n7 = _n3.nextSibling!;
-(_n7 as HTMLElement).onclick = (() => this.props.onBump());
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!;
+const _n6 = _n5.nextSibling!;
+const _n7 = _n6.nextSibling!;
+const _n8 = _n1.firstChild!;
+const _n9 = _n2.firstChild!;
+const _n10 = _n3.firstChild!;
+const _n11 = _n4.firstChild!;
+const _n12 = _n5.firstChild!;
+const _n13 = _n6.firstChild!;
+const _n14 = _n7.firstChild!;
+const _n15 = _n7.nextSibling!;
+(_n15 as HTMLElement).onclick = (() => this.props.onBump());
 $__effect(() => {
-$__setText(_n4, this.props.label);
+$__setText(_n8, this.props.label);
 });
 $__effect(() => {
-$__setText(_n5, (this.props.tags.join(',')));
+$__setText(_n9, (this.props.tags.join(',')));
 });
 $__effect(() => {
-$__setText(_n6, (this.props.at instanceof Date ? 'date' : typeof this.props.at));
+$__setText(_n10, (this.props.at instanceof Date ? 'date' : typeof this.props.at));
+});
+$__effect(() => {
+$__setText(_n11, (this.props.at.getTime()));
+});
+$__effect(() => {
+$__setText(_n12, (this.props.wallet.balance()));
+});
+$__effect(() => {
+$__setText(_n13, this.props.item.n);
+});
+$__effect(() => {
+$__setText(_n14, (this.props.note ?? 'none'));
 });
 return _r0;
 }
