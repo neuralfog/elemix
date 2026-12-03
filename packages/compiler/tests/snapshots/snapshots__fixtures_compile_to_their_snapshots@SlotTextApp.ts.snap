@@ -1,0 +1,48 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/SlotTextApp.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__setProp, $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './SlotTextButton';
+import './SlotTextIcon';
+
+const _t0 = $__template('<slot-text-button><!----> <slot-text-icon></slot-text-icon></slot-text-button><button class="rename">rename</button>');
+
+export class SlotTextApp extends Component {
+    #__label = $__state('Open');
+    #__label_dep = $__dep();
+    get label() {
+        $__track(this.#__label_dep);
+        return this.#__label;
+    }
+    set label(value) {
+        const next = $__state(value);
+        if (this.#__label === next) return;
+        this.#__label = next;
+        $__trigger(this.#__label_dep);
+    }
+
+    rename = (): void => {
+        this.label = this.label === 'Open' ? 'Close' : 'Open';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.firstChild!;
+const _n3 = _n1.nextSibling!;
+const _x4 = document.createTextNode('');
+_n2.replaceWith(_x4);
+(_n3 as HTMLElement).onclick = (this.rename);
+$__setProp(_n1, 'href', ('/somewhere'));
+$__effect(() => {
+$__setText(_x4, this.label);
+});
+return _r0;
+}
+}
+$__defineComponent('slot-text-app', SlotTextApp);
+SlotTextApp.prototype.$$__tag = 'slot-text-app';

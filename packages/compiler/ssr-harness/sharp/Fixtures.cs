@@ -238,6 +238,9 @@ public sealed class Fixtures {
     [Get("/slot-holes-app")]
     public Reply SlotHolesApp() => Reply.View("fixtures/SlotHolesApp");
 
+    [Get("/slot-text-app")]
+    public Reply SlotTextApp() => Reply.View("fixtures/SlotTextApp");
+
     [Get("/hover-tip-app")]
     public Reply HoverTipApp() => Reply.View("fixtures/HoverTipApp");
 

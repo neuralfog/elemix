@@ -1,0 +1,23 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/SlotTextButton.ts
+---
+import { $__ssrAttr } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    href: string;
+};
+
+export class SlotTextButton extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'slot-text-button'}><template shadowrootmode="open" shadowrootserializable=""><a class="btn"${$__ssrAttr('href', this.props.href)}><slot></slot></a></template></${this.$$__tag ?? 'slot-text-button'}>`];
+}
+
+    
+}
+$__defineComponent('slot-text-button', SlotTextButton);
+SlotTextButton.prototype.$$__tag = 'slot-text-button';
+SlotTextButton.$$__propSafe = true;

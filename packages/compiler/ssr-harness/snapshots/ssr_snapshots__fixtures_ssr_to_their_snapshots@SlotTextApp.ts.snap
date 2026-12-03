@@ -1,0 +1,39 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/SlotTextApp.ts
+---
+import { $__ssrHole, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './SlotTextButton';
+import './SlotTextIcon';
+
+export class SlotTextApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'slot-text-app'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((this.label));return $__ssrChild('slot-text-button', {href: ('/somewhere')}, [`${_h0[0]} `, $__ssrChild('slot-text-icon', {})], ` data-t="${_h0[1]}"`);})(), `<button class="rename">rename</button></template></${this.$$__tag ?? 'slot-text-app'}>`];
+}
+
+    #__label = $__state('Open');
+    #__label_dep = $__dep();
+    get label() {
+        $__track(this.#__label_dep);
+        return this.#__label;
+    }
+    set label(value) {
+        const next = $__state(value);
+        if (this.#__label === next) return;
+        this.#__label = next;
+        $__trigger(this.#__label_dep);
+    }
+
+    rename = (): void => {
+        this.label = this.label === 'Open' ? 'Close' : 'Open';
+    };
+
+    
+}
+$__defineComponent('slot-text-app', SlotTextApp);
+SlotTextApp.prototype.$$__tag = 'slot-text-app';
+SlotTextApp.$$__propSafe = true;

@@ -208,6 +208,10 @@
         "fixture": "SlotHolesApp"
     },
     {
+        "tag": "slot-text-app",
+        "fixture": "SlotTextApp"
+    },
+    {
         "tag": "hover-tip-app",
         "fixture": "HoverTipApp"
     },

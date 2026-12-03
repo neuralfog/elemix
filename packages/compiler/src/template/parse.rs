@@ -713,15 +713,55 @@ fn serialize_ssr(children: &[Child], r: &mut Rope, counter: &mut usize, hydratab
                     props.push_str(expr);
                     props.push(')');
                 }
-                let mut slot = Rope::new();
-                serialize_ssr(&el.children, &mut slot, counter, hydratable);
-                let attrs = format!("{}{}", esc_tpl(&el.static_attrs), attr_holes_str(el));
+                let mut attrs = format!("{}{}", esc_tpl(&el.static_attrs), attr_holes_str(el));
                 let names = collect_slot_names(&el.children);
-                r.content(emit_child(&el.tag, &props, &slot.chunks, &attrs, &names));
+                let text_holes: Vec<usize> = if hydratable && !sole_text_hole(&el.children) {
+                    el.children
+                        .iter()
+                        .enumerate()
+                        .filter(|(i, c)| matches!(c, Child::Anchor(e, _) if text_hole(&el.children, *i, e)))
+                        .map(|(i, _)| i)
+                        .collect()
+                } else {
+                    Vec::new()
+                };
+                if text_holes.is_empty() {
+                    let mut slot = Rope::new();
+                    serialize_ssr(&el.children, &mut slot, counter, hydratable);
+                    r.content(emit_child(&el.tag, &props, &slot.chunks, &attrs, &names));
+                    continue;
+                }
+                let base = *counter;
+                *counter += text_holes.len();
+                let mut decls = String::new();
+                let mut lens = Vec::new();
+                let mut slot = Rope::new();
+                for (idx, c) in el.children.iter().enumerate() {
+                    match text_holes.iter().position(|&i| i == idx) {
+                        Some(k) => {
+                            let Child::Anchor(e, _) = c else { continue };
+                            decls.push_str(&format!("const _h{} = $__ssrHole(({e}));", base + k));
+                            lens.push(format!("${{_h{}[1]}}", base + k));
+                            slot.static_str(&format!("${{_h{}[0]}}", base + k));
+                        }
+                        None => {
+                            serialize_ssr(std::slice::from_ref(c), &mut slot, counter, hydratable);
+                        }
+                    }
+                }
+                attrs.push_str(&format!(" data-t=\"{}\"", lens.join(",")));
+                r.content(format!(
+                    "(() => {{{decls}return {};}})()",
+                    emit_child(&el.tag, &props, &slot.chunks, &attrs, &names)
+                ));
             }
             Child::Elem(el) => serialize_element(el, r, counter, hydratable),
         }
     }
+}
+
+fn sole_text_hole(children: &[Child]) -> bool {
+    children.len() == 1 && matches!(&children[0], Child::Anchor(e, _) if text_hole(children, 0, e))
 }
 
 fn serialize_element(el: &El, r: &mut Rope, counter: &mut usize, hydratable: bool) {

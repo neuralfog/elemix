@@ -1,0 +1,18 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/SlotTextIcon.ts
+---
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class SlotTextIcon extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'slot-text-icon'}><template shadowrootmode="open" shadowrootserializable=""><i class="icon">→</i></template></${this.$$__tag ?? 'slot-text-icon'}>`];
+}
+
+    
+}
+$__defineComponent('slot-text-icon', SlotTextIcon);
+SlotTextIcon.prototype.$$__tag = 'slot-text-icon';
+SlotTextIcon.$$__propSafe = true;
