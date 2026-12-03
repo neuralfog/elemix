@@ -1,0 +1,39 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/InlineThisChild.ts
+---
+import { $__ssrText, $__ssrHole, $__ssrAttr } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+    values: number[];
+};
+
+export class InlineThisChild extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'inline-this-child'}><template shadowrootmode="open" shadowrootserializable=""><div class="child"><span class="upper">`, $__ssrText(this.upper), `</span>`, (() => {const _h0 = $__ssrHole((this.unit));return [`<span class="total" data-t="${_h0[1]}">`, (this.total()), ` ${_h0[0]}</span>`];})(), `<span class="describe">`, $__ssrText(this.describe()), `</span><svg viewBox="0 0 40 40"><path class="line"${$__ssrAttr('d', this.path())}></path></svg></div></template></${this.$$__tag ?? 'inline-this-child'}>`];
+}
+
+    unit = 'pts';
+
+    total = (): number =>
+        this.props.values.reduce((sum, value) => sum + value, 0);
+
+    path = (): string =>
+        `M${this.props.values.map((value, i) => `${i * 10},${value}`).join(' L')}`;
+
+    describe(): string {
+        return `${this.props.label} has ${this.props.values.length} points`;
+    }
+
+    get upper(): string {
+        return this.props.label.toUpperCase();
+    }
+
+    
+}
+$__defineComponent('inline-this-child', InlineThisChild);
+InlineThisChild.prototype.$$__tag = 'inline-this-child';

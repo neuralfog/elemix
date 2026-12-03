@@ -1,0 +1,27 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/InlineThisApp.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './InlineThisChild';
+
+export class InlineThisApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'inline-this-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('inline-this-child', {label: ('spark'), values: (this.values)}), `<button class="push">push</button></template></${this.$$__tag ?? 'inline-this-app'}>`];
+}
+
+    values = $__state([1, 2, 3]);
+
+    push = (): void => {
+        this.values.push(this.values.length + 1);
+    };
+
+    
+}
+$__defineComponent('inline-this-app', InlineThisApp);
+InlineThisApp.prototype.$$__tag = 'inline-this-app';
+InlineThisApp.$$__propSafe = true;

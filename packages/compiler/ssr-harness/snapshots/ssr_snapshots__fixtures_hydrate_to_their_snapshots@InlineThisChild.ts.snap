@@ -1,0 +1,91 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/InlineThisChild.ts
+---
+import { $__dynLens, $__splitRun, $__bounds, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__child, $__effect, $__setText, $__setAttr, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+    values: number[];
+};
+
+const _t0 = $__template('<div class="child"><span class="upper"> </span><span class="total"><!----> <!----></span><span class="describe"> </span><svg viewBox="0 0 40 40"><path class="line"></path></svg></div>');
+
+export class InlineThisChild extends Component<Props> {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!.firstChild!.nextSibling!;
+const _b1 = $__bounds(_n0, 0, 1);
+const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
+const _n3 = root.firstChild!.firstChild!;
+const _n4 = $__text(_n3);
+const _n5 = _n0.nextSibling!;
+const _n6 = $__text(_n5);
+const _n7 = _n5.nextSibling!.firstChild!;
+const _d8 = $__dynLens(_n0);
+const _v9 = $__splitRun(_n0.firstChild!.nextSibling as Text, [1], _d8);
+$__effect(() => {
+$__setText(_n4, this.upper);
+});
+$__effect(() => {
+$__setText(_v9[0], this.unit);
+});
+$__effect(() => {
+$__setText(_n6, (this.describe()));
+});
+$__effect(() => {
+$__setAttr(_n7, 'd', (this.path()));
+});
+$__fresh(() => {
+$__child(_a2, () => (this.total()));
+});
+}
+
+    unit = 'pts';
+
+    total = (): number =>
+        this.props.values.reduce((sum, value) => sum + value, 0);
+
+    path = (): string =>
+        `M${this.props.values.map((value, i) => `${i * 10},${value}`).join(' L')}`;
+
+    describe(): string {
+        return `${this.props.label} has ${this.props.values.length} points`;
+    }
+
+    get upper(): string {
+        return this.props.label.toUpperCase();
+    }
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n1.firstChild!;
+const _n5 = _n2.firstChild!;
+const _n6 = _n5.nextSibling!.nextSibling!;
+const _n7 = _n3.firstChild!;
+const _n8 = _n3.nextSibling!.firstChild!;
+$__child(_n5, () => (this.total()));
+const _x9 = document.createTextNode('');
+_n6.replaceWith(_x9);
+$__effect(() => {
+$__setText(_n4, this.upper);
+});
+$__effect(() => {
+$__setText(_x9, this.unit);
+});
+$__effect(() => {
+$__setText(_n7, (this.describe()));
+});
+$__effect(() => {
+$__setAttr(_n8, 'd', (this.path()));
+});
+return _r0;
+}
+}
+$__defineComponent('inline-this-child', InlineThisChild);
+InlineThisChild.prototype.$$__tag = 'inline-this-child';

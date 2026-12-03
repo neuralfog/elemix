@@ -1,0 +1,45 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/InlineThisApp.ts
+---
+import { $__template, $__clone, $__effect, $__setProp, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './InlineThisChild';
+
+const _t0 = $__template('<inline-this-child></inline-this-child><button class="push">push</button>');
+
+export class InlineThisApp extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _n1 = _n0.nextSibling!;
+(_n1 as HTMLElement).onclick = (this.push);
+$__effect(() => {
+$__setProp(_n0, 'label', ('spark'));
+});
+$__effect(() => {
+$__setProp(_n0, 'values', this.values);
+});
+}
+
+    values = $__state([1, 2, 3]);
+
+    push = (): void => {
+        this.values.push(this.values.length + 1);
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+(_n2 as HTMLElement).onclick = (this.push);
+$__setProp(_n1, 'label', ('spark'));
+$__effect(() => {
+$__setProp(_n1, 'values', this.values);
+});
+return _r0;
+}
+}
+$__defineComponent('inline-this-app', InlineThisApp);
+InlineThisApp.prototype.$$__tag = 'inline-this-app';

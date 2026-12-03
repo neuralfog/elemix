@@ -144,6 +144,22 @@ fn ssr_body(src: &[char], cls: &str) -> Option<Vec<char>> {
     Some(src[open + 1..close].to_vec())
 }
 
+fn ssr_has_prelude(src: &[char], cls: &str) -> bool {
+    let Some(cls_at) = index_of(src, &to_chars(&format!("class {cls}")), 0) else {
+        return true;
+    };
+    let Some(marker) = index_of(src, &to_chars("$$__ssr()"), cls_at) else {
+        return true;
+    };
+    let (Some(brace), Some(ret)) = (
+        index_of(src, &to_chars("{"), marker),
+        index_of(src, &to_chars("return"), marker),
+    ) else {
+        return true;
+    };
+    brace > ret || src[brace + 1..ret].iter().any(|c| !is_space(*c))
+}
+
 fn line_starts(src: &[char]) -> Vec<usize> {
     let mut out = vec![0usize];
     for (i, &c) in src.iter().enumerate() {
@@ -524,7 +540,10 @@ pub fn collect_meta(src_str: &str) -> Vec<ChildMeta> {
             .iter()
             .any(|n| !body_locals.contains(n) && has_bare_ref(&body, n));
         let uses_non_ssr_helper = has_non_ssr_helper(&body);
-        let simple = class_simple && !uses_module_ref && !uses_non_ssr_helper;
+        let simple = class_simple
+            && !uses_module_ref
+            && !uses_non_ssr_helper
+            && !ssr_has_prelude(&src, &cls);
         out.push(ChildMeta {
             tag,
             cls,
@@ -854,6 +873,30 @@ fn has_bare_this_hasslot(body: &[char]) -> bool {
     has_bare_word(body, "this.hasSlot")
 }
 
+fn has_own_this(body: &[char]) -> bool {
+    let pat = to_chars("this");
+    let shared = to_chars("this.viewData");
+    let mut pos = 0;
+    while let Some(at) = index_of(body, &pat, pos) {
+        pos = at + 1;
+        let before_ok =
+            at == 0 || !(is_word(body[at - 1]) || body[at - 1] == '$' || body[at - 1] == '.');
+        let after = at + pat.len();
+        let access = after < body.len() && matches!(body[after], '.' | '[' | ')' | ',' | ';');
+        if !before_ok || !access {
+            continue;
+        }
+        let end = at + shared.len();
+        if eq_at(body, at, &shared)
+            && (end >= body.len() || !(is_word(body[end]) || body[end] == '$'))
+        {
+            continue;
+        }
+        return true;
+    }
+    false
+}
+
 fn replace_has_slot(body: &[char], slot_names: &Option<Vec<String>>) -> Vec<char> {
     let pat = to_chars("this.hasSlot(");
     let mut out = Vec::new();
@@ -921,7 +964,7 @@ fn inline_child(
     for (key, _) in props {
         probe = erase_prop(&probe, key);
     }
-    if has_bare_this_props(&probe) || has_bare_this_hasslot(&probe) {
+    if has_bare_this_props(&probe) || has_bare_this_hasslot(&probe) || has_own_this(&probe) {
         return None;
     }
 

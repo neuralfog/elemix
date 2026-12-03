@@ -235,6 +235,9 @@ public sealed class Fixtures {
     [Get("/slot-card")]
     public Reply SlotCard() => Reply.View("fixtures/SlotCard");
 
+    [Get("/inline-this-app")]
+    public Reply InlineThisApp() => Reply.View("fixtures/InlineThisApp");
+
     [Get("/icon-button-app")]
     public Reply IconButtonApp() => Reply.View("fixtures/IconButtonApp");
 

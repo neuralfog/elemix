@@ -208,6 +208,10 @@
         "fixture": "SlotCard"
     },
     {
+        "tag": "inline-this-app",
+        "fixture": "InlineThisApp"
+    },
+    {
         "tag": "status-app",
         "fixture": "StatusApp"
     },
