@@ -125,9 +125,6 @@ export class Component<
         if (useShadow && !this.shadowRoot) {
             this.attachShadow({ mode: 'open' });
         }
-        if (!this.shadowRoot?.firstChild) {
-            this.setAttribute('data-cloak', '');
-        }
     }
 
     public template?(): Template;
@@ -137,6 +134,9 @@ export class Component<
 
     connectedCallback(): void {
         if (this.connected) return;
+        if (!this.shadowRoot?.firstChild) {
+            this.setAttribute('data-cloak', '');
+        }
 
         const root = this.shadowRoot ?? this;
         const hydrating = Boolean(this.$$__hydrate && root.firstChild);
