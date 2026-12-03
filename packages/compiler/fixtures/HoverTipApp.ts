@@ -52,7 +52,7 @@ export class HoverTipApp extends Component {
         >
             ${when(
                 this.hover >= 0,
-                () => tpl`
+                tpl`
                     <div class="tip">
                         <strong class="label">${this.point().label}</strong>
                         <b class="value">${this.current(this.point())}</b>

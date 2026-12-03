@@ -197,10 +197,11 @@ export const $__ssrWhen = (
 ): Rope => (cond ? then() : otherwise ? otherwise() : '') as Rope;
 
 export const $__ssrChoose = (
-    cases: Array<[cond: unknown, body: () => unknown]>,
+    cases: Array<[cond: unknown, body: () => unknown] | (() => unknown)>,
 ): Rope => {
-    for (const [cond, body] of cases) {
-        if (cond) return body() as Rope;
+    for (const c of cases) {
+        if (typeof c === 'function') return c() as Rope;
+        if (c[0]) return c[1]() as Rope;
     }
     return '';
 };

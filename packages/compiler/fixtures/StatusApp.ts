@@ -113,25 +113,21 @@ export class StatusApp extends Component {
             ${choose([
                 [
                     this.state.status === 'loading',
-                    () =>
-                        tpl`
-                            <div class="card loading">
-                                <span class="spinner"></span>Working…
-                            </div>
-                        `,
+                    tpl`
+                        <div class="card loading">
+                            <span class="spinner"></span>Working…
+                        </div>
+                    `,
                 ],
                 [
                     this.state.status === 'ready',
-                    () => tpl`<div class="card ready">✓ Deployed</div>`,
+                    tpl`<div class="card ready">✓ Deployed</div>`,
                 ],
                 [
                     this.state.status === 'failed',
-                    () => tpl`<div class="card failed">✕ Build failed</div>`,
+                    tpl`<div class="card failed">✕ Build failed</div>`,
                 ],
-                [
-                    true,
-                    () => tpl`<div class="card idle">Pick a status above</div>`,
-                ],
+                tpl`<div class="card idle">Pick a status above</div>`,
             ])}
         </div>
         <button class="link" @click=${this.toggleLog}>
@@ -139,7 +135,7 @@ export class StatusApp extends Component {
         </button>
         ${when(
             this.state.showLog,
-            () => tpl`<pre class="log">status = ${this.state.status}</pre>`,
+            tpl`<pre class="log">status = ${this.state.status}</pre>`,
         )}
     `;
 }

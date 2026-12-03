@@ -93,24 +93,20 @@ $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'status-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="bar"><button>Idle</button><button>Loading</button><button>Ready</button><button>Failed</button></div><div class="stage">`, ($__ssrChoose([
                 [
                     this.state.status === 'loading',
-                    () =>
-                        $__ssrTpl(`<div class="card loading"><span class="spinner"></span>Working…</div>`),
+                    () => ($__ssrTpl(`<div class="card loading"><span class="spinner"></span>Working…</div>`)),
                 ],
                 [
                     this.state.status === 'ready',
-                    () => $__ssrTpl(`<div class="card ready">✓ Deployed</div>`),
+                    () => ($__ssrTpl(`<div class="card ready">✓ Deployed</div>`)),
                 ],
                 [
                     this.state.status === 'failed',
-                    () => $__ssrTpl(`<div class="card failed">✕ Build failed</div>`),
+                    () => ($__ssrTpl(`<div class="card failed">✕ Build failed</div>`)),
                 ],
-                [
-                    true,
-                    () => $__ssrTpl(`<div class="card idle">Pick a status above</div>`),
-                ],
+                () => ($__ssrTpl(`<div class="card idle">Pick a status above</div>`)),
             ])), `</div>${(() => {const _h0 = $__ssrHole((this.state.showLog ? 'Hide' : 'Show'));return `<button class="link" data-t="${_h0[1]}">${_h0[0]} log</button>`;})()} `, ($__ssrWhen(
             this.state.showLog,
-            () => $__ssrTpl(`<pre class="log">status = `, $__ssrText(this.state.status), `</pre>`),
+            () => ($__ssrTpl(`<pre class="log">status = `, $__ssrText(this.state.status), `</pre>`)),
         )), `</template></${this.$$__tag ?? 'status-app'}>`];
 }
 

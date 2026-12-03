@@ -116,11 +116,11 @@ fn repeat_is_list() {
 #[test]
 fn when_and_choose_are_child() {
     assert_eq!(
-        classify(&content("when(this.x, () => tpl`<i></i>`)")).kind,
+        classify(&content("when(this.x, tpl`<i></i>`)")).kind,
         BindingKind::Child
     );
     assert_eq!(
-        classify(&content("choose([[this.a, () => tpl`<i></i>`]])")).kind,
+        classify(&content("choose([[this.a, tpl`<i></i>`]])")).kind,
         BindingKind::Child
     );
 }

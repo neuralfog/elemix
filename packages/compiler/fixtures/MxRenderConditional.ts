@@ -25,15 +25,15 @@ export class MxRenderConditional extends Component {
         <div class="when">
             ${when(
                 this.s.show,
-                () => tpl`<span class="shown">${this.s.inner}</span>`,
-                () => tpl`<span class="hidden">off</span>`,
+                tpl`<span class="shown">${this.s.inner}</span>`,
+                tpl`<span class="hidden">off</span>`,
             )}
         </div>
         <div class="choose">
             ${choose([
-                [this.s.n === 0, () => tpl`<span class="zero">zero</span>`],
-                [this.s.n === 1, () => tpl`<span class="one">one</span>`],
-                [true, () => tpl`<span class="two">two</span>`],
+                [this.s.n === 0, tpl`<span class="zero">zero</span>`],
+                [this.s.n === 1, tpl`<span class="one">one</span>`],
+                tpl`<span class="two">two</span>`,
             ])}
         </div>
         <button class="toggle" @click=${this.toggle}>toggle</button>

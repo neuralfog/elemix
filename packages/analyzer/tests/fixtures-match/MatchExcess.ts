@@ -7,8 +7,8 @@ export class MatchExcess extends Component {
     // #state
     state = { s: 'a' as S };
     template = (): Template => tpl`<div>${match(this.state.s, {
-        a: () => tpl`<span>a</span>`,
-        b: () => tpl`<span>b</span>`,
-        c: () => tpl`<span>c</span>`,
+        a: tpl`<span>a</span>`,
+        b: tpl`<span>b</span>`,
+        c: tpl`<span>c</span>`,
     })}</div>`;
 }

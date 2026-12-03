@@ -53,12 +53,12 @@ export class SlotHolesApp extends Component {
             <button class="slotted-inc" @click=${this.inc}>slotted inc</button>
             ${when(
                 this.show,
-                () => tpl`<p class="when">shown</p>`,
-                () => tpl`<p class="when-else">hidden</p>`,
+                tpl`<p class="when">shown</p>`,
+                tpl`<p class="when-else">hidden</p>`,
             )} ${match(this.tab, {
-                a: () => tpl`<p class="tab tab-a">A</p>`,
-                b: () => tpl`<p class="tab tab-b">B</p>`,
-                c: () => tpl`<p class="tab tab-c">C</p>`,
+                a: tpl`<p class="tab tab-a">A</p>`,
+                b: tpl`<p class="tab tab-b">B</p>`,
+                c: tpl`<p class="tab tab-c">C</p>`,
             })}
             <ul class="list">
                 ${repeat(
@@ -78,7 +78,7 @@ export class SlotHolesApp extends Component {
             />
             ${when(
                 this.show,
-                () => tpl`
+                tpl`
                     <slot-hole-badge
                         class="cond-badge"
                         :label=${`cond ${this.count}`}
@@ -87,9 +87,9 @@ export class SlotHolesApp extends Component {
             )}
             <slot-hole-card class="inner" :heading=${'Inner'}>
                 ${match(this.tab, {
-                    a: () => tpl`<em class="inner-tab">inner A</em>`,
-                    b: () => tpl`<em class="inner-tab">inner B</em>`,
-                    c: () => tpl`<em class="inner-tab">inner C</em>`,
+                    a: tpl`<em class="inner-tab">inner A</em>`,
+                    b: tpl`<em class="inner-tab">inner B</em>`,
+                    c: tpl`<em class="inner-tab">inner C</em>`,
                 })}
             </slot-hole-card>
         </slot-hole-card>

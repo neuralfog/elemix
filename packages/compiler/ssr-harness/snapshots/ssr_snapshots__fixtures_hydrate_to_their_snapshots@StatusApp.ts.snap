@@ -134,10 +134,10 @@ return _r14;
 })() : this.state.status === 'failed' ? (() => {
 const _r13 = $__cloneEl(_h1);
 return _r13;
-})() : true ? (() => {
+})() : (() => {
 const _r12 = $__cloneEl(_h0);
 return _r12;
-})() : ''));
+})()));
 $__child(_a1, () => (this.state.showLog ? (() => {
 const _r16 = $__cloneEl(_h4);
 const _n17 = _r16.firstChild!.nextSibling!;
@@ -190,10 +190,10 @@ return _r13;
 })() : this.state.status === 'failed' ? (() => {
 const _r12 = $__cloneEl(_t2);
 return _r12;
-})() : true ? (() => {
+})() : (() => {
 const _r11 = $__cloneEl(_t1);
 return _r11;
-})() : ''));
+})()));
 (_n3 as HTMLElement).onclick = (this.toggleLog);
 const _x15 = document.createTextNode('');
 _n9.replaceWith(_x15);

@@ -57,10 +57,10 @@ return _r13;
 })() : this.s.n === 1 ? (() => {
 const _r12 = $__cloneEl(_t4);
 return _r12;
-})() : true ? (() => {
+})() : (() => {
 const _r11 = $__cloneEl(_t3);
 return _r11;
-})() : ''));
+})()));
 (_n5 as HTMLElement).onclick = (this.toggle);
 (_n6 as HTMLElement).onclick = (this.editInner);
 (_n7 as HTMLElement).onclick = (this.grade);

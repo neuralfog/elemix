@@ -12,7 +12,7 @@ return [`<${this.$$__tag ?? 'match-app'}><template shadowrootmode="open" shadowr
                     $__ssrTpl(`<div class="card ready">✓ Deployed to `, $__ssrText(m.url), `</div>`),
                 failed: (m) => $__ssrTpl(`<div class="card failed">✕ `, $__ssrText(m.error), `</div>`),
             })), `</div><button class="link">toggle mode</button> `, ($__ssrMatch(this.state.mode, {
-            compact: () => $__ssrTpl(`<span class="mode">compact</span>`),
-            full: () => $__ssrTpl(`<span class="mode">full view</span>`),
+            compact: () => ($__ssrTpl(`<span class="mode">compact</span>`)),
+            full: () => ($__ssrTpl(`<span class="mode">full view</span>`)),
         })), `</template></${this.$$__tag ?? 'match-app'}>`];
 }
