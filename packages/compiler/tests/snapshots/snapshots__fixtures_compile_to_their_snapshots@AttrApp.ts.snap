@@ -111,11 +111,11 @@ $__effect(() => {
 const _v9 = this.state.label;
 $__setAttr(_n1, 'title', _v9);
 $__setAttr(_n2, 'aria-label', _v9);
-$__setText(_n4, _v9);
+$__setText(_n4, this.state.label);
 });
 $__effect(() => {
 const _v10 = this.state.userId;
-$__setText(_x11, _v10);
+$__setText(_x11, this.state.userId);
 $__setAttr(_n2, 'data-count', _v10);
 });
 $__effect(() => {

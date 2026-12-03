@@ -91,9 +91,9 @@ return _r15;
 (_n11 as HTMLElement).onclick = (this.push);
 $__effect(() => {
 const _v12 = this.count;
-$__setText(_n4, _v12);
+$__setText(_n4, this.count);
 $__setAttr(_n3, 'data-count', _v12);
-$__setText(_n8, _v12);
+$__setText(_n8, this.count);
 });
 return _r0;
 }

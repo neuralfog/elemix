@@ -95,14 +95,12 @@ _n10.replaceWith(_x21);
 (_n12 as HTMLElement).onclick = (this.clearMiddle);
 (_n13 as HTMLElement).onclick = (this.inc);
 $__effect(() => {
-const _v14 = this.state.first;
-$__setText(_x16, _v14);
-$__setText(_x18, _v14);
+$__setText(_x16, this.state.first);
+$__setText(_x18, this.state.first);
 });
 $__effect(() => {
-const _v15 = this.state.last;
-$__setText(_x17, _v15);
-$__setText(_x19, _v15);
+$__setText(_x17, this.state.last);
+$__setText(_x19, this.state.last);
 });
 $__effect(() => {
 $__setText(_x20, this.state.middle);

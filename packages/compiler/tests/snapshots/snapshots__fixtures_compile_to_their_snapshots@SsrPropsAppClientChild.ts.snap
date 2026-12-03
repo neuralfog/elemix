@@ -40,7 +40,7 @@ $__setProp(_n5, 'label', ('hello'));
 $__setProp(_n5, 'flag', true);
 $__effect(() => {
 const _v6 = this.state.count;
-$__setText(_n3, _v6);
+$__setText(_n3, this.state.count);
 $__setProp(_n5, 'count', _v6);
 });
 $__effect(() => {

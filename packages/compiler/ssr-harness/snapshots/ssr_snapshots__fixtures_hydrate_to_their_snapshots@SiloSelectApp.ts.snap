@@ -59,7 +59,7 @@ const _n10 = _n9.firstChild!;
 const _n11 = _n9.nextSibling!.firstChild!;
 const _v12 = ($__toRaw(row).id);
 _r8.setAttribute('data-id', _v12);
-_n10.data = _v12;
+_n10.data = ($__toRaw(row).id);
 $__effect(() => {
 $__setClass(_r8, (row.id === this.selected.value ? 'row danger' : 'row'));
 });
@@ -116,7 +116,7 @@ const _n11 = _n10.firstChild!;
 const _n12 = _n10.nextSibling!.firstChild!;
 const _v13 = ($__toRaw(row).id);
 _r9.setAttribute('data-id', _v13);
-_n11.data = _v13;
+_n11.data = ($__toRaw(row).id);
 $__effect(() => {
 $__setClass(_r9, (row.id === this.selected.value ? 'row danger' : 'row'));
 });

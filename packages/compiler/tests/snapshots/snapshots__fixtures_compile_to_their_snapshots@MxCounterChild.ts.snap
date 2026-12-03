@@ -29,7 +29,7 @@ const _n6 = _n2.nextSibling!;
 $__effect(() => {
 const _v7 = this.props.label;
 $__setAttr(_n3, 'data-label', _v7);
-$__setText(_n4, _v7);
+$__setText(_n4, this.props.label);
 });
 $__effect(() => {
 $__setText(_n5, this.local.count);

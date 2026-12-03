@@ -24,7 +24,7 @@ $__setAttr(_n2, 'href', _v4);
 $__effect(() => {
 const _v5 = this.state.label;
 $__setProp(_n1, 'label', _v5);
-$__setText(_n3, _v5);
+$__setText(_n3, this.state.label);
 });
 return _r0;
 }

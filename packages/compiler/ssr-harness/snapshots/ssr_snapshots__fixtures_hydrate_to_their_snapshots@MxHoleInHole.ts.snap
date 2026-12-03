@@ -24,7 +24,7 @@ const _n4 = _n3.nextSibling!;
 (_n3 as HTMLElement).onclick = (this.toggleOuter);
 (_n4 as HTMLElement).onclick = (this.bump);
 $__effect(() => {
-$__setText(_n1, this.outerTpl);
+$__setText(_n1, ((this.outerTpl)));
 });
 }
 
@@ -83,7 +83,7 @@ const _n5 = _n4.nextSibling!;
 (_n4 as HTMLElement).onclick = (this.toggleOuter);
 (_n5 as HTMLElement).onclick = (this.bump);
 $__effect(() => {
-$__setText(_n2, this.outerTpl);
+$__setText(_n2, ((this.outerTpl)));
 });
 return _r0;
 }

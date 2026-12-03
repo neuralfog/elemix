@@ -11,8 +11,7 @@ type State = { count: number };
 
 export class MethodApp extends Component {
 $$__ssr(): unknown[] {
-const label = 'count';
-return [`<${this.$$__tag ?? 'method-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="method"><span class="lbl">`, $__ssrText(label), `</span><span class="count">`, $__ssrText(this.state.count), `</span><button class="inc">+1</button></div></template></${this.$$__tag ?? 'method-app'}>`];
+return [`<${this.$$__tag ?? 'method-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="method"><span class="lbl">`, $__ssrText(this.label), `</span><span class="count">`, $__ssrText(this.state.count), `</span><button class="inc">+1</button></div></template></${this.$$__tag ?? 'method-app'}>`];
 }
 
     state = $__state<State>({ count: 0 });
@@ -20,6 +19,8 @@ return [`<${this.$$__tag ?? 'method-app'}><template shadowrootmode="open" shadow
     inc = (): void => {
         this.state.count++;
     };
+
+    label = 'count';
 
     
 }

@@ -25,7 +25,7 @@ return [`<${this.$$__tag ?? 'dynamic-child-app'}><template shadowrootmode="open"
                     (it) =>
                         $__ssrTpl(`<span class="row"${$__ssrAttr('data-id', it.id)}>`, $__ssrText(it.icon()), `</span>`),
                     (it) => it.id,
-                )), `</div><div class="swap">`, $__ssrText(this.pick), `</div><button class="toggle">toggle</button></template></${this.$$__tag ?? 'dynamic-child-app'}>`];
+                )), `</div><div class="swap">`, $__ssrText((this.pick)), `</div><button class="toggle">toggle</button></template></${this.$$__tag ?? 'dynamic-child-app'}>`];
 }
 
     state = $__state<State>({ fancy: false });

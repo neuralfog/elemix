@@ -75,16 +75,20 @@ export class NestedTemplateApp extends Component {
         this.state.tag = this.state.tag === 'new' ? 'hot' : 'new';
     };
 
-    template = (): Template => {
-        const header = tpl`<h2>${this.state.title}</h2>`;
-        const chip = tpl`<span class="chip">${this.state.tag}</span>`;
-        return tpl`
-            <section>
-                ${header}
-                <div class="chips">${chip} and again ${chip}</div>
-                <button @click=${this.changeTitle}>change title</button>
-                <button @click=${this.changeTag}>change tag</button>
-            </section>
-        `;
-    };
+    private get header(): Template {
+        return tpl`<h2>${this.state.title}</h2>`;
+    }
+
+    private get chip(): Template {
+        return tpl`<span class="chip">${this.state.tag}</span>`;
+    }
+
+    template = (): Template => tpl`
+        <section>
+            ${this.header}
+            <div class="chips">${this.chip} and again ${this.chip}</div>
+            <button @click=${this.changeTitle}>change title</button>
+            <button @click=${this.changeTag}>change tag</button>
+        </section>
+    `;
 }

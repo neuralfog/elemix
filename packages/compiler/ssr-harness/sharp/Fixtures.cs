@@ -391,9 +391,6 @@ public sealed class Fixtures {
     [Get("/props-app")]
     public Reply PropsApp() => Reply.View("fixtures/PropsApp");
 
-    [Get("/proof-destructuring")]
-    public Reply ProofDestructuring() => Reply.View("fixtures/ProofDestructuring");
-
     [Get("/rating-input")]
     public Reply RatingInput() => Reply.View("fixtures/RatingInput");
 

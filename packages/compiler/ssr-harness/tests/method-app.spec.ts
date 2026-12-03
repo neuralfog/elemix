@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('MethodApp', () => {
-    test('method-form template() hydrates: prelude const in one hole, reactive state in another', async ({
+    test('method-form template() hydrates: static field in one hole, reactive state in another', async ({
         page,
     }) => {
         const response = await page.goto('/method-app');

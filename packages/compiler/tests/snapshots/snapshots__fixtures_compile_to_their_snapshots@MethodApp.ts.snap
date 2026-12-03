@@ -17,8 +17,9 @@ export class MethodApp extends Component {
         this.state.count++;
     };
 
+    label = 'count';
+
     $$__view(): DocumentFragment {
-const label = 'count';
 const _r0 = $__clone(_t0);
 const _n1 = _r0.firstChild!.firstChild!;
 const _n2 = _n1.nextSibling!;
@@ -26,7 +27,9 @@ const _n3 = _n1.firstChild!;
 const _n4 = _n2.firstChild!;
 const _n5 = _n2.nextSibling!;
 (_n5 as HTMLElement).onclick = (this.inc);
-_n3.data = label;
+$__effect(() => {
+$__setText(_n3, this.label);
+});
 $__effect(() => {
 $__setText(_n4, this.state.count);
 });

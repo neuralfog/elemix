@@ -12,11 +12,12 @@ export class MethodApp extends Component {
         this.state.count++;
     };
 
+    label = 'count';
+
     template(): Template {
-        const label = 'count';
         return tpl`
             <div class="method">
-                <span class="lbl">${label}</span>
+                <span class="lbl">${this.label}</span>
                 <span class="count">${this.state.count}</span>
                 <button class="inc" @click=${this.inc}>+1</button>
             </div>

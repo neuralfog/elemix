@@ -61,7 +61,7 @@ return _r6;
 });
 (_n5 as HTMLElement).onclick = (this.toggle);
 $__effect(() => {
-$__setText(_n4, this.pick);
+$__setText(_n4, ((this.pick)));
 });
 return _r0;
 }

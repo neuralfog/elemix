@@ -13,7 +13,6 @@ const _t0 = $__template('<div class="method"><span class="lbl"> </span><span cla
 
 export class MethodApp extends Component {
 $$__hydrate(root: Node): void {
-const label = 'count';
 const _n0 = root.firstChild!.firstChild!;
 const _n1 = $__text(_n0);
 const _n2 = _n0.nextSibling!;
@@ -21,7 +20,7 @@ const _n3 = $__text(_n2);
 const _n4 = _n2.nextSibling!;
 (_n4 as HTMLElement).onclick = (this.inc);
 $__effect(() => {
-$__setText(_n1, label);
+$__setText(_n1, this.label);
 });
 $__effect(() => {
 $__setText(_n3, this.state.count);
@@ -34,8 +33,9 @@ $__setText(_n3, this.state.count);
         this.state.count++;
     };
 
+    label = 'count';
+
     $$__view(): DocumentFragment {
-const label = 'count';
 const _r0 = $__clone(_t0);
 const _n1 = _r0.firstChild!.firstChild!;
 const _n2 = _n1.nextSibling!;
@@ -43,7 +43,9 @@ const _n3 = _n1.firstChild!;
 const _n4 = _n2.firstChild!;
 const _n5 = _n2.nextSibling!;
 (_n5 as HTMLElement).onclick = (this.inc);
-_n3.data = label;
+$__effect(() => {
+$__setText(_n3, this.label);
+});
 $__effect(() => {
 $__setText(_n4, this.state.count);
 });

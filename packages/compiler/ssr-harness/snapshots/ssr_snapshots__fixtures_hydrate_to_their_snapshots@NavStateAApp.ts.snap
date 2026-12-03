@@ -22,7 +22,7 @@ const _n3 = _n1.nextSibling!;
 $__effect(() => {
 const _v4 = counter.count;
 $__setAttr(_n0, 'data-count', _v4);
-$__setText(_n2, _v4);
+$__setText(_n2, counter.count);
 });
 }
 
@@ -41,7 +41,7 @@ const _n4 = _n1.nextSibling!;
 $__effect(() => {
 const _v5 = counter.count;
 $__setAttr(_n2, 'data-count', _v5);
-$__setText(_n3, _v5);
+$__setText(_n3, counter.count);
 });
 return _r0;
 }

@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_ssr(&source, false).0"
 input_file: fixtures/NestedTemplateApp.ts
 ---
-import { $__ssrText, $__ssrTpl } from '@neuralfog/elemix/ssr-runtime';
+import { $__ssrText, $__ssrHole, $__ssrTpl } from '@neuralfog/elemix/ssr-runtime';
 import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
@@ -63,7 +63,7 @@ const css = `
 
 export class NestedTemplateApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'nested-template-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><section>`, ($__ssrTpl(`<h2>`, $__ssrText(this.state.title), `</h2>`)), ` <div class="chips">`, ($__ssrTpl(`<span class="chip">`, $__ssrText(this.state.tag), `</span>`)), `<!--$--> and again `, ($__ssrTpl(`<span class="chip">`, $__ssrText(this.state.tag), `</span>`)), `<!--$--></div><button>change title</button><button>change tag</button></section></template></${this.$$__tag ?? 'nested-template-app'}>`];
+return [`<${this.$$__tag ?? 'nested-template-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><section>`, ((this.header)), ` ${(() => {const _h0 = $__ssrHole(((this.chip)));const _h1 = $__ssrHole(((this.chip)));return `<div class="chips" data-t="${_h0[1]},${_h1[1]}">${_h0[0]} and again ${_h1[0]}</div>`;})()}<button>change title</button><button>change tag</button></section></template></${this.$$__tag ?? 'nested-template-app'}>`];
 }
 
 
@@ -80,6 +80,14 @@ return [`<${this.$$__tag ?? 'nested-template-app'}><template shadowrootmode="ope
     changeTag = (): void => {
         this.state.tag = this.state.tag === 'new' ? 'hot' : 'new';
     };
+
+    private get header(): Template {
+        return $__ssrTpl(`<h2>`, $__ssrText(this.state.title), `</h2>`);
+    }
+
+    private get chip(): Template {
+        return $__ssrTpl(`<span class="chip">`, $__ssrText(this.state.tag), `</span>`);
+    }
 
     
 }

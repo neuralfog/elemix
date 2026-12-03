@@ -33,7 +33,7 @@ const _n5 = _n4.nextSibling!;
 $__effect(() => {
 const _v6 = prefs.count;
 $__setAttr(_n2, 'data-count', _v6);
-$__setText(_n3, _v6);
+$__setText(_n3, prefs.count);
 });
 return _r0;
 }

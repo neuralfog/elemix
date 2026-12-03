@@ -253,11 +253,18 @@ fn component(source: &str, class_start: usize, class: &Class) -> Option<Comp> {
             .iter()
             .map(|q| slice(source, q.span))
             .collect();
+        let members = template_members(source, class);
         let holes = tt
             .quasi
             .expressions
             .iter()
-            .map(|e| slice(source, e.span()))
+            .map(|e| {
+                let hole = slice(source, e.span());
+                match hole.trim().strip_prefix("this.") {
+                    Some(name) if members.iter().any(|m| m == name) => format!("({})", hole.trim()),
+                    _ => hole,
+                }
+            })
             .collect();
         return Some(Comp {
             class_start,
@@ -268,6 +275,32 @@ fn component(source: &str, class_start: usize, class: &Class) -> Option<Comp> {
         });
     }
     None
+}
+
+fn template_members(source: &str, class: &Class) -> Vec<String> {
+    let returns_template = |span: Span| {
+        slice(source, span)
+            .split(|c: char| !c.is_alphanumeric())
+            .any(|w| w == "Template")
+    };
+    let mut out = Vec::new();
+    for element in &class.body.body {
+        let (key, annotation) = match element {
+            ClassElement::MethodDefinition(m) if m.kind == MethodDefinitionKind::Get => {
+                (&m.key, m.value.return_type.as_ref().map(|t| t.span))
+            }
+            ClassElement::PropertyDefinition(p) => {
+                (&p.key, p.type_annotation.as_ref().map(|t| t.span))
+            }
+            _ => continue,
+        };
+        if let (PropertyKey::StaticIdentifier(id), Some(span)) = (key, annotation) {
+            if returns_template(span) {
+                out.push(id.name.to_string());
+            }
+        }
+    }
+    out
 }
 
 fn is_template_key(key: &PropertyKey) -> bool {

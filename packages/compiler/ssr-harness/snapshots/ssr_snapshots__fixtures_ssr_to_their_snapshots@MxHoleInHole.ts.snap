@@ -11,7 +11,7 @@ type State = { outer: boolean; inner: boolean; n: number };
 
 export class MxHoleInHole extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-hole-in-hole'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap"><section class="host">`, $__ssrText(this.outerTpl), `</section><button id="toggle-inner">inner</button><button id="toggle-outer">outer</button><button id="bump">bump</button></div></template></${this.$$__tag ?? 'mx-hole-in-hole'}>`];
+return [`<${this.$$__tag ?? 'mx-hole-in-hole'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap"><section class="host">`, $__ssrText((this.outerTpl)), `</section><button id="toggle-inner">inner</button><button id="toggle-outer">outer</button><button id="bump">bump</button></div></template></${this.$$__tag ?? 'mx-hole-in-hole'}>`];
 }
 
     state = $__state<State>({ outer: true, inner: true, n: 1 });

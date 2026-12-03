@@ -91,11 +91,11 @@ $__effect(() => {
 const _v9 = this.state.label;
 $__setAttr(_n0, 'title', _v9);
 $__setAttr(_n1, 'aria-label', _v9);
-$__setText(_n2, _v9);
+$__setText(_n2, this.state.label);
 });
 $__effect(() => {
 const _v10 = this.state.userId;
-$__setText(_v8[0], _v10);
+$__setText(_v8[0], this.state.userId);
 $__setAttr(_n1, 'data-count', _v10);
 });
 $__effect(() => {
@@ -144,11 +144,11 @@ $__effect(() => {
 const _v9 = this.state.label;
 $__setAttr(_n1, 'title', _v9);
 $__setAttr(_n2, 'aria-label', _v9);
-$__setText(_n4, _v9);
+$__setText(_n4, this.state.label);
 });
 $__effect(() => {
 const _v10 = this.state.userId;
-$__setText(_x11, _v10);
+$__setText(_x11, this.state.userId);
 $__setAttr(_n2, 'data-count', _v10);
 });
 $__effect(() => {

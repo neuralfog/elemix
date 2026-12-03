@@ -25,7 +25,7 @@ const _n3 = $__text(_n2);
 const _n4 = root.firstChild!.nextSibling!;
 $__effect(() => {
 const _v5 = this.state.count;
-$__setText(_n1, _v5);
+$__setText(_n1, this.state.count);
 $__setProp(_n4, 'count', _v5);
 });
 $__effect(() => {
@@ -72,7 +72,7 @@ $__setProp(_n5, 'label', ('hello'));
 $__setProp(_n5, 'flag', true);
 $__effect(() => {
 const _v6 = this.state.count;
-$__setText(_n3, _v6);
+$__setText(_n3, this.state.count);
 $__setProp(_n5, 'count', _v6);
 });
 $__effect(() => {

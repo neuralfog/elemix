@@ -164,10 +164,6 @@
         "fixture": "ProfileApp"
     },
     {
-        "tag": "proof-destructuring",
-        "fixture": "ProofDestructuring"
-    },
-    {
         "tag": "props-app",
         "fixture": "PropsApp"
     },

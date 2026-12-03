@@ -170,8 +170,8 @@ $__setProp(_n9, 'heading', (`Count ${this.count}`));
 });
 $__effect(() => {
 const _v22 = this.count;
-$__setText(_n10, _v22);
-$__setText(_x23, _v22);
+$__setText(_n10, this.count);
+$__setText(_x23, this.count);
 $__setAttr(_n12, 'data-count', _v22);
 });
 $__effect(() => {

@@ -30,7 +30,7 @@ const _n5 = _n1.nextSibling!;
 (_n4 as HTMLElement).onclick = (this.inc);
 $__effect(() => {
 const _v6 = this.state.n;
-$__setText(_n3, _v6);
+$__setText(_n3, this.state.n);
 $__setProp(_n5, 'value', _v6);
 });
 return _r0;

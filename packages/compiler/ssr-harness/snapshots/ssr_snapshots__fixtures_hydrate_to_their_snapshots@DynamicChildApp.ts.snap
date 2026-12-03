@@ -45,7 +45,7 @@ const _n4 = $__text(_n3);
 const _n5 = _n3.nextSibling!;
 (_n5 as HTMLElement).onclick = (this.toggle);
 $__effect(() => {
-$__setText(_n4, this.pick);
+$__setText(_n4, ((this.pick)));
 });
 $__fresh(() => {
 $__list(_a2, () => (items), (it) => it.id, (it) => {
@@ -88,7 +88,7 @@ return _r6;
 });
 (_n5 as HTMLElement).onclick = (this.toggle);
 $__effect(() => {
-$__setText(_n4, this.pick);
+$__setText(_n4, ((this.pick)));
 });
 return _r0;
 }

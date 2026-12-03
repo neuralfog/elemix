@@ -293,7 +293,12 @@ fn hydrate_bind(
             let e = b.expr.trim();
             if counts.get(e).copied().unwrap_or(0) >= 2 && !cse.contains_key(e) {
                 let v = ctx.var("v");
-                reactive_hoist.insert(v.clone(), emitter.local(&v, e));
+                let hoist = if shares_value(&bindings, e) {
+                    emitter.local(&v, e)
+                } else {
+                    String::new()
+                };
+                reactive_hoist.insert(v.clone(), hoist);
                 cse.insert(e.to_string(), v);
             }
         }
@@ -302,14 +307,11 @@ fn hydrate_bind(
     let mut group: Vec<(Option<String>, String)> = Vec::new();
     for (b, node) in bindings.iter().zip(&node_for) {
         let name = b.name.as_deref().unwrap_or("");
-        let read: String = match cse.get(b.expr.trim()) {
-            Some(v) => v.clone(),
-            None => b.expr.trim().to_string(),
-        };
-        let tag = if reactive_hoist.contains_key(&read) {
-            Some(read.clone())
-        } else {
-            None
+        let shared = cse.get(b.expr.trim());
+        let tag = shared.filter(|v| reactive_hoist.contains_key(*v)).cloned();
+        let read: String = match shared {
+            Some(v) if !matches!(b.kind, BindingKind::Text) => v.clone(),
+            _ => b.expr.trim().to_string(),
         };
         let g = read.as_str();
         match b.kind {
@@ -510,12 +512,22 @@ fn gen_template(
             let e = b.expr.trim();
             if counts.get(e).copied().unwrap_or(0) >= 2 && !cse.contains_key(e) {
                 let v = ctx.var("v");
+                let used = shares_value(&bindings, e);
                 if is_static_key(e, ctx) {
-                    static_hoists.push(emitter.local(&v, &static_raw(e)));
+                    if used {
+                        static_hoists.push(emitter.local(&v, &static_raw(e)));
+                    }
                 } else if ctx.is_source_free(e) {
-                    static_hoists.push(emitter.local(&v, e));
+                    if used {
+                        static_hoists.push(emitter.local(&v, e));
+                    }
                 } else {
-                    reactive_hoist.insert(v.clone(), emitter.local(&v, e));
+                    let hoist = if used {
+                        emitter.local(&v, e)
+                    } else {
+                        String::new()
+                    };
+                    reactive_hoist.insert(v.clone(), hoist);
                 }
                 cse.insert(e.to_string(), v);
             }
@@ -528,15 +540,12 @@ fn gen_template(
         let name = b.name.as_deref().unwrap_or("");
         let stat = is_grouped(&b.kind) && is_static_key(b.expr.trim(), ctx);
         let one_shot = stat || (is_grouped(&b.kind) && ctx.is_source_free(b.expr.trim()));
-        let read: String = match cse.get(b.expr.trim()) {
-            Some(v) => v.clone(),
-            None if stat => static_raw(b.expr.trim()),
-            None => b.expr.trim().to_string(),
-        };
-        let tag = if reactive_hoist.contains_key(&read) {
-            Some(read.clone())
-        } else {
-            None
+        let shared = cse.get(b.expr.trim());
+        let tag = shared.filter(|v| reactive_hoist.contains_key(*v)).cloned();
+        let read: String = match shared {
+            Some(v) if !matches!(b.kind, BindingKind::Text) => v.clone(),
+            _ if stat => static_raw(b.expr.trim()),
+            _ => b.expr.trim().to_string(),
         };
         let g = read.as_str();
         match b.kind {
@@ -622,7 +631,12 @@ fn emit_effects(
             None => lines.push(emitter.bind_group(std::slice::from_ref(write))),
             Some(var) => {
                 if emitted.insert(var.as_str()) {
-                    let mut effect = vec![reactive_hoist[var].clone()];
+                    let hoist = &reactive_hoist[var];
+                    let mut effect = if hoist.is_empty() {
+                        Vec::new()
+                    } else {
+                        vec![hoist.clone()]
+                    };
                     for (t, w) in group {
                         if t.as_deref() == Some(var.as_str()) {
                             effect.push(w.clone());
@@ -947,6 +961,12 @@ fn strip_brackets(s: &str) -> String {
         .and_then(|x| x.strip_suffix(']'))
         .unwrap_or(t)
         .to_string()
+}
+
+fn shares_value(bindings: &[crate::grammar::Binding], expr: &str) -> bool {
+    bindings.iter().any(|b| {
+        is_grouped(&b.kind) && !matches!(b.kind, BindingKind::Text) && b.expr.trim() == expr
+    })
 }
 
 fn is_grouped(k: &BindingKind) -> bool {

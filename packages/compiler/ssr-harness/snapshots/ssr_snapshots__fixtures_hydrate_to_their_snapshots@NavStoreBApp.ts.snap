@@ -20,7 +20,7 @@ const _n2 = $__text(_n1);
 $__effect(() => {
 const _v3 = prefs.count;
 $__setAttr(_n0, 'data-count', _v3);
-$__setText(_n2, _v3);
+$__setText(_n2, prefs.count);
 });
 }
 
@@ -32,7 +32,7 @@ const _n2 = _n1.firstChild!.firstChild!;
 $__effect(() => {
 const _v3 = prefs.count;
 $__setAttr(_n1, 'data-count', _v3);
-$__setText(_n2, _v3);
+$__setText(_n2, prefs.count);
 });
 return _r0;
 }

@@ -40,9 +40,9 @@ const _n14 = _n13.nextSibling!;
 (_n14 as HTMLElement).onclick = (this.push);
 $__effect(() => {
 const _v15 = this.count;
-$__setText(_n9, _v15);
+$__setText(_n9, this.count);
 $__setAttr(_n10, 'data-count', _v15);
-$__setText(_n11, _v15);
+$__setText(_n11, this.count);
 });
 $__child(_s4[0], $__resume(_s4[1], (_r16) => (this.show ? (() => {
 $__effect(() => {
@@ -149,9 +149,9 @@ return _r15;
 (_n11 as HTMLElement).onclick = (this.push);
 $__effect(() => {
 const _v12 = this.count;
-$__setText(_n4, _v12);
+$__setText(_n4, this.count);
 $__setAttr(_n3, 'data-count', _v12);
-$__setText(_n8, _v12);
+$__setText(_n8, this.count);
 });
 return _r0;
 }
