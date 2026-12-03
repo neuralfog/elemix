@@ -35,12 +35,10 @@ const bodyInner = (html: string): string => {
 
 const ELEMIX_PREFIX = '/_elemix/';
 
-const bundleSources = (): string[] => {
+const bundleSources = (root: ParentNode): string[] => {
     const out: string[] = [];
     for (const s of Array.from(
-        document.body.querySelectorAll<HTMLScriptElement>(
-            'script[type="module"][src]',
-        ),
+        root.querySelectorAll<HTMLScriptElement>('script[type="module"][src]'),
     )) {
         const url = new URL(s.src, location.href);
         if (
@@ -53,8 +51,8 @@ const bundleSources = (): string[] => {
     return out;
 };
 
-const loadBundles = async (): Promise<void> => {
-    for (const src of bundleSources()) {
+const loadBundles = async (root: ParentNode): Promise<void> => {
+    for (const src of bundleSources(root)) {
         try {
             await import(src);
         } catch {}
@@ -100,18 +98,25 @@ const mergeHead = (incoming: HTMLHeadElement): void => {
 
 let inflight: AbortController | undefined;
 
-const swap = async (html: string): Promise<void> => {
+const swap = async (
+    html: string,
+    signal: AbortSignal,
+    commit: () => void,
+): Promise<void> => {
+    const incoming = new DOMParser().parseFromString(html, 'text/html');
+    await loadBundles(incoming.body);
+    if (signal.aborted) return;
+    commit();
     $__resetModuleStates();
     $__resetContext();
     $__resetViewData();
-    const incoming = new DOMParser().parseFromString(html, 'text/html');
     mergeHead(incoming.head);
 
+    document.dispatchEvent(new Event('elemix:beforeswap'));
     (document.body as unknown as UnsafeBody).setHTMLUnsafe(bodyInner(html), {
         sanitizer: navSanitizerConfig(),
     });
-
-    await loadBundles();
+    document.dispatchEvent(new Event('elemix:afterswap'));
 };
 
 const run = async (url: string, push: boolean): Promise<void> => {
@@ -138,13 +143,17 @@ const run = async (url: string, push: boolean): Promise<void> => {
     }
     if (controller.signal.aborted) return;
 
-    if (push) history.pushState(null, '', target);
-    else if (target !== location.href) history.replaceState(null, '', target);
+    const commit = (): void => {
+        if (push) history.pushState(null, '', target);
+        else if (target !== location.href)
+            history.replaceState(null, '', target);
+    };
     try {
-        await swap(html);
+        await swap(html, controller.signal, commit);
     } catch {
         return hard(target);
     }
+    if (controller.signal.aborted) return;
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 };
 
