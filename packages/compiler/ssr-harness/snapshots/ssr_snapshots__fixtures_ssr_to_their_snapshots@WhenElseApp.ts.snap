@@ -28,4 +28,3 @@ return [`<${this.$$__tag ?? 'when-else-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('when-else-app', WhenElseApp);
 WhenElseApp.prototype.$$__tag = 'when-else-app';
-WhenElseApp.$$__propSafe = true;

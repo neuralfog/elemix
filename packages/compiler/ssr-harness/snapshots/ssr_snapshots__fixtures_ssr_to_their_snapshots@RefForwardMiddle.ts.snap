@@ -25,4 +25,3 @@ return [`<${this.$$__tag ?? 'ref-forward-middle'}><template shadowrootmode="open
 }
 $__defineComponent('ref-forward-middle', RefForwardMiddle);
 RefForwardMiddle.prototype.$$__tag = 'ref-forward-middle';
-RefForwardMiddle.$$__propSafe = true;

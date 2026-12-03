@@ -69,4 +69,3 @@ return [`<${this.$$__tag ?? 'mx-list-transitions'}><template shadowrootmode="ope
 }
 $__defineComponent('mx-list-transitions', MxListTransitions);
 MxListTransitions.prototype.$$__tag = 'mx-list-transitions';
-MxListTransitions.$$__propSafe = true;

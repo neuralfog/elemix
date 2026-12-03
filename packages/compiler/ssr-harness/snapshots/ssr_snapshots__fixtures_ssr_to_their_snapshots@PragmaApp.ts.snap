@@ -23,4 +23,3 @@ return [`<${this.$$__tag ?? 'pragma-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('pragma-app', PragmaApp);
 PragmaApp.prototype.$$__tag = 'pragma-app';
-PragmaApp.$$__propSafe = true;

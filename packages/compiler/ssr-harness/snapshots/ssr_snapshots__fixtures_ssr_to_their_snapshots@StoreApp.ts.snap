@@ -56,4 +56,3 @@ return [`<${this.$$__tag ?? 'store-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('store-app', StoreApp);
 StoreApp.prototype.$$__tag = 'store-app';
-StoreApp.$$__propSafe = true;

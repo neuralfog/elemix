@@ -124,4 +124,3 @@ return [`<${this.$$__tag ?? 'deep-state-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('deep-state-app', DeepStateApp);
 DeepStateApp.prototype.$$__tag = 'deep-state-app';
-DeepStateApp.$$__propSafe = true;

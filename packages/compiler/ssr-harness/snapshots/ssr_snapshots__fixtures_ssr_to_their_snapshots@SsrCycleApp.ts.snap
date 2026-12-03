@@ -33,4 +33,3 @@ return [`<${this.$$__tag ?? 'ssr-cycle-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('ssr-cycle-app', SsrCycleApp);
 SsrCycleApp.prototype.$$__tag = 'ssr-cycle-app';
-SsrCycleApp.$$__propSafe = true;

@@ -61,4 +61,3 @@ return [`<${this.$$__tag ?? 'mx-render-list'}><template shadowrootmode="open" sh
 }
 $__defineComponent('mx-render-list', MxRenderList);
 MxRenderList.prototype.$$__tag = 'mx-render-list';
-MxRenderList.$$__propSafe = true;

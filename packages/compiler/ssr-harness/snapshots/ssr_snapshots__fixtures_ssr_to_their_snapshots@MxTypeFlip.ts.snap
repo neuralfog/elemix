@@ -60,4 +60,3 @@ return [`<${this.$$__tag ?? 'mx-type-flip'}><template shadowrootmode="open" shad
 }
 $__defineComponent('mx-type-flip', MxTypeFlip);
 MxTypeFlip.prototype.$$__tag = 'mx-type-flip';
-MxTypeFlip.$$__propSafe = true;

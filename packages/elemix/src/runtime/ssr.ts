@@ -6,18 +6,6 @@ export { $__setContext } from './context';
 
 const TEXT: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 
-const DATA_H: Record<string, string> = {
-    '&': '&amp;',
-    "'": '&#39;',
-    '<': '&lt;',
-};
-
-export const $__ssrData = (props: Record<string, unknown>): string => {
-    for (const _ in props)
-        return ` data-h='${JSON.stringify(props).replace(/[&'<]/g, (c) => DATA_H[c] ?? c)}'`;
-    return '';
-};
-
 const ATTR: Record<string, string> = {
     '&': '&amp;',
     '"': '&quot;',
@@ -241,16 +229,14 @@ export const $__ssrChild = (
         | undefined;
     if (ctor === undefined) return '';
     const clientOnly = (ctor as { $$__client?: boolean }).$$__client === true;
-    const propSafe = (ctor as { $$__propSafe?: boolean }).$$__propSafe === true;
-    const inject = `${attrs}${clientOnly || !propSafe ? $__ssrData(props) : ''}`;
     const hasSlot =
         slot !== undefined &&
         slot !== '' &&
         !(Array.isArray(slot) && slot.length === 0);
     if (clientOnly) {
         return hasSlot
-            ? [`<${tag}${inject}>`, slot as Rope, `</${tag}>`]
-            : `<${tag}${inject}></${tag}>`;
+            ? [`<${tag}${attrs}>`, slot as Rope, `</${tag}>`]
+            : `<${tag}${attrs}></${tag}>`;
     }
     const child = new ctor();
     if (slotNames !== undefined && slotNames.length > 0) {
@@ -264,13 +250,13 @@ export const $__ssrChild = (
     child.$$__beforeMount?.();
     const rendered = child.$$__ssr();
     const parts: Rope[] = Array.isArray(rendered) ? rendered : [rendered];
-    if (inject !== '') {
+    if (attrs !== '') {
         const first = parts[0];
         if (typeof first === 'string') {
             const open = `<${tag}`;
             parts[0] = first.startsWith(open)
-                ? `${open}${inject}${first.slice(open.length)}`
-                : first.replace(open, `${open}${inject}`);
+                ? `${open}${attrs}${first.slice(open.length)}`
+                : first.replace(open, `${open}${attrs}`);
         }
     }
     if (!hasSlot) return parts;

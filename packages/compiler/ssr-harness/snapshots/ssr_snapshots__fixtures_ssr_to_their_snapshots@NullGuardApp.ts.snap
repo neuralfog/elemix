@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'null-guard-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('null-guard-app', NullGuardApp);
 NullGuardApp.prototype.$$__tag = 'null-guard-app';
-NullGuardApp.$$__propSafe = true;

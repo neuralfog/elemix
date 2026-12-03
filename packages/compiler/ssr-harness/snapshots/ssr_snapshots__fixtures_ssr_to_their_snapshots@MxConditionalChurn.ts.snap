@@ -36,4 +36,3 @@ return [`<${this.$$__tag ?? 'mx-conditional-churn'}><template shadowrootmode="op
 }
 $__defineComponent('mx-conditional-churn', MxConditionalChurn);
 MxConditionalChurn.prototype.$$__tag = 'mx-conditional-churn';
-MxConditionalChurn.$$__propSafe = true;

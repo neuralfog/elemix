@@ -63,4 +63,3 @@ return [`<${this.$$__tag ?? 'derived-app'}><template shadowrootmode="open" shado
 }
 $__defineComponent('derived-app', DerivedApp);
 DerivedApp.prototype.$$__tag = 'derived-app';
-DerivedApp.$$__propSafe = true;

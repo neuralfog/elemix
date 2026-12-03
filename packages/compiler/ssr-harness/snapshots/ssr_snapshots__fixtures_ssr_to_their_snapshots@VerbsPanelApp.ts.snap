@@ -29,4 +29,3 @@ return [`<${this.$$__tag ?? 'verbs-panel-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('verbs-panel-app', VerbsPanelApp);
 VerbsPanelApp.prototype.$$__tag = 'verbs-panel-app';
-VerbsPanelApp.$$__propSafe = true;

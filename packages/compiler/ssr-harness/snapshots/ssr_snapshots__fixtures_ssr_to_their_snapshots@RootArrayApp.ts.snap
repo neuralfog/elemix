@@ -22,4 +22,3 @@ return [`<${this.$$__tag ?? 'root-array-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('root-array-app', RootArrayApp);
 RootArrayApp.prototype.$$__tag = 'root-array-app';
-RootArrayApp.$$__propSafe = true;

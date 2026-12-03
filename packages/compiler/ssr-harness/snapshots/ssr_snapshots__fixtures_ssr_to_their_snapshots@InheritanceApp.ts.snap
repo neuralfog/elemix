@@ -35,7 +35,6 @@ return [`<${this.$$__tag ?? 'inherit-base'}><template shadowrootmode="open" shad
 }
 $__defineComponent('inherit-base', InheritBase);
 InheritBase.prototype.$$__tag = 'inherit-base';
-InheritBase.$$__propSafe = true;
 
 export class InheritDerived extends InheritBase {
 
@@ -49,4 +48,3 @@ export class InheritDerived extends InheritBase {
 }
 $__defineComponent('inherit-derived', InheritDerived);
 InheritDerived.prototype.$$__tag = 'inherit-derived';
-InheritDerived.$$__propSafe = true;

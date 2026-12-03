@@ -50,37 +50,6 @@ pub fn expand(source: &str) -> Result<String, ExpandError> {
     expand_mode(source, false, false, false)
 }
 
-fn props_safe(body: &str) -> bool {
-    let key = "this.props";
-    let mut base = 0;
-    while let Some(rel) = body[base..].find(key) {
-        let pos = base + rel;
-        base = pos + key.len();
-        if pos > 0 {
-            let prev = body[..pos].chars().next_back().unwrap();
-            if prev.is_alphanumeric() || prev == '_' || prev == '$' || prev == '.' {
-                continue;
-            }
-        }
-        let rest = &body[base..];
-        if !rest.starts_with('.') {
-            return false;
-        }
-        let ident = &rest[1..];
-        let end = ident
-            .char_indices()
-            .find(|(_, c)| !(c.is_alphanumeric() || *c == '_' || *c == '$'))
-            .map_or(ident.len(), |(i, _)| i);
-        if end == 0 {
-            return false;
-        }
-        if let Some('.' | '(' | '[' | '?' | '`') = ident[end..].chars().next() {
-            return false;
-        }
-    }
-    true
-}
-
 pub fn expand_mode(
     source: &str,
     ssr: bool,
@@ -280,9 +249,6 @@ pub fn expand_mode(
             let tag = meta.tag.unwrap_or_else(|| kebab(&class.name));
             after.push_str(&format!("\n$__defineComponent('{tag}', {});", class.name));
             after.push_str(&format!("\n{}.prototype.$$__tag = '{tag}';", class.name));
-            if ssr && !meta.client && props_safe(&source[class.body_open..class.end]) {
-                after.push_str(&format!("\n{}.$$__propSafe = true;", class.name));
-            }
         }
         if let Some(df) = &class.document_field {
             edits.push((df.strip.0, df.strip.1, String::new()));

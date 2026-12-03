@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'ref-forward-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('ref-forward-app', RefForwardApp);
 RefForwardApp.prototype.$$__tag = 'ref-forward-app';
-RefForwardApp.$$__propSafe = true;

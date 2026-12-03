@@ -20,5 +20,4 @@ return [`<${this.$$__tag ?? 'shadow-nav-about-app'}><template shadowrootmode="op
 }
 $__defineComponent('shadow-nav-about-app', ShadowNavAboutApp);
 ShadowNavAboutApp.prototype.$$__tag = 'shadow-nav-about-app';
-ShadowNavAboutApp.$$__propSafe = true;
 ShadowNavAboutApp.$$__document = ShadowNavDocument;

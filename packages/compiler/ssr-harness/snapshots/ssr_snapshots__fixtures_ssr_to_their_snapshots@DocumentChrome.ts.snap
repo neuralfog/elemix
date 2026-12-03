@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'document-chrome'}><template shadowrootmode="open" s
 }
 $__defineComponent('document-chrome', DocumentChrome);
 DocumentChrome.prototype.$$__tag = 'document-chrome';
-DocumentChrome.$$__propSafe = true;

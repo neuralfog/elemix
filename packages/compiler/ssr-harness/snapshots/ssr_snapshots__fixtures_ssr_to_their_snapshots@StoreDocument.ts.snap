@@ -18,4 +18,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Stor
 }
 $__defineComponent('store-document', StoreDocument);
 StoreDocument.prototype.$$__tag = 'store-document';
-StoreDocument.$$__propSafe = true;

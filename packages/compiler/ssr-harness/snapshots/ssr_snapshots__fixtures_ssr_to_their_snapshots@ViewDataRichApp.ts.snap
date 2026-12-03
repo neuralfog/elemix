@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'view-data-rich-app'}><template shadowrootmode="open
 }
 $__defineComponent('view-data-rich-app', ViewDataRichApp);
 ViewDataRichApp.prototype.$$__tag = 'view-data-rich-app';
-ViewDataRichApp.$$__propSafe = true;

@@ -21,5 +21,4 @@ return [`<${this.$$__tag ?? 'vd-nav-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('vd-nav-app', VdNavApp);
 VdNavApp.prototype.$$__tag = 'vd-nav-app';
-VdNavApp.$$__propSafe = true;
 VdNavApp.$$__document = VdNavDocument;

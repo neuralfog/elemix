@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'ssr-store-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('ssr-store-app', SsrStoreApp);
 SsrStoreApp.prototype.$$__tag = 'ssr-store-app';
-SsrStoreApp.$$__propSafe = true;

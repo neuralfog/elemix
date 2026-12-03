@@ -90,7 +90,8 @@ fn prop_values_are_substituted_into_inlined_body() {
     assert_eq!(inlined, 1);
     assert!(!optimised.contains("$__ssrChild('props-child'"));
     assert!(optimised.contains("class=\"label\""));
-    assert!(optimised.matches("hello").count() >= 2);
+    assert!(optimised.contains("hello"));
+    assert!(!optimised.contains("data-h"));
 }
 
 #[test]

@@ -49,4 +49,3 @@ return [`<${this.$$__tag ?? 'signal-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('signal-app', SignalApp);
 SignalApp.prototype.$$__tag = 'signal-app';
-SignalApp.$$__propSafe = true;

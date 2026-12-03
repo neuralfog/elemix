@@ -103,4 +103,3 @@ return [`<${this.$$__tag ?? 'slot-holes-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('slot-holes-app', SlotHolesApp);
 SlotHolesApp.prototype.$$__tag = 'slot-holes-app';
-SlotHolesApp.$$__propSafe = true;

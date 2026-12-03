@@ -94,4 +94,3 @@ return [`<${this.$$__tag ?? 'card-list-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('card-list-app', CardListApp);
 CardListApp.prototype.$$__tag = 'card-list-app';
-CardListApp.$$__propSafe = true;

@@ -50,4 +50,3 @@ return [`<${this.$$__tag ?? 'counter-app'}><template shadowrootmode="open" shado
 }
 $__defineComponent('counter-app', CounterApp);
 CounterApp.prototype.$$__tag = 'counter-app';
-CounterApp.$$__propSafe = true;

@@ -26,4 +26,3 @@ return [`<${this.$$__tag ?? 'multi-root-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('multi-root-app', MultiRootApp);
 MultiRootApp.prototype.$$__tag = 'multi-root-app';
-MultiRootApp.$$__propSafe = true;

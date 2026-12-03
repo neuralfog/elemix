@@ -24,4 +24,3 @@ return [`<${this.$$__tag ?? 'view-data-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('view-data-app', ViewDataApp);
 ViewDataApp.prototype.$$__tag = 'view-data-app';
-ViewDataApp.$$__propSafe = true;

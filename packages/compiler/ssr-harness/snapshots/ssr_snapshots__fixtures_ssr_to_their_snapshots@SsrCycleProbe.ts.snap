@@ -38,4 +38,3 @@ return [`<${this.$$__tag ?? 'ssr-cycle-probe'}><template shadowrootmode="open" s
 }
 $__defineComponent('ssr-cycle-probe', SsrCycleProbe);
 SsrCycleProbe.prototype.$$__tag = 'ssr-cycle-probe';
-SsrCycleProbe.$$__propSafe = true;

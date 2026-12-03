@@ -51,4 +51,3 @@ return [`<${this.$$__tag ?? 'log-view'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('log-view', LogView);
 LogView.prototype.$$__tag = 'log-view';
-LogView.$$__propSafe = true;

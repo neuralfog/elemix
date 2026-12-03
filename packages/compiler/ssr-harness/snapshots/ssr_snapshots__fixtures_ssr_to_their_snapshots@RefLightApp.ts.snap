@@ -32,4 +32,3 @@ return [`<${this.$$__tag ?? 'ref-light-app'}><input class="light-field" type="te
 }
 $__defineComponent('ref-light-app', RefLightApp);
 RefLightApp.prototype.$$__tag = 'ref-light-app';
-RefLightApp.$$__propSafe = true;

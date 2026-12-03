@@ -84,4 +84,3 @@ return [`<${this.$$__tag ?? 'model-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('model-app', ModelApp);
 ModelApp.prototype.$$__tag = 'model-app';
-ModelApp.$$__propSafe = true;

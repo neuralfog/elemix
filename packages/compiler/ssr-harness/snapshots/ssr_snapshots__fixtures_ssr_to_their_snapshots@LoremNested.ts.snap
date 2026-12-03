@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'lorem-nested'}><template shadowrootmode="open" shad
 }
 $__defineComponent('lorem-nested', LoremNested);
 LoremNested.prototype.$$__tag = 'lorem-nested';
-LoremNested.$$__propSafe = true;

@@ -8,7 +8,7 @@ test.describe('SsrPropsAppClientChild', () => {
         const served = (await response?.text()) ?? '';
         expect(served).toContain('class="pcount">0</span>');
         expect(served).toContain('class="ptags">a</span>');
-        expect(served).toContain('data-h=');
+        expect(served).not.toContain('data-h');
         expect(served).not.toContain('class="child"');
         expect(served).not.toContain('class="label"');
 

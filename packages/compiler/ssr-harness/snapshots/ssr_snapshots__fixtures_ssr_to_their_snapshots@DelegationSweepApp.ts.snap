@@ -80,4 +80,3 @@ return [`<${this.$$__tag ?? 'delegation-sweep-app'}><template shadowrootmode="op
 }
 $__defineComponent('delegation-sweep-app', DelegationSweepApp);
 DelegationSweepApp.prototype.$$__tag = 'delegation-sweep-app';
-DelegationSweepApp.$$__propSafe = true;

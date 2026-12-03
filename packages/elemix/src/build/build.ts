@@ -11,7 +11,6 @@ type View = { key: string; source: string; export?: string | null };
 type ChildMeta = {
     tag: string;
     cls: string;
-    propSafe: boolean;
     simple: boolean;
     body: string;
 };

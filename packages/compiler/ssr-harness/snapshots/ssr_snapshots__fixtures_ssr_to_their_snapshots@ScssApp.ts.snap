@@ -28,4 +28,3 @@ return [`<${this.$$__tag ?? 'scss-app'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('scss-app', ScssApp);
 ScssApp.prototype.$$__tag = 'scss-app';
-ScssApp.$$__propSafe = true;

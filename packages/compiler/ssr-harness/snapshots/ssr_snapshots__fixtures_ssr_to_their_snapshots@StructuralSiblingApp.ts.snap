@@ -22,4 +22,3 @@ return [`<${this.$$__tag ?? 'structural-sibling-app'}><template shadowrootmode="
 }
 $__defineComponent('structural-sibling-app', StructuralSiblingApp);
 StructuralSiblingApp.prototype.$$__tag = 'structural-sibling-app';
-StructuralSiblingApp.$$__propSafe = true;

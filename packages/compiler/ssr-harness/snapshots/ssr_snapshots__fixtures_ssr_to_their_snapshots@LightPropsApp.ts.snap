@@ -1,0 +1,34 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LightPropsApp.ts
+---
+import { $__ssrText, $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import './LightPropsChild';
+
+type State = { count: number; tags: string[] };
+
+export class LightPropsApp extends Component {
+    static $$__noShadow = true;
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'light-props-app'}><div class="count">`, $__ssrText(this.state.count), `</div>`, $__ssrChild('light-props-child', {label: (`count ${this.state.count}`), tags: (this.state.tags), at: (this.at), onBump: (this.bump)}), `<button class="push">push</button></${this.$$__tag ?? 'light-props-app'}>`];
+}
+
+    at = new Date(0);
+
+    state = $__state<State>({ count: 0, tags: ['a'] });
+
+    bump = (): void => {
+        this.state.count++;
+    };
+
+    push = (): void => {
+        this.state.tags.push('b');
+    };
+
+    
+}
+$__defineComponent('light-props-app', LightPropsApp);
+LightPropsApp.prototype.$$__tag = 'light-props-app';

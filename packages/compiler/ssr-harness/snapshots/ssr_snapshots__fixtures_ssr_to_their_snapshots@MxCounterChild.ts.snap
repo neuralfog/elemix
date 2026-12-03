@@ -24,4 +24,3 @@ return [`<${this.$$__tag ?? 'mx-counter-child'}><template shadowrootmode="open" 
 }
 $__defineComponent('mx-counter-child', MxCounterChild);
 MxCounterChild.prototype.$$__tag = 'mx-counter-child';
-MxCounterChild.$$__propSafe = true;

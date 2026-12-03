@@ -70,4 +70,3 @@ return [`<${this.$$__tag ?? 'interp-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('interp-app', InterpApp);
 InterpApp.prototype.$$__tag = 'interp-app';
-InterpApp.$$__propSafe = true;

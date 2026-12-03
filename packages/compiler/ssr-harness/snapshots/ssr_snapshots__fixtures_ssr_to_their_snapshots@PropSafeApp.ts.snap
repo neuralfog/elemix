@@ -23,4 +23,3 @@ return [`<${this.$$__tag ?? 'prop-safe-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('prop-safe-app', PropSafeApp);
 PropSafeApp.prototype.$$__tag = 'prop-safe-app';
-PropSafeApp.$$__propSafe = true;

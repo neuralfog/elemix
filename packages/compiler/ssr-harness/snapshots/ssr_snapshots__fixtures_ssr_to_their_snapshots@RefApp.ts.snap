@@ -88,4 +88,3 @@ return [`<${this.$$__tag ?? 'ref-app'}><template shadowrootmode="open" shadowroo
 }
 $__defineComponent('ref-app', RefApp);
 RefApp.prototype.$$__tag = 'ref-app';
-RefApp.$$__propSafe = true;

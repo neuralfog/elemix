@@ -54,4 +54,3 @@ return [`<${this.$$__tag ?? 'multi-root-delegation-app'}><template shadowrootmod
 }
 $__defineComponent('multi-root-delegation-app', MultiRootDelegationApp);
 MultiRootDelegationApp.prototype.$$__tag = 'multi-root-delegation-app';
-MultiRootDelegationApp.$$__propSafe = true;

@@ -20,4 +20,3 @@ return [`<${this.$$__tag ?? 'slot-hole-badge'}><template shadowrootmode="open" s
 }
 $__defineComponent('slot-hole-badge', SlotHoleBadge);
 SlotHoleBadge.prototype.$$__tag = 'slot-hole-badge';
-SlotHoleBadge.$$__propSafe = true;

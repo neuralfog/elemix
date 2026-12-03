@@ -42,4 +42,3 @@ return [`<${this.$$__tag ?? 'mx-conditional-in-row'}><template shadowrootmode="o
 }
 $__defineComponent('mx-conditional-in-row', MxConditionalInRow);
 MxConditionalInRow.prototype.$$__tag = 'mx-conditional-in-row';
-MxConditionalInRow.$$__propSafe = true;

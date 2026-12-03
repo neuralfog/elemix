@@ -56,4 +56,3 @@ return [`<${this.$$__tag ?? 'mx-list-of-components'}><template shadowrootmode="o
 }
 $__defineComponent('mx-list-of-components', MxListOfComponents);
 MxListOfComponents.prototype.$$__tag = 'mx-list-of-components';
-MxListOfComponents.$$__propSafe = true;

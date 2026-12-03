@@ -111,4 +111,3 @@ return [`<${this.$$__tag ?? 'primitive-state-app'}><template shadowrootmode="ope
 }
 $__defineComponent('primitive-state-app', PrimitiveStateApp);
 PrimitiveStateApp.prototype.$$__tag = 'primitive-state-app';
-PrimitiveStateApp.$$__propSafe = true;

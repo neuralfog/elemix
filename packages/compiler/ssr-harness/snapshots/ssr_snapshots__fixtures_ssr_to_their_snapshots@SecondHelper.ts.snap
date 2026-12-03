@@ -16,7 +16,6 @@ return [`<${this.$$__tag ?? 'plain-note'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('plain-note', PlainNote);
 PlainNote.prototype.$$__tag = 'plain-note';
-PlainNote.$$__propSafe = true;
 
 export class TitledNote extends Component {
 $$__ssr(): unknown[] {
@@ -28,4 +27,3 @@ return [`<${this.$$__tag ?? 'titled-note'}><template shadowrootmode="open" shado
 }
 $__defineComponent('titled-note', TitledNote);
 TitledNote.prototype.$$__tag = 'titled-note';
-TitledNote.$$__propSafe = true;

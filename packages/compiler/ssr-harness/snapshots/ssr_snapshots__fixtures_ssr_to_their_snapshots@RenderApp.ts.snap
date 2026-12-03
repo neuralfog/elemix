@@ -75,4 +75,3 @@ return [`<${this.$$__tag ?? 'render-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('render-app', RenderApp);
 RenderApp.prototype.$$__tag = 'render-app';
-RenderApp.$$__propSafe = true;

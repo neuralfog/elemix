@@ -1,0 +1,25 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LightPropsChild.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    label: string;
+    tags: string[];
+    at: Date;
+    onBump: () => void;
+};
+
+export class LightPropsChild extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'light-props-child'}><template shadowrootmode="open" shadowrootserializable=""><div class="light-child"><span class="label">`, $__ssrText(this.props.label), `</span><span class="tags">`, $__ssrText(this.props.tags.join(',')), `</span><span class="at">`, $__ssrText(this.props.at instanceof Date ? 'date' : typeof this.props.at), `</span><button class="bump">bump</button></div></template></${this.$$__tag ?? 'light-props-child'}>`];
+}
+
+    
+}
+$__defineComponent('light-props-child', LightPropsChild);
+LightPropsChild.prototype.$$__tag = 'light-props-child';

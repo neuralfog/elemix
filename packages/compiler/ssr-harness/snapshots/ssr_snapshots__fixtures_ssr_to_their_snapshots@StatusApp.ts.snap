@@ -128,4 +128,3 @@ return [`<${this.$$__tag ?? 'status-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('status-app', StatusApp);
 StatusApp.prototype.$$__tag = 'status-app';
-StatusApp.$$__propSafe = true;

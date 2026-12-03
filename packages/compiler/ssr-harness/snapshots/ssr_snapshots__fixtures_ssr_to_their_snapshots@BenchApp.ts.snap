@@ -173,4 +173,3 @@ return [`<${this.$$__tag ?? 'bench-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('bench-app', BenchApp);
 BenchApp.prototype.$$__tag = 'bench-app';
-BenchApp.$$__propSafe = true;

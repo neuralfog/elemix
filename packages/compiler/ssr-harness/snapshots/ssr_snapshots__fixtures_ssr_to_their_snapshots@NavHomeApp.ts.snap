@@ -25,5 +25,4 @@ return [`<${this.$$__tag ?? 'nav-home-app'}><template shadowrootmode="open" shad
 }
 $__defineComponent('nav-home-app', NavHomeApp);
 NavHomeApp.prototype.$$__tag = 'nav-home-app';
-NavHomeApp.$$__propSafe = true;
 NavHomeApp.$$__document = NavDocument;

@@ -20,5 +20,4 @@ return [`<${this.$$__tag ?? 'nav-state-b-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('nav-state-b-app', NavStateBApp);
 NavStateBApp.prototype.$$__tag = 'nav-state-b-app';
-NavStateBApp.$$__propSafe = true;
 NavStateBApp.$$__document = StateDocument;

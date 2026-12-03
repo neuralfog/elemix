@@ -27,4 +27,3 @@ return [`<${this.$$__tag ?? 'model-deep-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('model-deep-app', ModelDeepApp);
 ModelDeepApp.prototype.$$__tag = 'model-deep-app';
-ModelDeepApp.$$__propSafe = true;

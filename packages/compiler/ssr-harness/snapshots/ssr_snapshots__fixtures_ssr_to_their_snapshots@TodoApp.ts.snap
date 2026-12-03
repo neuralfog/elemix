@@ -104,4 +104,3 @@ return [`<${this.$$__tag ?? 'todo-app'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('todo-app', TodoApp);
 TodoApp.prototype.$$__tag = 'todo-app';
-TodoApp.$$__propSafe = true;

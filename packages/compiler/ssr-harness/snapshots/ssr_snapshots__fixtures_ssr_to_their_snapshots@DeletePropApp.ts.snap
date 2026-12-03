@@ -22,4 +22,3 @@ return [`<${this.$$__tag ?? 'delete-prop-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('delete-prop-app', DeletePropApp);
 DeletePropApp.prototype.$$__tag = 'delete-prop-app';
-DeletePropApp.$$__propSafe = true;

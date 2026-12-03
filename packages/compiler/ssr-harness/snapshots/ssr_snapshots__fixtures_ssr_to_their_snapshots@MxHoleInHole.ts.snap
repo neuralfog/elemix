@@ -44,4 +44,3 @@ return [`<${this.$$__tag ?? 'mx-hole-in-hole'}><template shadowrootmode="open" s
 }
 $__defineComponent('mx-hole-in-hole', MxHoleInHole);
 MxHoleInHole.prototype.$$__tag = 'mx-hole-in-hole';
-MxHoleInHole.$$__propSafe = true;

@@ -18,4 +18,3 @@ return [`<${this.$$__tag ?? 'child-attr-app'}><template shadowrootmode="open" sh
 }
 $__defineComponent('child-attr-app', ChildAttrApp);
 ChildAttrApp.prototype.$$__tag = 'child-attr-app';
-ChildAttrApp.$$__propSafe = true;

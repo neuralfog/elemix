@@ -36,4 +36,3 @@ return [`<${this.$$__tag ?? 'props-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('props-app', PropsApp);
 PropsApp.prototype.$$__tag = 'props-app';
-PropsApp.$$__propSafe = true;

@@ -29,4 +29,3 @@ return [`<${this.$$__tag ?? 'slot-chip'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('slot-chip', SlotChip);
 SlotChip.prototype.$$__tag = 'slot-chip';
-SlotChip.$$__propSafe = true;

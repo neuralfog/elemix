@@ -18,4 +18,3 @@ return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Scro
 }
 $__defineComponent('scroll-nav-document', ScrollNavDocument);
 ScrollNavDocument.prototype.$$__tag = 'scroll-nav-document';
-ScrollNavDocument.$$__propSafe = true;

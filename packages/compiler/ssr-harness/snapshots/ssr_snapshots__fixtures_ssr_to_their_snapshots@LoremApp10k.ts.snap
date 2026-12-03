@@ -29,4 +29,3 @@ return [`<${this.$$__tag ?? 'lorem-app10k'}><template shadowrootmode="open" shad
 }
 $__defineComponent('lorem-app10k', LoremApp10k);
 LoremApp10k.prototype.$$__tag = 'lorem-app10k';
-LoremApp10k.$$__propSafe = true;

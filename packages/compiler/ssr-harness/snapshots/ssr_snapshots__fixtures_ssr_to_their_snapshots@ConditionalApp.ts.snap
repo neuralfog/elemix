@@ -102,4 +102,3 @@ return [`<${this.$$__tag ?? 'conditional-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('conditional-app', ConditionalApp);
 ConditionalApp.prototype.$$__tag = 'conditional-app';
-ConditionalApp.$$__propSafe = true;

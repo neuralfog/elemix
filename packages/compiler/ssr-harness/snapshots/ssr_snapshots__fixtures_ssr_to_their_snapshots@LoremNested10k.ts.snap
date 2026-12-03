@@ -43,4 +43,3 @@ return [`<${this.$$__tag ?? 'lorem-nested10k'}><template shadowrootmode="open" s
 }
 $__defineComponent('lorem-nested10k', LoremNested10k);
 LoremNested10k.prototype.$$__tag = 'lorem-nested10k';
-LoremNested10k.$$__propSafe = true;

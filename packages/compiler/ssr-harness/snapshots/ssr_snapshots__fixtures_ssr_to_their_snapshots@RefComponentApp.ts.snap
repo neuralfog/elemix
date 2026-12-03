@@ -41,4 +41,3 @@ return [`<${this.$$__tag ?? 'ref-component-app'}><template shadowrootmode="open"
 }
 $__defineComponent('ref-component-app', RefComponentApp);
 RefComponentApp.prototype.$$__tag = 'ref-component-app';
-RefComponentApp.$$__propSafe = true;

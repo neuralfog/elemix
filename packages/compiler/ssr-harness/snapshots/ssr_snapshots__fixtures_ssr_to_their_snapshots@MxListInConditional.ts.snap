@@ -45,4 +45,3 @@ return [`<${this.$$__tag ?? 'mx-list-in-conditional'}><template shadowrootmode="
 }
 $__defineComponent('mx-list-in-conditional', MxListInConditional);
 MxListInConditional.prototype.$$__tag = 'mx-list-in-conditional';
-MxListInConditional.$$__propSafe = true;

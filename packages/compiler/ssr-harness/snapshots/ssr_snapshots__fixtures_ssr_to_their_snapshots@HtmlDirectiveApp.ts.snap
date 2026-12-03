@@ -25,4 +25,3 @@ return [`<${this.$$__tag ?? 'html-directive-app'}><template shadowrootmode="open
 }
 $__defineComponent('html-directive-app', HtmlDirectiveApp);
 HtmlDirectiveApp.prototype.$$__tag = 'html-directive-app';
-HtmlDirectiveApp.$$__propSafe = true;

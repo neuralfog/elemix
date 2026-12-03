@@ -44,4 +44,3 @@ return [`<${this.$$__tag ?? 'lorem-styled1k'}><template shadowrootmode="open" sh
 }
 $__defineComponent('lorem-styled1k', LoremStyled1k);
 LoremStyled1k.prototype.$$__tag = 'lorem-styled1k';
-LoremStyled1k.$$__propSafe = true;

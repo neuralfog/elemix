@@ -36,4 +36,3 @@ return [`<${this.$$__tag ?? 'slot-text-app'}><template shadowrootmode="open" sha
 }
 $__defineComponent('slot-text-app', SlotTextApp);
 SlotTextApp.prototype.$$__tag = 'slot-text-app';
-SlotTextApp.$$__propSafe = true;

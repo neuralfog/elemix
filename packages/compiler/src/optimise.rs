@@ -6,7 +6,6 @@ use std::collections::{HashMap, HashSet};
 pub struct ChildMeta {
     pub tag: String,
     pub cls: String,
-    pub prop_safe: bool,
     pub simple: bool,
     pub body: String,
 }
@@ -520,7 +519,6 @@ pub fn collect_meta(src_str: &str) -> Vec<ChildMeta> {
             let from = to_chars(&format!("${{{name}}}"));
             body = replace_all_str(&body, &from, &to_chars(value));
         }
-        let prop_safe = test_prop_safe(&src, &cls);
         let cls_pat = to_chars(&format!("class {cls}"));
         let cls_at = index_of(&src, &cls_pat, 0);
         let brace = cls_at.and_then(|a| index_of(&src, &to_chars("{"), a));
@@ -547,28 +545,11 @@ pub fn collect_meta(src_str: &str) -> Vec<ChildMeta> {
         out.push(ChildMeta {
             tag,
             cls,
-            prop_safe,
             simple,
             body: from_chars(&body),
         });
     }
     out
-}
-
-fn test_prop_safe(src: &[char], cls: &str) -> bool {
-    let pat = to_chars(&format!("{cls}.$$__propSafe"));
-    let mut pos = 0;
-    while let Some(at) = index_of(src, &pat, pos) {
-        let mut i = skip_spaces(src, at + pat.len());
-        if i < src.len() && src[i] == '=' {
-            i = skip_spaces(src, i + 1);
-            if eq_at(src, i, &to_chars("true")) {
-                return true;
-            }
-        }
-        pos = at + 1;
-    }
-    false
 }
 
 fn class_uses_runtime(region: &[char]) -> bool {
@@ -935,7 +916,6 @@ fn replace_has_slot(body: &[char], slot_names: &Option<Vec<String>>) -> Vec<char
 fn inline_child(
     child: &ChildMeta,
     props: &[(String, String)],
-    raw_props: &str,
     slot: Option<&str>,
     attrs: Option<&str>,
     slot_names: &Option<Vec<String>>,
@@ -974,18 +954,11 @@ fn inline_child(
         body = replace_prop(&body, key, &to_chars(val));
     }
 
-    let attr_part: Vec<char> = if is_empty_arg(attrs) {
+    let inject: Vec<char> = if is_empty_arg(attrs) {
         vec![]
     } else {
         to_chars(&format!("${{{}}}", attrs.unwrap()))
     };
-    let data_part: Vec<char> = if child.prop_safe || raw_props.trim() == "{}" {
-        vec![]
-    } else {
-        to_chars(&format!("${{$__ssrData({raw_props})}}"))
-    };
-    let mut inject = attr_part;
-    inject.extend_from_slice(&data_part);
     let has_slot = !is_empty_arg(slot);
 
     let mut parts = top_level_args_from_zero(&body);
@@ -1805,7 +1778,6 @@ pub fn optimise(src_str: &str, registry: &[ChildMeta]) -> (String, usize) {
         let replacement = inline_child(
             &child,
             &split_props(&to_chars(&args[1])),
-            &args[1],
             args.get(2).map(String::as_str),
             args.get(3).map(String::as_str),
             &slot_names,

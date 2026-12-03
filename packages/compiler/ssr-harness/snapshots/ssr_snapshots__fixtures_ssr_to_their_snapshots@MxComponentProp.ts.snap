@@ -32,4 +32,3 @@ return [`<${this.$$__tag ?? 'mx-component-prop'}><template shadowrootmode="open"
 }
 $__defineComponent('mx-component-prop', MxComponentProp);
 MxComponentProp.prototype.$$__tag = 'mx-component-prop';
-MxComponentProp.$$__propSafe = true;

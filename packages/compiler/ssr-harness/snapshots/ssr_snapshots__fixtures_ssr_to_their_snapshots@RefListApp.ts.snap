@@ -71,4 +71,3 @@ return [`<${this.$$__tag ?? 'ref-list-app'}><template shadowrootmode="open" shad
 }
 $__defineComponent('ref-list-app', RefListApp);
 RefListApp.prototype.$$__tag = 'ref-list-app';
-RefListApp.$$__propSafe = true;

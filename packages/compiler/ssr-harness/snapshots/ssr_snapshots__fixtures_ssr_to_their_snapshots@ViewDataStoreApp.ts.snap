@@ -22,4 +22,3 @@ return [`<${this.$$__tag ?? 'view-data-store-app'}><template shadowrootmode="ope
 }
 $__defineComponent('view-data-store-app', ViewDataStoreApp);
 ViewDataStoreApp.prototype.$$__tag = 'view-data-store-app';
-ViewDataStoreApp.$$__propSafe = true;

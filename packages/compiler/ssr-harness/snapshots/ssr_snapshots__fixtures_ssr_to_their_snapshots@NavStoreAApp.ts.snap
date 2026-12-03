@@ -28,5 +28,4 @@ return [`<${this.$$__tag ?? 'nav-store-a-app'}><template shadowrootmode="open" s
 }
 $__defineComponent('nav-store-a-app', NavStoreAApp);
 NavStoreAApp.prototype.$$__tag = 'nav-store-a-app';
-NavStoreAApp.$$__propSafe = true;
 NavStoreAApp.$$__document = StoreDocument;

@@ -42,4 +42,3 @@ return [`<${this.$$__tag ?? 'dynamic-child-app'}><template shadowrootmode="open"
 }
 $__defineComponent('dynamic-child-app', DynamicChildApp);
 DynamicChildApp.prototype.$$__tag = 'dynamic-child-app';
-DynamicChildApp.$$__propSafe = true;

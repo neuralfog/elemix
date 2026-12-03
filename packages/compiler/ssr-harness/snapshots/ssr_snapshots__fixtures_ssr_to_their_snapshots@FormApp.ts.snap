@@ -87,4 +87,3 @@ return [`<${this.$$__tag ?? 'form-app'}><template shadowrootmode="open" shadowro
 }
 $__defineComponent('form-app', FormApp);
 FormApp.prototype.$$__tag = 'form-app';
-FormApp.$$__propSafe = true;

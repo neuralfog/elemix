@@ -25,4 +25,3 @@ return [`<${this.$$__tag ?? 'iso-module-state'}><template shadowrootmode="open" 
 }
 $__defineComponent('iso-module-state', IsoModuleState);
 IsoModuleState.prototype.$$__tag = 'iso-module-state';
-IsoModuleState.$$__propSafe = true;

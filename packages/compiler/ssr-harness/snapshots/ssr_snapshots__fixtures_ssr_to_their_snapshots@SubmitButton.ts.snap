@@ -35,4 +35,3 @@ return [`<${this.$$__tag ?? 'submit-button'}><template shadowrootmode="open" sha
 }
 $__defineComponent('submit-button', SubmitButton);
 SubmitButton.prototype.$$__tag = 'submit-button';
-SubmitButton.$$__propSafe = true;

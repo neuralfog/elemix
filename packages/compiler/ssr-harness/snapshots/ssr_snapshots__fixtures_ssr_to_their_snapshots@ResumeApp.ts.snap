@@ -28,4 +28,3 @@ return [`<${this.$$__tag ?? 'resume-app'}><template shadowrootmode="open" shadow
 }
 $__defineComponent('resume-app', ResumeApp);
 ResumeApp.prototype.$$__tag = 'resume-app';
-ResumeApp.$$__propSafe = true;

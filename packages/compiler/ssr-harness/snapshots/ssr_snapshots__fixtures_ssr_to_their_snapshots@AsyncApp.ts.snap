@@ -50,4 +50,3 @@ return [`<${this.$$__tag ?? 'async-app'}><template shadowrootmode="open" shadowr
 }
 $__defineComponent('async-app', AsyncApp);
 AsyncApp.prototype.$$__tag = 'async-app';
-AsyncApp.$$__propSafe = true;

@@ -118,5 +118,4 @@ return [`<${this.$$__tag ?? 'actions-app'}><template shadowrootmode="open" shado
 }
 $__defineComponent('actions-app', ActionsApp);
 ActionsApp.prototype.$$__tag = 'actions-app';
-ActionsApp.$$__propSafe = true;
 ActionsApp.$$__document = ActionsDocument;
