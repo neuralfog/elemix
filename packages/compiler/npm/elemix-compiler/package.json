@@ -1,6 +1,6 @@
 {
   "name": "@neuralfog/elemix-compiler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ahead-of-time compiler for Elemix tpl templates",
   "license": "MIT",
   "author": "brownhounds",
@@ -19,11 +19,11 @@
     "CHANGELOG.md"
   ],
   "optionalDependencies": {
-    "@neuralfog/elemix-compiler-linux-x64": "1.0.0",
-    "@neuralfog/elemix-compiler-linux-arm64": "1.0.0",
-    "@neuralfog/elemix-compiler-darwin-x64": "1.0.0",
-    "@neuralfog/elemix-compiler-darwin-arm64": "1.0.0",
-    "@neuralfog/elemix-compiler-win32-x64": "1.0.0",
-    "@neuralfog/elemix-compiler-win32-arm64": "1.0.0"
+    "@neuralfog/elemix-compiler-linux-x64": "1.0.1",
+    "@neuralfog/elemix-compiler-linux-arm64": "1.0.1",
+    "@neuralfog/elemix-compiler-darwin-x64": "1.0.1",
+    "@neuralfog/elemix-compiler-darwin-arm64": "1.0.1",
+    "@neuralfog/elemix-compiler-win32-x64": "1.0.1",
+    "@neuralfog/elemix-compiler-win32-arm64": "1.0.1"
   }
 }

@@ -1,6 +1,6 @@
 {
     "name": "create-elemix-app",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Scaffold a new elemix app from the official template.",
     "license": "MIT",
     "author": "brownhounds",

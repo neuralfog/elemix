@@ -5,6 +5,53 @@ share one version and release together, so they share one changelog. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/) when it suits me 😂😂😂.
 
+## [1.0.1] - 2026-12-04
+
+### Added
+
+- **hydris:** Hydris.Dev live reload in development.
+- **elemix · ssr:** Soft navigation fires `elemix:beforeswap` and
+  `elemix:afterswap`.
+
+### Changed
+
+- **compiler · elemix:** **Breaking:** `when`, `choose` and `match` take
+  templates directly instead of arrow functions.
+- **compiler · elemix:** Props are no longer serialized.
+- **elemix:** Props are no longer backed by a proxy.
+- **elemix:** `mount()` appends the root component directly.
+
+### Fixed
+
+- **elemix:** Components created with `document.createElement` or `new` no
+  longer throw.
+- **elemix · ssr:** Components inside conditionals no longer render twice on
+  hydration.
+- **elemix · ssr:** Refs passed as props are bound on hydration.
+- **elemix:** Refs kept in `#state` return the element itself.
+- **elemix · ssr:** Hydration no longer crashes on text around an empty
+  conditional.
+- **compiler · elemix · ssr:** `when`, `match` and `repeat` in slot content stay
+  live after hydration.
+- **compiler · ssr:** Attribute bindings on component hosts render on the
+  server.
+- **elemix · repeat:** over a top-level `#state` array re-renders on `push`.
+- **compiler · ssr:** Text slotted directly into a component updates after
+  hydration.
+- **compiler · ssr:** Getters and fields typed `Template` hydrate next to
+  sibling elements.
+- **compiler:** A template shown twice renders twice.
+- **elemix:** Conditional branches no longer run after their guard turns false.
+- **elemix · ssr:** Soft navigation loads the next page's bundles before
+  swapping.
+- **elemix · ssr:** An aborted soft navigation leaves the URL unchanged.
+- **elemix · ssr:** Soft navigation to the same view reads the new page's
+  `viewData`.
+- **compiler · formatter:** Spaces between inline elements on the same line are
+  kept.
+- **compiler:** `-O` no longer inlines children that read their own members.
+- **hydris:** Hydris routes with parameters respect `[Json]`.
+
 ## [1.0.0] - 2026-11-20
 
 ### Added

@@ -1,6 +1,6 @@
 {
   "name": "@neuralfog/elemix-compiler-linux-x64",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prebuilt elemix-compiler binary for linux x64 (static musl).",
   "license": "MIT",
   "author": "brownhounds",

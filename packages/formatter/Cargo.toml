@@ -1,6 +1,6 @@
 [package]
 name = "elemix-template-formatter"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 publish = false
 description = "HTML template formatter for Elemix tpl`` literals (etf)."
