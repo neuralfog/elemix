@@ -1,0 +1,27 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LatePropBrand.ts
+---
+import { $__ssrText, $__ssrStyle, $__ssrChild, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import '@neuralfog/elemix/navigation/NavLink';
+
+type Props = {
+    version?: string;
+    size?: number;
+};
+
+export class LatePropBrand extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'late-prop-brand'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('nav-link', {}, [`<a class="brand" href="/" aria-label="home"${$__ssrStyle(`--brand-logo: ${this.props.size ?? 38}px`)}><span class="word">elemix</span> `, ($__ssrWhen(
+                    this.props.version,
+                    () => ($__ssrTpl(`<span class="ver">v`, $__ssrText(this.props.version), `</span>`)),
+                )), `</a>`], ` route="/"`), `</template></${this.$$__tag ?? 'late-prop-brand'}>`];
+}
+
+    
+}
+$__defineComponent('late-prop-brand', LatePropBrand);
+LatePropBrand.prototype.$$__tag = 'late-prop-brand';

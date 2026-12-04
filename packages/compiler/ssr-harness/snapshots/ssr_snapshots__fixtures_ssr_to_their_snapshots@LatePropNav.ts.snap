@@ -1,0 +1,22 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LatePropNav.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    version: string;
+};
+
+export class LatePropNav extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'late-prop-nav'}><template shadowrootmode="open" shadowrootserializable=""><header class="nav">`, $__ssrChild('late-prop-brand', {version: (this.props.version), size: (38)}), `</header></template></${this.$$__tag ?? 'late-prop-nav'}>`];
+}
+
+    
+}
+$__defineComponent('late-prop-nav', LatePropNav);
+LatePropNav.prototype.$$__tag = 'late-prop-nav';

@@ -1,0 +1,40 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/LatePropBrand.ts
+---
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__setStyle, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import '@neuralfog/elemix/navigation/NavLink';
+
+type Props = {
+    version?: string;
+    size?: number;
+};
+
+const _t0 = $__template('<nav-link route="/"><a class="brand" href="/" aria-label="home"><span class="word">elemix</span> <!----></a></nav-link>');
+const _t1 = $__templateEl('<span class="ver">v<!----></span>');
+
+export class LatePropBrand extends Component<Props> {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.firstChild!.nextSibling!.nextSibling!;
+$__child(_n2, () => (this.props.version ? (() => {
+const _r3 = $__cloneEl(_t1);
+const _n4 = _r3.firstChild!.nextSibling!;
+const _x5 = document.createTextNode('');
+_n4.replaceWith(_x5);
+$__effect(() => {
+$__setText(_x5, this.props.version);
+});
+return _r3;
+})() : ''));
+$__effect(() => {
+$__setStyle(_n1 as HTMLElement, (`--brand-logo: ${this.props.size ?? 38}px`));
+});
+return _r0;
+}
+}
+$__defineComponent('late-prop-brand', LatePropBrand);
+LatePropBrand.prototype.$$__tag = 'late-prop-brand';

@@ -1,0 +1,29 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LatePropApp.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './LatePropBrand';
+import { LatePropDocument } from './LatePropDocument';
+import './LatePropLayout';
+import './LatePropShell';
+import './LatePropNav';
+import './LatePropFooter';
+
+type Data = { siteVersion: string };
+
+export class LatePropApp extends Component<unknown, Data> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'late-prop-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('late-prop-shell', {}, `<article class="prose"><h1>Page</h1></article>`), `</template></${this.$$__tag ?? 'late-prop-app'}>`];
+}
+
+
+    
+}
+$__defineComponent('late-prop-app', LatePropApp);
+LatePropApp.prototype.$$__tag = 'late-prop-app';
+LatePropApp.$$__document = LatePropDocument;

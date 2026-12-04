@@ -20,6 +20,9 @@ public sealed partial record VData(string Title, VUser User, int Count);
 public sealed partial record StartData(int Start);
 
 [ViewData]
+public sealed partial record LatePropData(string SiteVersion);
+
+[ViewData]
 public sealed partial record RichObj(string A, int B);
 
 [ViewData]
@@ -426,6 +429,10 @@ public sealed class Fixtures {
 
     [Get("/ref-light-app")]
     public Reply RefLightApp() => Reply.View("fixtures/RefLightApp");
+
+    [Get("/late-prop-app")]
+    public Reply LatePropApp() =>
+        Reply.View("fixtures/LatePropApp", new LatePropData("1.0.0"));
 
     [Get("/light-props-app")]
     public Reply LightPropsApp() => Reply.View("fixtures/LightPropsApp");
