@@ -1,0 +1,16 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/PropsMatrixWallet.ts
+---
+export class PropsMatrixWallet {
+    #balance: number;
+
+    constructor(balance: number) {
+        this.#balance = balance;
+    }
+
+    balance(): number {
+        return this.#balance;
+    }
+}

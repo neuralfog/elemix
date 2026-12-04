@@ -1,0 +1,23 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixLight.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import type { PropsMatrixWallet } from './PropsMatrixWallet';
+
+type Props = { str: string; wallet: PropsMatrixWallet };
+
+export class PropsMatrixLight extends Component<Props> {
+    static $$__noShadow = true;
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-light'}><span data-case="light-text">`, $__ssrText(this.props.str), `</span><span data-case="private-field">`, $__ssrText(this.props.wallet.balance()), `</span></${this.$$__tag ?? 'props-matrix-light'}>`];
+}
+
+    
+}
+$__defineComponent('props-matrix-light', PropsMatrixLight);
+PropsMatrixLight.prototype.$$__tag = 'props-matrix-light';

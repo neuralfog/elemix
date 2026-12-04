@@ -1,0 +1,127 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixApp.ts
+---
+import { $__ssrText, $__ssrAttr, $__ssrChild, $__ssrTpl, $__ssrRepeat, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, raw, ref } from '@neuralfog/elemix';
+
+import { PropsMatrixDocument } from './PropsMatrixDocument';
+import './PropsMatrixChild';
+import './PropsMatrixFrame';
+import './PropsMatrixLeaf';
+import './PropsMatrixLight';
+import './PropsMatrixOuter';
+import './PropsMatrixRelay';
+import { PropsMatrixWallet } from './PropsMatrixWallet';
+
+type Row = { id: number; label: string };
+
+type State = {
+    str: string;
+    num: number;
+    zero: number;
+    empty: string;
+    flag: boolean;
+    nil: string | null;
+    undef?: string;
+    obj: { n: number };
+    box: { n: number };
+    list: string[];
+    at: Date;
+    wallet: PropsMatrixWallet;
+    second: boolean;
+    pick: 'a' | 'b';
+    show: boolean;
+    rows: Row[];
+};
+
+export class PropsMatrixApp extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-app'}><template shadowrootmode="open" shadowrootserializable=""><section class="controls">`, ($__ssrRepeat(
+                [
+                    'str',
+                    'same',
+                    'num',
+                    'zero',
+                    'empty',
+                    'flag',
+                    'nil',
+                    'undef',
+                    'unset',
+                    'obj',
+                    'box',
+                    'list',
+                    'at',
+                    'wallet',
+                    'fn',
+                    'pick',
+                    'show',
+                    'row',
+                ],
+                (key) =>
+                    $__ssrTpl(`<button${$__ssrAttr('data-next', key)}>`, $__ssrText(key), `</button>`),
+            )), `</section><span data-parent="box">`, $__ssrText(this.state.box.n), `</span>`, $__ssrChild('props-matrix-child', {str: (this.state.str), num: (this.state.num), zero: (this.state.zero), empty: (this.state.empty), flag: (this.state.flag), nil: (this.state.nil), undef: (this.state.undef), obj: (this.state.obj), box: (this.state.box), list: (this.state.list), at: (this.state.at), wallet: (this.state.wallet), fn: (this.state.second ? this.two : this.one), pick: (this.state.pick), input: (this.input)}, undefined, ` data-at="direct"`), $__ssrChild('props-matrix-relay', {str: (this.state.str), num: (this.state.num), zero: (this.state.zero), empty: (this.state.empty), flag: (this.state.flag), nil: (this.state.nil), undef: (this.state.undef), obj: (this.state.obj), box: (this.state.box), list: (this.state.list), at: (this.state.at), wallet: (this.state.wallet), fn: (this.state.second ? this.two : this.one), pick: (this.state.pick)}, undefined, ` data-at="two"`), $__ssrChild('props-matrix-outer', {str: (this.state.str), num: (this.state.num), zero: (this.state.zero), empty: (this.state.empty), flag: (this.state.flag), nil: (this.state.nil), undef: (this.state.undef), obj: (this.state.obj), box: (this.state.box), list: (this.state.list), at: (this.state.at), wallet: (this.state.wallet), fn: (this.state.second ? this.two : this.one), pick: (this.state.pick)}, undefined, ` data-at="three"`), $__ssrChild('props-matrix-light', {str: (this.state.str), wallet: (this.state.wallet)}, undefined, ` data-at="light"`), $__ssrChild('props-matrix-frame', {}, $__ssrChild('props-matrix-leaf', {str: (this.state.str)}, undefined, ` data-at="slot"`)), ` `, ($__ssrWhen(
+            this.state.show,
+            () => ($__ssrTpl($__ssrChild('props-matrix-leaf', {str: (this.state.str)}, undefined, ` data-at="branch"`))),
+        )), `<!--$--> `, ($__ssrRepeat(
+            this.state.rows,
+            (row) => $__ssrTpl($__ssrChild('props-matrix-leaf', {str: (row.label)}, undefined, ` data-at="row"`)),
+            (row) => row.id,
+        )), `<!--$--></template></${this.$$__tag ?? 'props-matrix-app'}>`];
+}
+
+
+    input = ref<HTMLInputElement>();
+
+    state = $__state<State>({
+        str: 'a',
+        num: 1,
+        zero: 0,
+        empty: '',
+        flag: false,
+        nil: null,
+        undef: undefined,
+        obj: { n: 1 },
+        box: { n: 1 },
+        list: ['a', 'b'],
+        at: raw(new Date(0)),
+        wallet: raw(new PropsMatrixWallet(5)),
+        second: false,
+        pick: 'a',
+        show: true,
+        rows: [{ id: 1, label: 'r1' }],
+    });
+
+    one = (): string => 'one';
+
+    two = (): string => 'two';
+
+    next = (key: string): void => {
+        const s = this.state;
+        if (key === 'str') s.str = 'b';
+        else if (key === 'same') s.str = `${s.str}`;
+        else if (key === 'num') s.num = 2;
+        else if (key === 'zero') s.zero = 1;
+        else if (key === 'empty') s.empty = 'x';
+        else if (key === 'flag') s.flag = true;
+        else if (key === 'nil') s.nil = 'set';
+        else if (key === 'undef') s.undef = 'set';
+        else if (key === 'unset') s.undef = undefined;
+        else if (key === 'obj') s.obj = { n: 2 };
+        else if (key === 'box') s.box.n++;
+        else if (key === 'list') s.list.push('c');
+        else if (key === 'at') s.at = raw(new Date(1000));
+        else if (key === 'wallet') s.wallet = raw(new PropsMatrixWallet(9));
+        else if (key === 'fn') s.second = true;
+        else if (key === 'pick') s.pick = 'b';
+        else if (key === 'show') s.show = !s.show;
+        else if (key === 'row') s.rows[0].label = 'r2';
+    };
+
+    
+}
+$__defineComponent('props-matrix-app', PropsMatrixApp);
+PropsMatrixApp.prototype.$$__tag = 'props-matrix-app';
+PropsMatrixApp.$$__document = PropsMatrixDocument;

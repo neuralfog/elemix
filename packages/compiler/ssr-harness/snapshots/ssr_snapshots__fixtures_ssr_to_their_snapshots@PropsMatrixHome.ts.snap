@@ -1,0 +1,23 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixHome.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import { PropsMatrixDocument } from './PropsMatrixDocument';
+import './PropsMatrixLeaf';
+
+export class PropsMatrixHome extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-home'}><template shadowrootmode="open" shadowrootserializable=""><main id="home">`, $__ssrChild('props-matrix-leaf', {str: ('home')}), `</main></template></${this.$$__tag ?? 'props-matrix-home'}>`];
+}
+
+
+    
+}
+$__defineComponent('props-matrix-home', PropsMatrixHome);
+PropsMatrixHome.prototype.$$__tag = 'props-matrix-home';
+PropsMatrixHome.$$__document = PropsMatrixDocument;

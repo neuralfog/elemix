@@ -1,0 +1,64 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/PropsMatrixRelay.ts
+---
+import { $__template, $__clone, $__effect, $__setProp, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './PropsMatrixChild';
+import type { MatrixProps } from './PropsMatrixTypes';
+
+const _t0 = $__template('<props-matrix-child></props-matrix-child>');
+
+export class PropsMatrixRelay extends Component<MatrixProps> {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+$__effect(() => {
+$__setProp(_n1, 'str', this.props.str);
+});
+$__effect(() => {
+$__setProp(_n1, 'num', this.props.num);
+});
+$__effect(() => {
+$__setProp(_n1, 'zero', this.props.zero);
+});
+$__effect(() => {
+$__setProp(_n1, 'empty', this.props.empty);
+});
+$__effect(() => {
+$__setProp(_n1, 'flag', this.props.flag);
+});
+$__effect(() => {
+$__setProp(_n1, 'nil', this.props.nil);
+});
+$__effect(() => {
+$__setProp(_n1, 'undef', this.props.undef);
+});
+$__effect(() => {
+$__setProp(_n1, 'obj', this.props.obj);
+});
+$__effect(() => {
+$__setProp(_n1, 'box', this.props.box);
+});
+$__effect(() => {
+$__setProp(_n1, 'list', this.props.list);
+});
+$__effect(() => {
+$__setProp(_n1, 'at', this.props.at);
+});
+$__effect(() => {
+$__setProp(_n1, 'wallet', this.props.wallet);
+});
+$__effect(() => {
+$__setProp(_n1, 'fn', this.props.fn);
+});
+$__effect(() => {
+$__setProp(_n1, 'pick', this.props.pick);
+});
+return _r0;
+}
+}
+$__defineComponent('props-matrix-relay', PropsMatrixRelay);
+PropsMatrixRelay.prototype.$$__tag = 'props-matrix-relay';

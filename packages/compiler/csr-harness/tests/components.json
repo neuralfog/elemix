@@ -470,5 +470,9 @@
     {
         "tag": "whitespace-app",
         "fixture": "WhitespaceApp"
+    },
+    {
+        "tag": "props-matrix-app",
+        "fixture": "PropsMatrixApp"
     }
 ]

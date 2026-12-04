@@ -1,0 +1,32 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/PropsMatrixHome.ts
+---
+import { $__template, $__clone, $__effect, $__setProp, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import { PropsMatrixDocument } from './PropsMatrixDocument';
+import './PropsMatrixLeaf';
+
+const _t0 = $__template('<main id="home"><props-matrix-leaf></props-matrix-leaf></main>');
+
+export class PropsMatrixHome extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!.firstChild!;
+$__effect(() => {
+$__setProp(_n0, 'str', ('home'));
+});
+}
+
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+$__setProp(_n1, 'str', ('home'));
+return _r0;
+}
+}
+$__defineComponent('props-matrix-home', PropsMatrixHome);
+PropsMatrixHome.prototype.$$__tag = 'props-matrix-home';
+PropsMatrixHome.$$__document = PropsMatrixDocument;

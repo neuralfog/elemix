@@ -1,0 +1,158 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/PropsMatrixChild.ts
+---
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__list, $__effect, $__setText, $__setAttr, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+import type { MatrixProps } from './PropsMatrixTypes';
+
+type State = { called: string };
+
+const _t0 = $__template('<span data-case="string-text"> </span><span data-case="string-attr"></span><span data-case="number-text"> </span><span data-case="zero-when"><!----></span><span data-case="empty-when"><!----></span><span data-case="false-when"><!----></span><span data-case="null-text"> </span><span data-case="undefined-when"><!----></span><span data-case="object-text"> </span><span data-case="state-text"> </span><ul data-case="array-repeat"><!----></ul><span data-case="date-text"> </span><span data-case="function-handler"> </span><span data-case="match-pick"><!----></span><span data-case="lifecycle"> </span><input data-case="ref"/><button data-act="call">call</button><button data-act="bump">bump</button>');
+const _t1 = $__templateEl('<b>on</b>');
+const _t2 = $__templateEl('<i>off</i>');
+const _t3 = $__templateEl('<b> </b>');
+const _t4 = $__templateEl('<i>none</i>');
+const _t5 = $__templateEl('<li> </li>');
+const _t6 = $__templateEl('<b>B</b>');
+const _t7 = $__templateEl('<b>A</b>');
+
+export class PropsMatrixChild extends Component<MatrixProps> {
+    $$__beforeMount(): void {
+        this.capture();
+    }
+    seen = '';
+
+    fallback = ref<HTMLInputElement>();
+
+    state = $__state<State>({ called: '' });
+
+    capture(): void {
+        this.seen = this.props.str;
+    }
+
+    call = (): void => {
+        this.state.called = this.props.fn();
+    };
+
+    bump = (): void => {
+        this.props.box.n++;
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!;
+const _n6 = _n5.nextSibling!;
+const _n7 = _n6.nextSibling!;
+const _n8 = _n7.nextSibling!;
+const _n9 = _n8.nextSibling!;
+const _n10 = _n9.nextSibling!;
+const _n11 = _n10.nextSibling!;
+const _n12 = _n11.nextSibling!;
+const _n13 = _n12.nextSibling!;
+const _n14 = _n13.nextSibling!;
+const _n15 = _n1.firstChild!;
+const _n16 = _n1.nextSibling!;
+const _n17 = _n2.firstChild!;
+const _n18 = _n3.firstChild!;
+const _n19 = _n4.firstChild!;
+const _n20 = _n5.firstChild!;
+const _n21 = _n6.firstChild!;
+const _n22 = _n7.firstChild!;
+const _n23 = _n8.firstChild!;
+const _n24 = _n9.firstChild!;
+const _n25 = _n10.firstChild!;
+const _n26 = _n11.firstChild!;
+const _n27 = _n12.firstChild!;
+const _n28 = _n13.firstChild!;
+const _n29 = _n14.firstChild!;
+const _n30 = _n14.nextSibling!;
+const _n31 = _n30.nextSibling!;
+const _n32 = _n31.nextSibling!;
+$__child(_n18, () => (this.props.zero ? (() => {
+const _r34 = $__cloneEl(_t1);
+return _r34;
+})() : (() => {
+const _r35 = $__cloneEl(_t2);
+return _r35;
+})()));
+$__child(_n19, () => (this.props.empty ? (() => {
+const _r36 = $__cloneEl(_t1);
+return _r36;
+})() : (() => {
+const _r37 = $__cloneEl(_t2);
+return _r37;
+})()));
+$__child(_n20, () => (this.props.flag ? (() => {
+const _r38 = $__cloneEl(_t1);
+return _r38;
+})() : (() => {
+const _r39 = $__cloneEl(_t2);
+return _r39;
+})()));
+$__child(_n22, () => (this.props.undef ? (() => {
+const _r40 = $__cloneEl(_t3);
+const _n41 = _r40.firstChild!;
+$__effect(() => {
+$__setText(_n41, this.props.undef);
+});
+return _r40;
+})() : (() => {
+const _r42 = $__cloneEl(_t4);
+return _r42;
+})()));
+$__list(_n25, () => (this.props.list), (_: unknown, i: number) => i, (item) => {
+const _r43 = $__cloneEl(_t5);
+const _n44 = _r43.firstChild!;
+$__effect(() => {
+$__setText(_n44, item);
+});
+return _r43;
+});
+$__child(_n28, () => (this.props.pick === 'a' ? (() => {
+const _r46 = $__cloneEl(_t7);
+return _r46;
+})() : this.props.pick === 'b' ? (() => {
+const _r45 = $__cloneEl(_t6);
+return _r45;
+})() : ''));
+(this.props.input ?? this.fallback).value = _n30;
+(_n31 as HTMLElement).onclick = (this.call);
+(_n32 as HTMLElement).onclick = (this.bump);
+$__effect(() => {
+const _v33 = this.props.str;
+$__setText(_n15, this.props.str);
+$__setAttr(_n16, 'title', _v33);
+});
+$__effect(() => {
+$__setText(_n17, this.props.num);
+});
+$__effect(() => {
+$__setText(_n21, (this.props.nil ?? 'none'));
+});
+$__effect(() => {
+$__setText(_n23, this.props.obj.n);
+});
+$__effect(() => {
+$__setText(_n24, this.props.box.n);
+});
+$__effect(() => {
+$__setText(_n26, (this.props.at.getTime()));
+});
+$__effect(() => {
+$__setText(_n27, this.state.called);
+});
+$__effect(() => {
+$__setText(_n29, this.seen);
+});
+return _r0;
+}
+}
+$__defineComponent('props-matrix-child', PropsMatrixChild);
+PropsMatrixChild.prototype.$$__tag = 'props-matrix-child';

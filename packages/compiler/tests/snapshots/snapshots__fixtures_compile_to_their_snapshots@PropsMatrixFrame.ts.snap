@@ -1,0 +1,18 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/PropsMatrixFrame.ts
+---
+import { $__template, $__clone, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const _t0 = $__template('<div class="frame"><slot></slot></div>');
+
+export class PropsMatrixFrame extends Component {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+return _r0;
+}
+}
+$__defineComponent('props-matrix-frame', PropsMatrixFrame);
+PropsMatrixFrame.prototype.$$__tag = 'props-matrix-frame';

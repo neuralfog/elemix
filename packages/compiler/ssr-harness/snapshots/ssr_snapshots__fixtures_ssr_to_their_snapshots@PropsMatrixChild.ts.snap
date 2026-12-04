@@ -1,0 +1,62 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixChild.ts
+---
+import { $__ssrText, $__ssrAttr, $__ssrTpl, $__ssrRepeat, $__ssrWhen, $__ssrMatch } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component, ref } from '@neuralfog/elemix';
+
+import type { MatrixProps } from './PropsMatrixTypes';
+
+type State = { called: string };
+
+export class PropsMatrixChild extends Component<MatrixProps> {
+    $$__beforeMount(): void {
+        this.capture();
+    }
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-child'}><template shadowrootmode="open" shadowrootserializable=""><span data-case="string-text">`, $__ssrText(this.props.str), `</span><span data-case="string-attr"${$__ssrAttr('title', this.props.str)}></span><span data-case="number-text">`, $__ssrText(this.props.num), `</span><span data-case="zero-when">`, ($__ssrWhen(
+            this.props.zero,
+            () => ($__ssrTpl(`<b>on</b>`)),
+            () => ($__ssrTpl(`<i>off</i>`)),
+        )), `</span><span data-case="empty-when">`, ($__ssrWhen(
+            this.props.empty,
+            () => ($__ssrTpl(`<b>on</b>`)),
+            () => ($__ssrTpl(`<i>off</i>`)),
+        )), `</span><span data-case="false-when">`, ($__ssrWhen(
+            this.props.flag,
+            () => ($__ssrTpl(`<b>on</b>`)),
+            () => ($__ssrTpl(`<i>off</i>`)),
+        )), `</span><span data-case="null-text">`, $__ssrText(this.props.nil ?? 'none'), `</span><span data-case="undefined-when">`, ($__ssrWhen(
+            this.props.undef,
+            () => ($__ssrTpl(`<b>`, $__ssrText(this.props.undef), `</b>`)),
+            () => ($__ssrTpl(`<i>none</i>`)),
+        )), `</span><span data-case="object-text">`, $__ssrText(this.props.obj.n), `</span><span data-case="state-text">`, $__ssrText(this.props.box.n), `</span><ul data-case="array-repeat">`, ($__ssrRepeat(this.props.list, (item) => $__ssrTpl(`<li>`, $__ssrText(item), `</li>`))), `</ul><span data-case="date-text">`, $__ssrText(this.props.at.getTime()), `</span><span data-case="function-handler">`, $__ssrText(this.state.called), `</span><span data-case="match-pick">`, ($__ssrMatch(this.props.pick, {
+            a: () => ($__ssrTpl(`<b>A</b>`)),
+            b: () => ($__ssrTpl(`<b>B</b>`)),
+        })), `</span><span data-case="lifecycle">`, $__ssrText(this.seen), `</span><input data-case="ref"/><button data-act="call">call</button><button data-act="bump">bump</button></template></${this.$$__tag ?? 'props-matrix-child'}>`];
+}
+
+    seen = '';
+
+    fallback = ref<HTMLInputElement>();
+
+    state = $__state<State>({ called: '' });
+
+    capture(): void {
+        this.seen = this.props.str;
+    }
+
+    call = (): void => {
+        this.state.called = this.props.fn();
+    };
+
+    bump = (): void => {
+        this.props.box.n++;
+    };
+
+    
+}
+$__defineComponent('props-matrix-child', PropsMatrixChild);
+PropsMatrixChild.prototype.$$__tag = 'props-matrix-child';

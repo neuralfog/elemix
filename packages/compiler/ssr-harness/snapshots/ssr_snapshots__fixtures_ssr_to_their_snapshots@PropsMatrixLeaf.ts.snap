@@ -1,0 +1,20 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixLeaf.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = { str: string };
+
+export class PropsMatrixLeaf extends Component<Props> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-leaf'}><template shadowrootmode="open" shadowrootserializable=""><span data-case="leaf-text">`, $__ssrText(this.props.str), `</span></template></${this.$$__tag ?? 'props-matrix-leaf'}>`];
+}
+
+    
+}
+$__defineComponent('props-matrix-leaf', PropsMatrixLeaf);
+PropsMatrixLeaf.prototype.$$__tag = 'props-matrix-leaf';

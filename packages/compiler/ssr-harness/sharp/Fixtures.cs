@@ -430,6 +430,12 @@ public sealed class Fixtures {
     [Get("/ref-light-app")]
     public Reply RefLightApp() => Reply.View("fixtures/RefLightApp");
 
+    [Get("/props-matrix-app")]
+    public Reply PropsMatrixApp() => Reply.View("fixtures/PropsMatrixApp");
+
+    [Get("/props-matrix-home")]
+    public Reply PropsMatrixHome() => Reply.View("fixtures/PropsMatrixHome");
+
     [Get("/late-prop-app")]
     public Reply LatePropApp() =>
         Reply.View("fixtures/LatePropApp", new LatePropData("1.0.0"));

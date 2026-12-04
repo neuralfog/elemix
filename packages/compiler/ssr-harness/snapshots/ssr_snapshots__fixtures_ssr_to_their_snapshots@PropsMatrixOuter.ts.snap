@@ -1,0 +1,21 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixOuter.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './PropsMatrixRelay';
+import type { MatrixProps } from './PropsMatrixTypes';
+
+export class PropsMatrixOuter extends Component<MatrixProps> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-outer'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('props-matrix-relay', {str: (this.props.str), num: (this.props.num), zero: (this.props.zero), empty: (this.props.empty), flag: (this.props.flag), nil: (this.props.nil), undef: (this.props.undef), obj: (this.props.obj), box: (this.props.box), list: (this.props.list), at: (this.props.at), wallet: (this.props.wallet), fn: (this.props.fn), pick: (this.props.pick)}), `</template></${this.$$__tag ?? 'props-matrix-outer'}>`];
+}
+
+    
+}
+$__defineComponent('props-matrix-outer', PropsMatrixOuter);
+PropsMatrixOuter.prototype.$$__tag = 'props-matrix-outer';

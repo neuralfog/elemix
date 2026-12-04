@@ -1,0 +1,423 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/PropsMatrixApp.ts
+---
+import { $__bounds, $__span, $__reanchor, $__seat, $__resume, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__delegate, $__child, $__list, $__effect, $__setText, $__setAttr, $__setProp, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+const _h0 = $__templateEl('<props-matrix-leaf data-at="branch"></props-matrix-leaf>');
+const _h1 = $__templateEl('<button> </button>');
+const _h2 = $__templateEl('<props-matrix-leaf data-at="row"></props-matrix-leaf>');
+
+import { Component, raw, ref } from '@neuralfog/elemix';
+
+import { PropsMatrixDocument } from './PropsMatrixDocument';
+import './PropsMatrixChild';
+import './PropsMatrixFrame';
+import './PropsMatrixLeaf';
+import './PropsMatrixLight';
+import './PropsMatrixOuter';
+import './PropsMatrixRelay';
+import { PropsMatrixWallet } from './PropsMatrixWallet';
+
+type Row = { id: number; label: string };
+
+type State = {
+    str: string;
+    num: number;
+    zero: number;
+    empty: string;
+    flag: boolean;
+    nil: string | null;
+    undef?: string;
+    obj: { n: number };
+    box: { n: number };
+    list: string[];
+    at: Date;
+    wallet: PropsMatrixWallet;
+    second: boolean;
+    pick: 'a' | 'b';
+    show: boolean;
+    rows: Row[];
+};
+
+const _t0 = $__template('<section class="controls"><!----></section><span data-parent="box"> </span><props-matrix-child data-at="direct"></props-matrix-child><props-matrix-relay data-at="two"></props-matrix-relay><props-matrix-outer data-at="three"></props-matrix-outer><props-matrix-light data-at="light"></props-matrix-light><props-matrix-frame><props-matrix-leaf data-at="slot"></props-matrix-leaf></props-matrix-frame> <!----> <!---->');
+const _t1 = $__templateEl('<button> </button>');
+const _t2 = $__templateEl('<props-matrix-leaf data-at="branch"></props-matrix-leaf>');
+const _t3 = $__templateEl('<props-matrix-leaf data-at="row"></props-matrix-leaf>');
+
+export class PropsMatrixApp extends Component {
+$$__hydrate(root: Node): void {
+const _b0 = $__span(root, 8, 0);
+const _b1 = $__span(root, 1, 1);
+const _s2 = $__seat(root, _b0[0], _b0[1]);
+const _a3 = $__reanchor(root, _b1[0], _b1[1]);
+const _n4 = root.firstChild!;
+const _b5 = $__bounds(_n4, 0, 0);
+const _a6 = $__reanchor(_n4, _b5[0], _b5[1]);
+const _n7 = _n4.nextSibling!;
+const _n8 = $__text(_n7);
+const _n9 = _n7.nextSibling!;
+const _n10 = _n9.nextSibling!;
+const _n11 = _n10.nextSibling!;
+const _n12 = _n11.nextSibling!;
+const _n13 = _n12.nextSibling!.firstChild!;
+$__effect(() => {
+$__setText(_n8, this.state.box.n);
+});
+$__effect(() => {
+const _v14 = this.state.str;
+$__setProp(_n9, 'str', _v14);
+$__setProp(_n10, 'str', _v14);
+$__setProp(_n11, 'str', _v14);
+$__setProp(_n12, 'str', _v14);
+$__setProp(_n13, 'str', _v14);
+});
+$__effect(() => {
+const _v15 = this.state.num;
+$__setProp(_n9, 'num', _v15);
+$__setProp(_n10, 'num', _v15);
+$__setProp(_n11, 'num', _v15);
+});
+$__effect(() => {
+const _v16 = this.state.zero;
+$__setProp(_n9, 'zero', _v16);
+$__setProp(_n10, 'zero', _v16);
+$__setProp(_n11, 'zero', _v16);
+});
+$__effect(() => {
+const _v17 = this.state.empty;
+$__setProp(_n9, 'empty', _v17);
+$__setProp(_n10, 'empty', _v17);
+$__setProp(_n11, 'empty', _v17);
+});
+$__effect(() => {
+const _v18 = this.state.flag;
+$__setProp(_n9, 'flag', _v18);
+$__setProp(_n10, 'flag', _v18);
+$__setProp(_n11, 'flag', _v18);
+});
+$__effect(() => {
+const _v19 = this.state.nil;
+$__setProp(_n9, 'nil', _v19);
+$__setProp(_n10, 'nil', _v19);
+$__setProp(_n11, 'nil', _v19);
+});
+$__effect(() => {
+const _v20 = this.state.undef;
+$__setProp(_n9, 'undef', _v20);
+$__setProp(_n10, 'undef', _v20);
+$__setProp(_n11, 'undef', _v20);
+});
+$__effect(() => {
+const _v21 = this.state.obj;
+$__setProp(_n9, 'obj', _v21);
+$__setProp(_n10, 'obj', _v21);
+$__setProp(_n11, 'obj', _v21);
+});
+$__effect(() => {
+const _v22 = this.state.box;
+$__setProp(_n9, 'box', _v22);
+$__setProp(_n10, 'box', _v22);
+$__setProp(_n11, 'box', _v22);
+});
+$__effect(() => {
+const _v23 = this.state.list;
+$__setProp(_n9, 'list', _v23);
+$__setProp(_n10, 'list', _v23);
+$__setProp(_n11, 'list', _v23);
+});
+$__effect(() => {
+const _v24 = this.state.at;
+$__setProp(_n9, 'at', _v24);
+$__setProp(_n10, 'at', _v24);
+$__setProp(_n11, 'at', _v24);
+});
+$__effect(() => {
+const _v25 = this.state.wallet;
+$__setProp(_n9, 'wallet', _v25);
+$__setProp(_n10, 'wallet', _v25);
+$__setProp(_n11, 'wallet', _v25);
+$__setProp(_n12, 'wallet', _v25);
+});
+$__effect(() => {
+$__setProp(_n9, 'fn', (this.state.second ? this.two : this.one));
+});
+$__effect(() => {
+const _v26 = this.state.pick;
+$__setProp(_n9, 'pick', _v26);
+$__setProp(_n10, 'pick', _v26);
+$__setProp(_n11, 'pick', _v26);
+});
+$__effect(() => {
+$__setProp(_n9, 'input', this.input);
+});
+$__effect(() => {
+$__setProp(_n10, 'fn', (this.state.second ? this.two : this.one));
+});
+$__effect(() => {
+$__setProp(_n11, 'fn', (this.state.second ? this.two : this.one));
+});
+$__child(_s2[0], $__resume(_s2[1], (_r27) => (this.state.show ? (() => {
+$__effect(() => {
+$__setProp(_r27, 'str', this.state.str);
+});
+return _r27;
+})() : ''), () => (this.state.show ? (() => {
+const _r28 = $__cloneEl(_h0);
+$__effect(() => {
+$__setProp(_r28, 'str', this.state.str);
+});
+return _r28;
+})() : '')));
+$__fresh(() => {
+$__list(_a6, () => ([
+                    'str',
+                    'same',
+                    'num',
+                    'zero',
+                    'empty',
+                    'flag',
+                    'nil',
+                    'undef',
+                    'unset',
+                    'obj',
+                    'box',
+                    'list',
+                    'at',
+                    'wallet',
+                    'fn',
+                    'pick',
+                    'show',
+                    'row',
+                ]), (_: unknown, i: number) => i, (key) => {
+const _r29 = $__cloneEl(_h1);
+const _n30 = _r29.firstChild!;
+$__delegate(_r29, 'click', () => this.next(key));
+$__effect(() => {
+$__setAttr(_r29, 'data-next', key);
+});
+$__effect(() => {
+$__setText(_n30, key);
+});
+return _r29;
+});
+$__list(_a3, () => (this.state.rows), (row) => row.id, (row) => {
+const _r31 = $__cloneEl(_h2);
+$__effect(() => {
+$__setProp(_r31, 'str', row.label);
+});
+return _r31;
+});
+});
+}
+
+
+    input = ref<HTMLInputElement>();
+
+    state = $__state<State>({
+        str: 'a',
+        num: 1,
+        zero: 0,
+        empty: '',
+        flag: false,
+        nil: null,
+        undef: undefined,
+        obj: { n: 1 },
+        box: { n: 1 },
+        list: ['a', 'b'],
+        at: raw(new Date(0)),
+        wallet: raw(new PropsMatrixWallet(5)),
+        second: false,
+        pick: 'a',
+        show: true,
+        rows: [{ id: 1, label: 'r1' }],
+    });
+
+    one = (): string => 'one';
+
+    two = (): string => 'two';
+
+    next = (key: string): void => {
+        const s = this.state;
+        if (key === 'str') s.str = 'b';
+        else if (key === 'same') s.str = `${s.str}`;
+        else if (key === 'num') s.num = 2;
+        else if (key === 'zero') s.zero = 1;
+        else if (key === 'empty') s.empty = 'x';
+        else if (key === 'flag') s.flag = true;
+        else if (key === 'nil') s.nil = 'set';
+        else if (key === 'undef') s.undef = 'set';
+        else if (key === 'unset') s.undef = undefined;
+        else if (key === 'obj') s.obj = { n: 2 };
+        else if (key === 'box') s.box.n++;
+        else if (key === 'list') s.list.push('c');
+        else if (key === 'at') s.at = raw(new Date(1000));
+        else if (key === 'wallet') s.wallet = raw(new PropsMatrixWallet(9));
+        else if (key === 'fn') s.second = true;
+        else if (key === 'pick') s.pick = 'b';
+        else if (key === 'show') s.show = !s.show;
+        else if (key === 'row') s.rows[0].label = 'r2';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _n4 = _n1.firstChild!;
+const _n5 = _n2.firstChild!;
+const _n6 = _n2.nextSibling!;
+const _n7 = _n6.nextSibling!;
+const _n8 = _n7.nextSibling!;
+const _n9 = _n8.nextSibling!;
+const _n10 = _n3.firstChild!;
+const _n11 = _n3.nextSibling!.nextSibling!;
+const _n12 = _n11.nextSibling!.nextSibling!;
+$__list(_n4, () => ([
+                    'str',
+                    'same',
+                    'num',
+                    'zero',
+                    'empty',
+                    'flag',
+                    'nil',
+                    'undef',
+                    'unset',
+                    'obj',
+                    'box',
+                    'list',
+                    'at',
+                    'wallet',
+                    'fn',
+                    'pick',
+                    'show',
+                    'row',
+                ]), (_: unknown, i: number) => i, (key) => {
+const _r26 = $__cloneEl(_t1);
+const _n27 = _r26.firstChild!;
+$__delegate(_r26, 'click', () => this.next(key));
+$__effect(() => {
+$__setAttr(_r26, 'data-next', key);
+});
+$__effect(() => {
+$__setText(_n27, key);
+});
+return _r26;
+});
+$__child(_n11, () => (this.state.show ? (() => {
+const _r28 = $__cloneEl(_t2);
+$__effect(() => {
+$__setProp(_r28, 'str', this.state.str);
+});
+return _r28;
+})() : ''));
+$__list(_n12, () => (this.state.rows), (row) => row.id, (row) => {
+const _r29 = $__cloneEl(_t3);
+$__effect(() => {
+$__setProp(_r29, 'str', row.label);
+});
+return _r29;
+});
+$__effect(() => {
+$__setText(_n5, this.state.box.n);
+});
+$__effect(() => {
+const _v13 = this.state.str;
+$__setProp(_n6, 'str', _v13);
+$__setProp(_n7, 'str', _v13);
+$__setProp(_n8, 'str', _v13);
+$__setProp(_n9, 'str', _v13);
+$__setProp(_n10, 'str', _v13);
+});
+$__effect(() => {
+const _v14 = this.state.num;
+$__setProp(_n6, 'num', _v14);
+$__setProp(_n7, 'num', _v14);
+$__setProp(_n8, 'num', _v14);
+});
+$__effect(() => {
+const _v15 = this.state.zero;
+$__setProp(_n6, 'zero', _v15);
+$__setProp(_n7, 'zero', _v15);
+$__setProp(_n8, 'zero', _v15);
+});
+$__effect(() => {
+const _v16 = this.state.empty;
+$__setProp(_n6, 'empty', _v16);
+$__setProp(_n7, 'empty', _v16);
+$__setProp(_n8, 'empty', _v16);
+});
+$__effect(() => {
+const _v17 = this.state.flag;
+$__setProp(_n6, 'flag', _v17);
+$__setProp(_n7, 'flag', _v17);
+$__setProp(_n8, 'flag', _v17);
+});
+$__effect(() => {
+const _v18 = this.state.nil;
+$__setProp(_n6, 'nil', _v18);
+$__setProp(_n7, 'nil', _v18);
+$__setProp(_n8, 'nil', _v18);
+});
+$__effect(() => {
+const _v19 = this.state.undef;
+$__setProp(_n6, 'undef', _v19);
+$__setProp(_n7, 'undef', _v19);
+$__setProp(_n8, 'undef', _v19);
+});
+$__effect(() => {
+const _v20 = this.state.obj;
+$__setProp(_n6, 'obj', _v20);
+$__setProp(_n7, 'obj', _v20);
+$__setProp(_n8, 'obj', _v20);
+});
+$__effect(() => {
+const _v21 = this.state.box;
+$__setProp(_n6, 'box', _v21);
+$__setProp(_n7, 'box', _v21);
+$__setProp(_n8, 'box', _v21);
+});
+$__effect(() => {
+const _v22 = this.state.list;
+$__setProp(_n6, 'list', _v22);
+$__setProp(_n7, 'list', _v22);
+$__setProp(_n8, 'list', _v22);
+});
+$__effect(() => {
+const _v23 = this.state.at;
+$__setProp(_n6, 'at', _v23);
+$__setProp(_n7, 'at', _v23);
+$__setProp(_n8, 'at', _v23);
+});
+$__effect(() => {
+const _v24 = this.state.wallet;
+$__setProp(_n6, 'wallet', _v24);
+$__setProp(_n7, 'wallet', _v24);
+$__setProp(_n8, 'wallet', _v24);
+$__setProp(_n9, 'wallet', _v24);
+});
+$__effect(() => {
+$__setProp(_n6, 'fn', (this.state.second ? this.two : this.one));
+});
+$__effect(() => {
+const _v25 = this.state.pick;
+$__setProp(_n6, 'pick', _v25);
+$__setProp(_n7, 'pick', _v25);
+$__setProp(_n8, 'pick', _v25);
+});
+$__effect(() => {
+$__setProp(_n6, 'input', this.input);
+});
+$__effect(() => {
+$__setProp(_n7, 'fn', (this.state.second ? this.two : this.one));
+});
+$__effect(() => {
+$__setProp(_n8, 'fn', (this.state.second ? this.two : this.one));
+});
+return _r0;
+}
+}
+$__defineComponent('props-matrix-app', PropsMatrixApp);
+PropsMatrixApp.prototype.$$__tag = 'props-matrix-app';
+PropsMatrixApp.$$__document = PropsMatrixDocument;

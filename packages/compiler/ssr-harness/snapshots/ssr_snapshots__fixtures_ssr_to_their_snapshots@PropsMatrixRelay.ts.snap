@@ -1,0 +1,21 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixRelay.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './PropsMatrixChild';
+import type { MatrixProps } from './PropsMatrixTypes';
+
+export class PropsMatrixRelay extends Component<MatrixProps> {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'props-matrix-relay'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('props-matrix-child', {str: (this.props.str), num: (this.props.num), zero: (this.props.zero), empty: (this.props.empty), flag: (this.props.flag), nil: (this.props.nil), undef: (this.props.undef), obj: (this.props.obj), box: (this.props.box), list: (this.props.list), at: (this.props.at), wallet: (this.props.wallet), fn: (this.props.fn), pick: (this.props.pick)}), `</template></${this.$$__tag ?? 'props-matrix-relay'}>`];
+}
+
+    
+}
+$__defineComponent('props-matrix-relay', PropsMatrixRelay);
+PropsMatrixRelay.prototype.$$__tag = 'props-matrix-relay';

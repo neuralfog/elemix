@@ -1,0 +1,16 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/PropsMatrixWallet.ts
+---
+export class PropsMatrixWallet {
+    #balance: number;
+
+    constructor(balance: number) {
+        this.#balance = balance;
+    }
+
+    balance(): number {
+        return this.#balance;
+    }
+}
