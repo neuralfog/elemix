@@ -1,4 +1,5 @@
 using System.Collections.Frozen;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
@@ -13,11 +14,9 @@ internal readonly record struct StaticChoice(string Path, string? Encoding, bool
 
 internal static class Compressor {
     private const int DefaultThreshold = 1024;
-    private const int DynamicBrotliQuality = 5;
-    private const int StaticBrotliQuality = 11;
+    private const int BrotliQuality = 5;
     private const int BrotliWindow = 22;
-    private const CompressionLevel DynamicGzipLevel = CompressionLevel.Optimal;
-    private const CompressionLevel StaticGzipLevel = CompressionLevel.SmallestSize;
+    private const CompressionLevel GzipLevel = CompressionLevel.Optimal;
 
     private static CompressionSettings? Settings;
     private static bool Locked;
@@ -99,12 +98,23 @@ internal static class Compressor {
         var cached = reply.Cached;
         var encoded = cached is not null
             ? cached.Encoded(encoding.Value)
-            : Compress(body, encoding.Value, DynamicBrotliQuality, DynamicGzipLevel);
+            : Encode(body, encoding.Value);
         reply.ApplyEncoding(encoded, encoding.Value.Token());
     }
 
-    internal static byte[] Encode(byte[] body, ContentEncoding encoding) =>
-        Compress(body, encoding, StaticBrotliQuality, StaticGzipLevel);
+    internal static byte[] Encode(byte[] body, ContentEncoding encoding) {
+        if (encoding == ContentEncoding.Brotli) {
+            var buffer = new byte[BrotliEncoder.GetMaxCompressedLength(body.Length)];
+            var compressed = BrotliEncoder.TryCompress(body, buffer, out var written, BrotliQuality, BrotliWindow);
+            Debug.Assert(compressed);
+            return buffer[..written];
+        }
+
+        using var output = new MemoryStream();
+        using (var gzip = new GZipStream(output, GzipLevel, leaveOpen: true))
+            gzip.Write(body);
+        return output.ToArray();
+    }
 
     internal static bool IsCompressible(string? contentType) {
         if (string.IsNullOrEmpty(contentType))
@@ -166,19 +176,6 @@ internal static class Compressor {
         }
 
         return 1;
-    }
-
-    private static byte[] Compress(byte[] body, ContentEncoding encoding, int brotliQuality, CompressionLevel gzipLevel) {
-        if (encoding == ContentEncoding.Brotli) {
-            var buffer = new byte[BrotliEncoder.GetMaxCompressedLength(body.Length)];
-            BrotliEncoder.TryCompress(body, buffer, out var written, brotliQuality, BrotliWindow);
-            return buffer[..written];
-        }
-
-        using var output = new MemoryStream();
-        using (var gzip = new GZipStream(output, gzipLevel, leaveOpen: true))
-            gzip.Write(body);
-        return output.ToArray();
     }
 
     private static bool IsCompressibleStatus(int status) =>
