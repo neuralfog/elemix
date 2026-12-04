@@ -1,0 +1,33 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/LatePropApp.ts
+---
+import { $__template, $__clone, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+import './LatePropBrand';
+import { LatePropDocument } from './LatePropDocument';
+import './LatePropLayout';
+import './LatePropShell';
+import './LatePropNav';
+import './LatePropFooter';
+
+type Data = { siteVersion: string };
+
+const _t0 = $__template('<late-prop-shell><article class="prose"><h1>Page</h1></article></late-prop-shell>');
+
+export class LatePropApp extends Component<unknown, Data> {
+$$__hydrate(root: Node): void {
+
+}
+
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+return _r0;
+}
+}
+$__defineComponent('late-prop-app', LatePropApp);
+LatePropApp.prototype.$$__tag = 'late-prop-app';
+LatePropApp.$$__document = LatePropDocument;

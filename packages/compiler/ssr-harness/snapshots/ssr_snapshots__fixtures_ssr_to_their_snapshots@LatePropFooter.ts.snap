@@ -1,0 +1,18 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LatePropFooter.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class LatePropFooter extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'late-prop-footer'}><template shadowrootmode="open" shadowrootserializable=""><footer class="foot">`, $__ssrChild('late-prop-brand', {size: (30)}), `</footer></template></${this.$$__tag ?? 'late-prop-footer'}>`];
+}
+
+    
+}
+$__defineComponent('late-prop-footer', LatePropFooter);
+LatePropFooter.prototype.$$__tag = 'late-prop-footer';

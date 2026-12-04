@@ -1,0 +1,17 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/LatePropLayout.ts
+---
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class LatePropLayout extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'late-prop-layout'}><template shadowrootmode="open" shadowrootserializable=""><div class="docs"><div class="main"><slot></slot></div></div></template></${this.$$__tag ?? 'late-prop-layout'}>`];
+}
+
+    
+}
+$__defineComponent('late-prop-layout', LatePropLayout);
+LatePropLayout.prototype.$$__tag = 'late-prop-layout';

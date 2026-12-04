@@ -21,6 +21,12 @@ type LifecycleHooks = {
 
 type Waiting = { $$__waiting?: Component[] };
 
+const hostPending = (host: Element): boolean =>
+    host instanceof Component
+        ? !host.$$__hydrated
+        : host.localName.includes('-') &&
+          customElements.get(host.localName) === undefined;
+
 const DEFAULT_CLOAK = '[data-cloak],:not(:defined){visibility:hidden}';
 
 let cloakSheet: CSSStyleSheet | undefined;
@@ -144,7 +150,7 @@ export class Component<
         if (hydrating) {
             const owner = this.getRootNode();
             const host = owner instanceof ShadowRoot ? owner.host : null;
-            if (host instanceof Component && !host.$$__hydrated) {
+            if (host !== null && hostPending(host)) {
                 const waiting = host as unknown as Waiting;
                 if (waiting.$$__waiting === undefined) waiting.$$__waiting = [];
                 waiting.$$__waiting.push(this);

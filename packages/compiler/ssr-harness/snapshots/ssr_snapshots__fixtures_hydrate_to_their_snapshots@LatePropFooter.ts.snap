@@ -1,0 +1,27 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/LatePropFooter.ts
+---
+import { $__template, $__clone, $__effect, $__setProp, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const _t0 = $__template('<footer class="foot"><late-prop-brand></late-prop-brand></footer>');
+
+export class LatePropFooter extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!.firstChild!;
+$__effect(() => {
+$__setProp(_n0, 'size', (30));
+});
+}
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+$__setProp(_n1, 'size', (30));
+return _r0;
+}
+}
+$__defineComponent('late-prop-footer', LatePropFooter);
+LatePropFooter.prototype.$$__tag = 'late-prop-footer';
