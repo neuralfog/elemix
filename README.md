@@ -11,6 +11,16 @@ A compiled frontend library built on Custom Elements - no virtual DOM, incredibl
 - Live playground: **[playground.elemix.dev](https://playground.elemix.dev/)**
 - Compiler Explorer: **[compiler-explorer.elemix.dev](https://compiler-explorer.elemix.dev/)**
 
+## AI agents
+
+elemix.dev runs a public MCP server, so your agent reads the elemix docs while it writes your code. It is free and needs no sign-in.
+
+```sh
+claude mcp add elemix --transport http https://elemix.dev/mcp
+```
+
+Setup for Cursor, VS Code and other agents: **[elemix.dev/docs/1.0.x/tooling/ai-agents](https://elemix.dev/docs/1.0.x/tooling/ai-agents)**. Projects created with `create-elemix-app` come with it set up.
+
 ## Packages
 
 | Package | Description | Docs |
