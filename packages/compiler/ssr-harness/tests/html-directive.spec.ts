@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('html() directive', () => {
     test('SSR renders the html() string as raw markup inside the element, unescaped', async ({

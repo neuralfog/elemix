@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('BeforeMountApp', () => {
     test('#before-mount runs server-side, hydrates to 999, and is reactive', async ({

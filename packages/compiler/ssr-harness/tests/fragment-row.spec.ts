@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('fragment-row (SSR + hydrate)', () => {
     test('inner-edge mutation then outer reorder keeps rows intact after hydration', {

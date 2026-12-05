@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('Security headers', () => {
     test('HSTS, nosniff and Referrer-Policy reach the browser', async ({

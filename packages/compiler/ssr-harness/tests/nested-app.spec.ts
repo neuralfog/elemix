@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('NestedApp', () => {
     test('nested keyed repeat SSRs both levels and patches only the touched inner list', async ({

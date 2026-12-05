@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ParamHelper', () => {
     test('parameterized helper this.row(r) inlined inside a keyed repeat; SSR + reactive', async ({

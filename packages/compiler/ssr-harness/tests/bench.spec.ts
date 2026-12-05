@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('BenchApp', () => {
     test('keyed repeat: create / select / update / swap / append / remove / clear', async ({

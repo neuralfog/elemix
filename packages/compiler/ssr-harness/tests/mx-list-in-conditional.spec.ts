@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxListInConditional (list inside a conditional, hydration)', () => {
     test('toggle the whole list off/on and mutate while shown after hydrate', async ({

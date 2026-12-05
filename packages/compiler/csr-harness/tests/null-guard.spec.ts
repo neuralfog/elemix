@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('null-guard-app: data-guarded hole survives data going null', {
     tag: '@regression',

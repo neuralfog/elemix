@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('delegation-sweep-app: delegated row events dispatch to the right row and handler', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('EffectApp', () => {
     test('#effect hooks run on hydrate (isMounted-guarded one skips) then react', async ({

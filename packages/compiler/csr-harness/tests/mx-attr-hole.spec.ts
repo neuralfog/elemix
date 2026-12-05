@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-attr-hole: attr present/absent/changed and boolean attr toggle', async ({
     page,

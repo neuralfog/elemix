@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('CollectionApp', () => {
     test('Set / Map / WeakSet / WeakMap in state hydrate and stay reactive', async ({

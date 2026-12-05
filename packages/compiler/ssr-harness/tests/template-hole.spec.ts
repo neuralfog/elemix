@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('template-hole (SSR + hydrate)', () => {
     test('a template-valued text hole survives hydration and stays reactive', async ({

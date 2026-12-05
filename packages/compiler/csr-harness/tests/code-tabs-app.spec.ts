@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('code-tabs-app: pre content hydrates verbatim and the reactive class toggles panels', {
     tag: '@regression',

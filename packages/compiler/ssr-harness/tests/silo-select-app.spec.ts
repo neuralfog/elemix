@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SiloSelectApp', () => {
     test('shared selected silo renders unselected server-side, then drives danger on hydration', async ({

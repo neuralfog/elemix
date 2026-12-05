@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('empty trailing text hole (hydration splitRun)', () => {
     test('empty last-child interpolation hydrates without crashing and stays reactive', {

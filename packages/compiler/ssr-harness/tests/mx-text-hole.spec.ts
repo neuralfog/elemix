@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxTextHole (primitive hole transitions, hydration)', () => {
     test('primitive run survives null, empty, number and length changes after hydrate', async ({

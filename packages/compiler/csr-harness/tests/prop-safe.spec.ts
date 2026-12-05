@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('prop-safe-app: a scalar-only (propSafe) child receives and reactively updates its prop (CSR)', async ({
     page,

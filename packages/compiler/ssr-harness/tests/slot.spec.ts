@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SlotApp', () => {
     test('slot projection + conditional hasSlot regions survive hydration', async ({

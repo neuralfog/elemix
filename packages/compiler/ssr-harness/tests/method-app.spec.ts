@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MethodApp', () => {
     test('method-form template() hydrates: static field in one hole, reactive state in another', async ({

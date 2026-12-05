@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ScssApp', () => {
     test('scss?inline compiles server-side into the DSD style and adopts on the client; reactive', async ({

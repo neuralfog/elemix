@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('async-app: prepares async then bumps ticks', async ({ page }) => {
     await page.goto('/view/async-app');

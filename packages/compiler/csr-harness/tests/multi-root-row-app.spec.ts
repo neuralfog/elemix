@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('multi-root-row-app: add appends inner and tail rows', async ({
     page,

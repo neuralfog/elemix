@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxComponentProp (reactive prop into a child, hydration)', () => {
     test('prop updates reach the child; swapping the instance remounts fresh after hydrate', async ({

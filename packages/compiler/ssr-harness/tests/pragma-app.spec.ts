@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('PragmaApp', () => {
     test('minimal #component/#styles/#state hydrates a single text hole', async ({

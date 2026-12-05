@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('primitive-state-app: count, toggle, reset, rename', async ({ page }) => {
     await page.goto('/view/primitive-state-app');

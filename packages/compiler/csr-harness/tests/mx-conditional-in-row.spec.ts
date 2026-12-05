@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-conditional-in-row: per-row detail toggles and follows its row across reorder', async ({
     page,

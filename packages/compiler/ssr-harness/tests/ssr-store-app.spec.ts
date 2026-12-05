@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SsrStoreApp', () => {
     test('SSR parent + #client child share a live object prop across the boundary; child mutates, parent follows', async ({

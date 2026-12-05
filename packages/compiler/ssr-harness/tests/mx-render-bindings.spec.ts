@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-render-bindings: SSRs then repaints every hole type via render()', async ({
     page,

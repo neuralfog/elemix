@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-component-prop: prop updates reach the child; swapping the instance remounts fresh', async ({
     page,

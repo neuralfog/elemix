@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ResumeApp', () => {
     test('a prop driven branch holding a component hydrates to one node, not two', {

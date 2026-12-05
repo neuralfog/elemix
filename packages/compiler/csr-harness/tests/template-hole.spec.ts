@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('template-hole-app: a template-valued text hole renders and stays reactive (CSR)', async ({
     page,

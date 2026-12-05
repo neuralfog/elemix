@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('reset-probe-light: global reset config styles the light-DOM content', async ({
     page,

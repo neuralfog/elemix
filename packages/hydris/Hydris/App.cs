@@ -33,6 +33,11 @@ public sealed class App {
         Routes.Get<Request>("/_elemix/*", request => AssetHandler.ServeElemix(request, elemix));
     }
 
+    public App DefaultDocument(string view) {
+        ArgumentException.ThrowIfNullOrEmpty(view);
+        return this;
+    }
+
     public App Middleware<T>() where T : IMiddleware {
         Middlewares.Add(typeof(T));
         return this;

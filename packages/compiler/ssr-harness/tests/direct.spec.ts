@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DirectApp', () => {
     test('class-object binding + boolean attrs hydrate and toggle reactively', async ({

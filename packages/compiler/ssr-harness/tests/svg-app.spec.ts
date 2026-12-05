@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SvgApp', () => {
     test('SVG-namespaced circle SSRs its attrs and updates cx/cy/r/fill reactively on hydrate', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('TwoComponents', () => {
     test('two components defined in one file both compile + register from a single bundle; the rendered one hydrates', async ({

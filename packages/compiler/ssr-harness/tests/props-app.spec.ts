@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('PropsApp', () => {
     test('all prop types cross the SSR boundary; function props invoke callbacks after hydrate', async ({

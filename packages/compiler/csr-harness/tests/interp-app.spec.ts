@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('interp-app: interpolation across swap, middle and counter', async ({
     page,

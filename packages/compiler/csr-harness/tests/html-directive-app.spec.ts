@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('html-directive-app: html() renders raw markup and swaps it reactively', async ({
     page,

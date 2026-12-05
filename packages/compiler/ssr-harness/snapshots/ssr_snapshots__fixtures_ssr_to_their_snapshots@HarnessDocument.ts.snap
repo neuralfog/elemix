@@ -1,0 +1,18 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/HarnessDocument.ts
+---
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class HarnessDocument extends Component {
+    static $$__noShadow = true;
+$$__ssr(): unknown[] {
+return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/></head><body><slot></slot></body></html>`];
+}
+
+    
+}
+$__defineComponent('harness-document', HarnessDocument);
+HarnessDocument.prototype.$$__tag = 'harness-document';

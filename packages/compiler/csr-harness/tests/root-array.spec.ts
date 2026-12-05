@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('root-array-app: reading length of a root reactive array is tracked', {
     tag: '@regression',

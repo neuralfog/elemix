@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DocumentPageApp', () => {
     test('a field-declared #document wraps the page in a full document and both hydrate', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-list-of-components: child state follows its key across reorder/swap/remove', async ({
     page,

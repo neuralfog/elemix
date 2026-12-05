@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SignalApp', () => {
     test('two sibling components share a #state store; buttons in one drive the value in the other', async ({

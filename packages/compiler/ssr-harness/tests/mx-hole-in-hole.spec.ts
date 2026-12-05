@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxHoleInHole (nested dynamic holes, hydration)', () => {
     test('inner flips under outer, outer drop clears inner, mutate survives after hydrate', async ({

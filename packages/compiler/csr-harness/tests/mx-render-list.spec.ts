@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-render-list: plain-data keyed list repaints via manual render()', {
     tag: '@regression',

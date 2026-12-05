@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('custom-event-app: catches a dispatched custom event', async ({
     page,

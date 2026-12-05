@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('client-only-app: increments count', async ({ page }) => {
     await page.goto('/view/client-only-app');

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('HoverTipApp', () => {
     test('guarded branch never runs after its guard turns false', {

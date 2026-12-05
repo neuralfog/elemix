@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MethodHelperApp', () => {
     test('nested tpl helpers inline at top level and inside a ternary branch; reactive + branch swap', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('no-shadow-app: renders into the light DOM and increments', async ({
     page,

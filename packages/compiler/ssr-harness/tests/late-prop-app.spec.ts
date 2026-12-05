@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('LatePropApp', () => {
     test('the nav brand keeps the version from viewData after hydration', {

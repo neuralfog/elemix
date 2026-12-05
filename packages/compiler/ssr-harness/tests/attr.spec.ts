@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('AttrApp', () => {
     test('attribute holes hydrate and stay reactive', async ({ page }) => {

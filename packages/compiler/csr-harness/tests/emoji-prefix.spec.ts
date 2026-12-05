@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('emoji-prefix-app: non-BMP static between two text holes stays reactive (CSR)', async ({
     page,

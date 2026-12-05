@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('csrf gate', () => {
     test('F2: a real csrf token is embedded in the context island', async ({

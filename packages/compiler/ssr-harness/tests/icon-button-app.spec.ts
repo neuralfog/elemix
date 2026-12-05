@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('IconButtonApp', () => {
     test('an empty dynamic text run before a slot hydrates without crashing', {

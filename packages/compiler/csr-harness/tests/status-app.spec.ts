@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('status-app: cycles status cards and toggles the log', async ({
     page,

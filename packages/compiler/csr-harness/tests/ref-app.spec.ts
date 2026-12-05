@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('ref-app: focus ref and measure width on demand', async ({ page }) => {
     await page.goto('/view/ref-app');

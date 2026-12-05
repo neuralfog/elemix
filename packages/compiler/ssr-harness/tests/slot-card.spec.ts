@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SlotCard', () => {
     test('deep slot nesting (card > item > panel > chips) SSRs and survives hydration', async ({

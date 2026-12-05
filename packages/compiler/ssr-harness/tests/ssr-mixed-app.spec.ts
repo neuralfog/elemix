@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SsrMixedApp', () => {
     test('mixed tree: SSR outer hydrates, #client middle + its SSR leaf mount fresh; all reactive independently', async ({

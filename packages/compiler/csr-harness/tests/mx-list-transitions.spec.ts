@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-list-transitions: empty/one/many/reorder/swap/remove/rebuild', async ({
     page,

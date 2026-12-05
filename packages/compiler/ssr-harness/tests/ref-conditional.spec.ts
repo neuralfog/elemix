@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('RefConditionalApp: the ref binds the server-rendered branch on hydrate and follows a rebuilt branch', async ({
     page,

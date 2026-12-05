@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('bench-app: create, select, update, swap, append, remove, clear', async ({
     page,

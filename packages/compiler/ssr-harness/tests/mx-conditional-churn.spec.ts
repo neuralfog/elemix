@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxConditionalChurn (empty/null branch churn, hydration)', () => {
     test('empty and null branches churn and track live value after hydrate', async ({

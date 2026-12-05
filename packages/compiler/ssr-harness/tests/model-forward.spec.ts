@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ModelForwardApp', () => {
     test('a ref forwarded through a child prop stays two-way reactive', {

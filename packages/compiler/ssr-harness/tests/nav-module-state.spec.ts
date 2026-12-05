@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 const ready = (page: import('@playwright/test').Page): Promise<unknown> =>
     page.waitForFunction(() => !!customElements.get('nav-link'), undefined, {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ProfileApp', () => {
     test('~model refs flow through :props into a hydrated child ProfileCard; reactive', async ({

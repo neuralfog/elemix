@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('before-mount-store-app: seeds store count from before-mount hook', async ({
     page,

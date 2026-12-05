@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('slot-app: renders two cards with slotted content', async ({ page }) => {
     await page.goto('/view/slot-app');

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ModelApp', () => {
     test('~model two-way binding and ~onmodel clamp hydrate and stay reactive', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('silo-app: shallow list trigger, per-cell update, reassign, scalar', async ({
     page,

@@ -1,5 +1,5 @@
-import type { Page } from '@playwright/test';
-import { expect, test } from '@playwright/test';
+import type { Page } from './strict';
+import { expect, test } from './strict';
 
 const STATES = ['idle', 'loading', 'ready', 'failed'];
 

@@ -25,6 +25,18 @@ foreach (var view in views) {
     }
 }
 
+var documents = ViewDiscovery.ScanDefaultDocuments(root, viewsRoot);
+if (documents.Count > 1) {
+    Brand.Error($"DefaultDocument is set more than once: {string.Join(", ", documents.Select(d => d.Key))}");
+    missing++;
+}
+foreach (var document in documents) {
+    if (!document.Exists) {
+        Brand.Error($"missing default document source: {document.Source}");
+        missing++;
+    }
+}
+
 if (missing > 0)
     return 1;
 
@@ -41,9 +53,12 @@ var start = new ProcessStartInfo("bun") {
 };
 start.ArgumentList.Add("-e");
 start.ArgumentList.Add(
-    "const { build } = await import('@neuralfog/elemix/build'); process.exit(await build(process.env.HYDRIS_VIEWS, process.env.HYDRIS_ROOT));");
+    "const { build } = await import('@neuralfog/elemix/build'); process.exit(await build(process.env.HYDRIS_VIEWS, process.env.HYDRIS_ROOT, process.env.HYDRIS_DOCUMENT));");
 start.Environment["HYDRIS_VIEWS"] = viewsJson;
 start.Environment["HYDRIS_ROOT"] = root;
+if (documents.Count == 1)
+    start.Environment["HYDRIS_DOCUMENT"] = JsonSerializer.Serialize(
+        new ViewEntry(documents[0].Key, documents[0].Source, documents[0].Export), BuildJson.Default.ViewEntry);
 if (optimise)
     start.Environment["ELEMIX_OPTIMISE"] = "1";
 
@@ -126,5 +141,6 @@ internal sealed record BuildStats(int Views, int Optimised, int Hydrate);
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(ViewEntry[]))]
+[JsonSerializable(typeof(ViewEntry))]
 [JsonSerializable(typeof(BuildStats))]
 internal sealed partial class BuildJson : JsonSerializerContext;

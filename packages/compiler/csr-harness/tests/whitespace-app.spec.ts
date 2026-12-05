@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('whitespace-app', () => {
     test('a space between inline elements on one line is kept', {

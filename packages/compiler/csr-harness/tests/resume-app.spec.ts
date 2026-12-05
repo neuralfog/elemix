@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('resume-app: a prop driven branch renders one node and switches', async ({
     page,

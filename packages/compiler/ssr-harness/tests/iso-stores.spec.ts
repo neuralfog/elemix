@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 const seed = (value: string): string =>
     `store.probe=${encodeURIComponent(value)}`;

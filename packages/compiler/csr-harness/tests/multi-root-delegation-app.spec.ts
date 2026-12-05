@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('multi-root-delegation-app: sibling roots delegate, custom event keeps direct binding', async ({
     page,

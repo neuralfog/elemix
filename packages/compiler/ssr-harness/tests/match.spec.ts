@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MatchApp', () => {
     test('match arms swap reactively (both arities)', async ({ page }) => {

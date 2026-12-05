@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('cross-run-holes-app: two text holes split by a static element are reactive (CSR)', async ({
     page,

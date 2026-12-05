@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RenderApp', () => {
     test('plain (non-reactive) field only flushes to the DOM via the manual render() escape hatch', async ({

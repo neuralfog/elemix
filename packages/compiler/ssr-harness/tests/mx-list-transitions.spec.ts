@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxListTransitions (keyed list transitions, hydration)', () => {
     test('empty/one/many/reorder/swap/remove/rebuild after hydrate', async ({

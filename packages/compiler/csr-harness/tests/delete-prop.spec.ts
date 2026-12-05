@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('delete-prop-app: deleting a tracked property re-renders', {
     tag: '@regression',

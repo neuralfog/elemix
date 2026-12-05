@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('structural hole as sibling of a text hole (bounds/span)', () => {
     test('conditional sibling of a text hole mounts in the right place and toggles', {

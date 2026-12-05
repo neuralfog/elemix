@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SsrPropsAppClientChild', () => {
     test('SSR parent hydrates; #client child renders fresh on the client; every prop type crosses the boundary and callbacks stay reactive', async ({

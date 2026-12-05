@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('light-props-app: a parent without shadow DOM passes live props to its child', async ({
     page,

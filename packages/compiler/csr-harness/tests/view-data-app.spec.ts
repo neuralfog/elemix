@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from './strict';
 
 const seedViewData = async (page: Page, data: unknown): Promise<void> => {
     await page.route('**/view/*', async (route) => {

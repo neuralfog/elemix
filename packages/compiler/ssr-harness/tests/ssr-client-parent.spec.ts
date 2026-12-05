@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SsrClientParent', () => {
     test('#client parent renders nothing server-side; its normal #component child is forced to render client-side too; both mount fresh and stay reactive', async ({

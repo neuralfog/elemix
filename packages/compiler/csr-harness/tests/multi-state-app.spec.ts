@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('multi-state-app: independent state slices update on their own', async ({
     page,

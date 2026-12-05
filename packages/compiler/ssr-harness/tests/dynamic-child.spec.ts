@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DynamicChildApp', () => {
     test('templates reached through a function SSR as raw markup and mount/swap on hydrate', async ({

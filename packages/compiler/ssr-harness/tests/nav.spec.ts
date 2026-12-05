@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
+
+const COOKIE_LIMIT =
+    /^pageerror: store "prefs" exceeds the \d+ byte cookie limit/;
 
 const ready = (page: import('@playwright/test').Page): Promise<unknown> =>
     page.waitForFunction(() => !!customElements.get('nav-link'), undefined, {
@@ -461,14 +464,18 @@ test.describe('cookie store persistence', () => {
         await expect(page.locator('#count-a')).toHaveText('3');
     });
 
-    test('writing past the 4KB cookie limit throws', async ({ page }) => {
-        await page.goto('/nav-store-a');
-        await ready(page);
-        const errors: string[] = [];
-        page.on('pageerror', (e) => errors.push(e.message));
-        await page.click('#bloat');
-        await expect
-            .poll(() => errors.join('\n'), { timeout: 5000 })
-            .toContain('cookie limit');
+    test.describe(() => {
+        test.use({ allowedConsole: [COOKIE_LIMIT] });
+
+        test('writing past the 4KB cookie limit throws', async ({ page }) => {
+            await page.goto('/nav-store-a');
+            await ready(page);
+            const errors: string[] = [];
+            page.on('pageerror', (e) => errors.push(e.message));
+            await page.click('#bloat');
+            await expect
+                .poll(() => errors.join('\n'), { timeout: 5000 })
+                .toContain('cookie limit');
+        });
     });
 });

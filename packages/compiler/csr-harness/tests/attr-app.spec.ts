@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('attr-app: reactive attributes, rename and toggle', async ({ page }) => {
     await page.goto('/view/attr-app');

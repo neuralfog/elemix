@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-deep-nest: a transition at every depth (conditional>list>component>conditional>hole)', async ({
     page,

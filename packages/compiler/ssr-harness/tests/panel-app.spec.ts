@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('PanelApp', () => {
     test('two helper-method sub-templates SSR and stay independently reactive', async ({

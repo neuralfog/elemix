@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('StyleApp', () => {
     test('object style binding SSRs an inline style and updates each declaration reactively', async ({

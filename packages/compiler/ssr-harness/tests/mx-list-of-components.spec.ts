@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxListOfComponents (keyed component list, hydration)', () => {
     test('child state follows its key across reorder/swap/remove after hydrate', async ({

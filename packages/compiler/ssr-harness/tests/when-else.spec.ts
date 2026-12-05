@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('WhenElseApp', () => {
     test('when/otherwise branches swap reactively after hydration', async ({

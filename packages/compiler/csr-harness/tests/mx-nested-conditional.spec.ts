@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-nested-conditional: inner flips under outer, outer drop disposes inner', async ({
     page,

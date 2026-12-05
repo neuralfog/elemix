@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('collection-app: reactive Set/Map/WeakSet/WeakMap in state', async ({
     page,

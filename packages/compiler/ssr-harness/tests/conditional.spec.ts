@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ConditionalApp', () => {
     test('two independent ternary regions mount/unmount reactively', async ({

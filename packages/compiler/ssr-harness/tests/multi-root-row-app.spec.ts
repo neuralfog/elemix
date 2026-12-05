@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MultiRootRowApp', () => {
     test('a list row with multiple roots (nested repeat + sibling) survives hydration', {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('deep-state-app: nested object/array/matrix mutations react', async ({
     page,

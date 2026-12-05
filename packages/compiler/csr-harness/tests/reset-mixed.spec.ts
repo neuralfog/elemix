@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('reset-mixed: a shadow parent with a no-shadow child, both get the reset', async ({
     page,

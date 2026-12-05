@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('response surface', () => {
     test('G1: HEAD runs the route but returns an empty body', async ({

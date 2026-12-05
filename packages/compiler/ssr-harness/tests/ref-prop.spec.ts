@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RefPropApp', () => {
     test('served markup carries no ref or prop leakage', async ({ page }) => {

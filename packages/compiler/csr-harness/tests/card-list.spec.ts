@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('card-list-app: keyed repeat of child components add / promote / remove', async ({
     page,

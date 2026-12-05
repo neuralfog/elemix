@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-hole-in-hole: inner flips under outer, outer drop clears inner, mutate survives', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('ui-stepper: adopts styles and steps the count', async ({ page }) => {
     await page.goto('/view/ui-stepper');

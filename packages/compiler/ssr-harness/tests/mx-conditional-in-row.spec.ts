@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxConditionalInRow (per-row conditional, hydration)', () => {
     test('per-row detail toggles and follows its row across reorder after hydrate', async ({

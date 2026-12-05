@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxTypeFlip (string<->markup<->null hole flips, hydration)', () => {
     test('a mixed string/markup run flips type each way and stays real markup after hydrate', {

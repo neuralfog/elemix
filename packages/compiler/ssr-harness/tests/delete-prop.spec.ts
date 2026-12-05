@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('delete-prop (SSR + hydrate)', () => {
     test('deleting a tracked property re-renders after hydration', {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('StatusApp', () => {
     test('choose + when structural holes SSR the active branch and swap reactively after hydrate', async ({

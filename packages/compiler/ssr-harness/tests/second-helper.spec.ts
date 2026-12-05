@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SecondHelper', () => {
     test('a non-first component inlines its helper template (this.heading()) in SSR + hydrate', async ({

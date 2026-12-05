@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DerivedApp', () => {
     test('getter-derived values (chained) SSR and recompute reactively', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DeepInheritanceApp', () => {
     test('4-level inheritance: every ancestor lifecycle hook fires on hydrate; reactive', async ({

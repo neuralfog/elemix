@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('silo-select-app: one shared selected silo drives the danger class across a keyed list', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('TwinListApp', () => {
     test('two sibling list regions in one parent survive hydration', {

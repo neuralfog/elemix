@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('AsyncApp', () => {
     test('async before-mount/mount/effect lifecycle resolves after hydration', async ({
