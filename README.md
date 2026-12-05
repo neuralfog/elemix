@@ -19,7 +19,13 @@ elemix.dev runs a public MCP server, so your agent reads the elemix docs while i
 claude mcp add elemix --transport http https://elemix.dev/mcp
 ```
 
-Setup for Cursor, VS Code and other agents: **[elemix.dev/docs/1.0.x/tooling/ai-agents](https://elemix.dev/docs/1.0.x/tooling/ai-agents)**. Projects created with `create-elemix-app` come with it set up.
+For Claude Code there is also the elemix plugin. It adds the MCP server and an elemix skill, a cheat sheet the agent loads whenever it works on elemix code:
+
+```
+/plugin install elemix --marketplace neuralfog/elemix
+```
+
+Setup for Cursor, VS Code and other agents: **[elemix.dev/docs/1.0.x/ai-agents/mcp](https://elemix.dev/docs/1.0.x/ai-agents/mcp)**. Projects created with `create-elemix-app` come with it set up.
 
 ## Packages
 

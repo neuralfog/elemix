@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "elemix": {
+            "type": "http",
+            "url": "https://elemix.dev/mcp"
+        }
+    }
+}

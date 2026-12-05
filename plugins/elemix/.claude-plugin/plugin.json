@@ -1,0 +1,11 @@
+{
+    "name": "elemix",
+    "description": "Write elemix code with the docs at hand: a cheat sheet skill, plus the elemix docs MCP server",
+    "author": {
+        "name": "neuralfog",
+        "url": "https://github.com/neuralfog"
+    },
+    "homepage": "https://elemix.dev",
+    "repository": "https://github.com/neuralfog/elemix",
+    "license": "MIT"
+}

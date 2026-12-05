@@ -1,0 +1,18 @@
+{
+    "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+    "name": "elemix",
+    "description": "The official elemix plugin for coding agents",
+    "owner": {
+        "name": "neuralfog",
+        "url": "https://github.com/neuralfog"
+    },
+    "plugins": [
+        {
+            "name": "elemix",
+            "description": "Write elemix code with the docs at hand: a cheat sheet skill, plus the elemix docs MCP server",
+            "source": "./plugins/elemix",
+            "category": "development",
+            "homepage": "https://elemix.dev/docs/1.0.x/ai-agents/plugin"
+        }
+    ]
+}
