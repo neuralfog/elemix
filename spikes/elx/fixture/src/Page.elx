@@ -1,0 +1,9 @@
+import { Component, tpl } from '@neuralfog/elemix';
+import type { Template } from '@neuralfog/elemix/types';
+
+import { SiteNav } from './SiteNav.elx';
+
+// #component
+export class Page extends Component {
+    template = (): Template => tpl`<SiteNav :version=${'1.0.1'} />`;
+}

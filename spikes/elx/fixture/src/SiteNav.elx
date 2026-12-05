@@ -1,0 +1,9 @@
+import { Component, tpl } from '@neuralfog/elemix';
+import type { Template } from '@neuralfog/elemix/types';
+
+type Props = { version: string };
+
+// #component
+export class SiteNav extends Component<Props> {
+    template = (): Template => tpl`<nav>${this.props.version}</nav>`;
+}
