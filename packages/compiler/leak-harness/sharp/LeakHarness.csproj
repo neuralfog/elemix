@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>Hydris.Leak</RootNamespace>
+    <AssemblyName>hydris-leak-harness</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="public/**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ssr/**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="csr/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../hydris/Hydris/Hydris.csproj" />
+    <ProjectReference Include="../../../hydris/Hydris.QuickJs/Hydris.QuickJs.csproj" />
+    <ProjectReference Include="../../../hydris/Hydris.Generators/Hydris.Generators.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

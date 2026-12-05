@@ -13,6 +13,7 @@
         "lint:fix": "pnpm -r run lint:fix",
         "ssr": "pnpm --filter @neuralfog/elemix-ssr-harness build && pnpm --filter @neuralfog/elemix-ssr-harness preview",
         "ssr:test": "pnpm --filter @neuralfog/elemix-ssr-harness test",
+        "leak:test": "pnpm --filter @neuralfog/elemix-leak-harness test",
         "changelog:lint": "node scripts/changelog.mjs lint",
         "changelog:check": "node scripts/changelog.mjs check",
         "bump": "node scripts/bump.mjs",
