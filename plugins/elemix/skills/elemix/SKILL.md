@@ -23,12 +23,18 @@ This is the most important fact about elemix. A component is a real Custom Eleme
 
 ## 1. Sources of truth
 
-- **Docs MCP server** `https://elemix.dev/mcp`. Tools: `list_docs` (every page, grouped by section, with the page id) and `read_doc` (one page as markdown, takes a page id such as `component/props`). Both take an optional `version`: pass the `@neuralfog/elemix` version from the project's `package.json`. Without `version` the server returns the latest docs. Read the relevant pages before writing or changing elemix code.
+- **Docs MCP server** `https://elemix.dev/mcp`. Tools: `list_docs` (every page, grouped by section, with the page id) and `read_doc` (one page as markdown, takes a page id such as `component/props`). Both take an optional `version`: pass the `@neuralfog/elemix` version from the project's `package.json`. Without `version` the server returns the latest docs. Read the relevant pages when you need help: a feature you have not used before, or something this cheat sheet does not cover.
 - If the MCP server is not connected, the docs are at https://elemix.dev/docs.
-- **Runnable examples**: https://playground.elemix.dev/llms.txt lists them. `https://playground.elemix.dev/examples/<id>.md` returns one example with every file as markdown. Fetch the matching example before writing a feature you have not built before.
+- **Runnable examples**: https://playground.elemix.dev/llms.txt lists them. `https://playground.elemix.dev/examples/<id>.md` returns one example with every file as markdown. Fetch the matching example when you need to see a feature working.
 - When this cheat sheet and the docs differ, the docs for the project's version win.
 
-Standard imports seen in every example:
+Everything a user imports, by entry point:
+
+| Import from | Exports |
+| --- | --- |
+| `@neuralfog/elemix` | `Component`, `tpl`, `createApp`, `ref`, `raw`, `reactive`, `silo` |
+| `@neuralfog/elemix/directives` | `repeat`, `when`, `choose`, `match`, `html` |
+| `@neuralfog/elemix/types` (types only, `import type`) | `Template`, `Ref`, `Silo`, `ElemixApp`, `ElemixConfig` |
 
 ```ts
 import { Component, ref, tpl } from '@neuralfog/elemix';
@@ -36,24 +42,28 @@ import { repeat } from '@neuralfog/elemix/directives';
 import type { Ref, Template } from '@neuralfog/elemix/types';
 ```
 
-`createApp`, `Component`, `tpl`, `ref`, `raw`, `reactive`, `silo` come from `@neuralfog/elemix`. Directives (`repeat`, `when`, `choose`, `match`, `html`) come from `@neuralfog/elemix/directives`. Types (`Template`, `Ref`) come from `@neuralfog/elemix/types`.
+Never import from any other `@neuralfog/elemix` entry point: those are for the compiler and the build tooling.
 
 ## 2. Workflow
 
-The elemix analyzer (`ea`) and template formatter (`etf`) are part of every iteration, not a final check. Run them through the project's package manager (for example `pnpm exec`).
+The elemix analyzer (`ea`) and template formatter (`etf`) are part of every iteration, not a final check.
+
+**Always run the project's scripts. Never hand roll commands.** Run every tool through the scripts in the project's `package.json`. If a script for a step is missing, add one to `package.json` first, then run it. The starter project has `lint:tpl` (check templates), `lint:fix` (format), `lint:analyze` (analyzer), `typecheck`, `lint` (all checks) and `test`.
 
 ### The iteration loop
 Run this loop after every change, not only at the end:
-1. **Read first.** Read the docs page for the feature (`read_doc` with the project's version) and fetch the matching playground example.
+1. **Look it up when you need help.** For a feature you have not used before, or one you are unsure about, read its docs page (`read_doc` with the project's version) and fetch the matching playground example. Skip this when you already know how.
 2. **Write** the component, and import its module in every file that uses its tag.
-3. **Format** the template markup: `etf --dirs <dirs> --write`. Without `--write`, `etf` only checks and fails when a template needs formatting.
-4. **Analyze**: `ea --dirs <dirs> --root .`. It type checks every prop and template binding, and validates compiler hints, directives and component imports. Fix every diagnostic before moving on. `ea --json` prints the diagnostics as JSON.
+3. **Format** the template markup with the project's format script (`lint:fix` in the starter).
+4. **Analyze** with the project's analyzer script (`lint:analyze` in the starter). It type checks every prop and template binding, and validates compiler hints, directives and component imports. Fix every diagnostic before moving on.
 5. **Then** run the project's own checks and tests, as its `package.json` scripts define them.
 
 A compile error does not fail the build: it only shows in the browser when the component loads. The analyzer catches these errors while you work, so never skip step 4.
 
 ### Testing components
 Use `@neuralfog/elemix-testing-library`. It needs no particular test framework. Components render into shadow roots, so a plain `querySelector` stops at the first boundary. The library's queries walk every open shadow root, and its events are real DOM events that drive `@event`, `~model` and reactivity the way a user would.
+
+**Not for Playwright.** Playwright drives a real browser, its locators already reach into open shadow roots, and its actions are real user input. Use Playwright's own locators and actions there, and never add the testing library to Playwright tests.
 
 | Import | Provides |
 | --- | --- |
@@ -162,7 +172,7 @@ Class hints:
 | Hint | What it does |
 | --- | --- |
 | `#component` | Registers the class as a Custom Element. Tag = class name in kebab case: `CartButton` becomes `cart-button`. |
-| `#tag <name>` | Sets the tag explicitly. Needed when the derived tag is not a valid Custom Element name (must contain a hyphen, start with a lowercase letter, no uppercase letters). |
+| `#tag <name>` | Sets the tag explicitly. Last resort: name the class with two or more words instead, so the derived tag is valid (a valid tag contains a hyphen, starts with a lowercase letter, and has no uppercase letters). |
 | `#shadow` | Renders into a shadow root, whatever the `shadow` setting says. |
 | `#no-shadow` | Renders into light DOM, whatever the `shadow` setting says. Its own `#styles` are not applied. Cannot be combined with `#shadow`. |
 | `#form` | Makes the component a form-associated Custom Element. Its `ElementInternals` are on `this.internals`. |
@@ -179,8 +189,8 @@ Member hints:
 | `#dispose` | A method or an arrow function field | Runs after the component is removed from the page. |
 
 ```ts
-// #component #tag shop-cart
-export class Cart extends Component {
+// #component
+export class ShopCart extends Component {
     // #state
     items = 0;
 
@@ -335,6 +345,7 @@ add = (item: string): void => {
 ### Anatomy
 - A component is a class that extends `Component` (or `Component<Props>`), marked `// #component`. It holds styles (`#styles`), state (`#state`), props (`this.props`), lifecycle methods and the view (`template`).
 - Another component imports its module and uses its tag like any element.
+- Keep components small: one component, one job. Build the view from small components composed into larger ones, rather than growing one template.
 
 ```ts
 import { Component, tpl } from '@neuralfog/elemix';
@@ -376,9 +387,10 @@ export class ShopApp extends Component {
 ```
 
 ### Template
-- The view is a `tpl` tagged template literal in the `template` field, written ``template = (): Template => tpl`...` ``. It is turned into DOM once.
+- The view is a `tpl` tagged template literal in the `template` field, written ``template = (): Template => tpl`...` ``.
+- **The template is evaluated once.** It builds the DOM a single time and never runs again: there is no rerender. Only the holes rerun.
 - A template can have several root elements.
-- A hole is a `${}` expression. Each hole is its own binding: when the state it reads changes, only that hole updates.
+- A hole is a `${}` expression. Each hole is its own binding: when the state it reads changes, only that hole reruns and updates its part of the DOM.
 - Binding kinds: value, attribute, prop, event, ref, two way binding, conditional, directive.
 
 ```ts
@@ -387,6 +399,27 @@ template = (): Template => tpl`
     <user-card :user=${this.state.user} />
     <button @click=${this.save}>Save</button>
 `;
+```
+
+**Never write a prelude.** The template is always an arrow that returns `tpl` directly. Never give it a block body with statements before `return tpl`. Code in a prelude runs once, when the view is built, so a value computed there is a snapshot: it never updates when state changes. Forbidden:
+
+```ts
+// WRONG: forbidden, never write this
+template = (): Template => {
+    const done = this.state.items.filter((item) => item.done);
+    const label = `${done.length} done`;
+    return tpl`<p>${label}</p>`;
+};
+```
+
+Read state inside the hole instead. When the expression is long, move it into a getter or method and call it from the hole: the hole reruns it whenever the state it reads changes.
+
+```ts
+get doneLabel(): string {
+    return `${this.state.items.filter((item) => item.done).length} done`;
+}
+
+template = (): Template => tpl`<p>${this.doneLabel}</p>`;
 ```
 
 ### Binding prefixes
@@ -501,18 +534,35 @@ template = (): Template => tpl`<button @click=${() => this.props.onSave('Ada')}>
 ```
 
 ### Conditionals
-- A ternary in a hole that returns a `tpl` template for each branch.
-- A branch with nothing to show returns `''` or `null`.
-- Do not use `&&`: when the condition is false, the text "false" is shown.
-- For more complicated conditionals use directives (`when`, `choose`, `match`).
-- Playground: https://playground.elemix.dev/examples/conditionals.md
+- **Prefer directives for every conditional that renders templates:** `when` for true or false, `choose` for several conditions or ranges, `match` for a union or an enum. They read as intent and keep templates uniform. `when` compiles to the same code as a ternary, so it costs nothing.
+- A ternary in a hole is only for plain values, such as a class name or a label, never for switching between templates.
+- A branch with nothing to show is left out (`when` with no else template), or returns `''` or `null`.
+- Never use `&&`: when the condition is false, the text "false" is shown.
+- Playground: https://playground.elemix.dev/examples/conditionals.md and the directive examples in section 6.
 
 ```ts
-${this.state.loggedIn ? tpl`<p>Welcome back</p>` : tpl`<p>Please sign in</p>`}
+${when(
+    this.state.loggedIn,
+    tpl`<p>Welcome back</p>`,
+    tpl`<p>Please sign in</p>`,
+)}
 ```
 
 ```ts
-${this.state.showTip ? tpl`<p class="tip">Tip</p>` : ''}
+${when(this.state.showTip, tpl`<p class="tip">Tip</p>`)}
+```
+
+A ternary for a plain value is fine:
+
+```ts
+<p class=${this.state.done ? 'done' : 'open'}>${this.state.title}</p>
+```
+
+Avoid switching templates with a ternary:
+
+```ts
+// WRONG: use when instead
+${this.state.loggedIn ? tpl`<p>Welcome back</p>` : tpl`<p>Please sign in</p>`}
 ```
 
 ### Two way binding
@@ -542,7 +592,7 @@ template = (): Template => tpl`<input ~model=${this.volume} ~onmodel=${clamp} />
 - Styles are scoped to the shadow DOM: page CSS does not reach in and component CSS does not leak out. Only inherited properties (such as `color`, `font`) and CSS custom properties get through.
 - Use `:host` to style the component's own element.
 - Each distinct CSS string becomes one constructable stylesheet shared by every instance (via `adoptedStyleSheets`).
-- A `reset` passed in `.config()` applies to the page and to every component before its own styles.
+- A `reset` passed in `.config()` applies to the page and to every component before its own styles. It becomes one shared stylesheet: it is adopted into the page once, and placed first in every component's shadow root, so the component's own `#styles` come after it and win. A `#no-shadow` component gets the reset only through the page. Set it in `.config()` before `.mount()`.
 - A `#no-shadow` component has no shadow root: its `#styles` do not apply; page CSS styles it.
 - Playground: https://playground.elemix.dev/examples/no-shadow.md
 
@@ -597,17 +647,15 @@ export class RefApp extends Component {
 
 ```ts
 template = (): Template => tpl`<div class="card">
-    ${
-        this.hasSlot('header')
-            ? tpl`<div class="header"><slot name="header"></slot></div>`
-            : ''
-    }
+    ${when(
+        this.hasSlot('header'),
+        tpl`<div class="header"><slot name="header"></slot></div>`,
+    )}
     <div class="body"><slot></slot></div>
-    ${
-        this.hasSlot('footer')
-            ? tpl`<div class="footer"><slot name="footer"></slot></div>`
-            : ''
-    }
+    ${when(
+        this.hasSlot('footer'),
+        tpl`<div class="footer"><slot name="footer"></slot></div>`,
+    )}
 </div>`;
 ```
 
@@ -789,16 +837,21 @@ export default defineConfig({
 - Static analysis, run with `ea`. `--dirs`: folders to analyse. `--root`: project root. Uses the project's TypeScript, which must be version 7 or later.
 - Covers: full type checking of props and template bindings, compiler hint validation, missing component imports, directive validation. The same diagnostics appear in editors through its language server.
 
-```sh
-ea --dirs src --root .
+The starter's script:
+
+```json
+"lint:analyze": "ea --dirs src --root ."
 ```
 
 ### Formatter
 - Formats the markup in templates, run with `etf`. Without `--write` it checks and fails if any template needs formatting.
 - Options go in a `[formatter]` table in `elemix.toml` (searched from the project root upwards): `enabled` (default on), `indent_style` (`"space"` default or `"tab"`), `indent_width` (`4`), `line_width` (`80`).
 
-```sh
-etf --dirs src --write
+The starter's scripts:
+
+```json
+"lint:tpl": "etf --dirs src",
+"lint:fix": "biome check --write . && etf --dirs src --write"
 ```
 
 ### AI agents
@@ -810,11 +863,11 @@ VS Code ("Official elemix extension" by neuralfog) and Neovim (`neuralfog/elemix
 ## 8. Rules that are easy to get wrong
 
 1. Every component class needs `// #component` on the line directly above it, with no blank line. Hints are comments starting with `// #`; an unknown or misplaced hint is a compile error.
-2. The tag is the class name in kebab case. A class name that gives no hyphen (such as `Cart`) needs `#tag <name>`.
-3. The view goes in ``template = (): Template => tpl`...` ``. Every branch of a conditional and every `repeat` row is its own `tpl` template.
+2. The tag is the class name in kebab case. Always name component classes with two or more words (`ShopCart`, not `Cart`), so the tag gets its hyphen and `#tag` is never needed. `#tag <name>` is a last resort, only when the class name truly cannot change.
+3. The view goes in ``template = (): Template => tpl`...` ``, returning `tpl` directly. Never a block body with a prelude of statements before `return tpl` (see Template in section 5): it runs once and its values never update. Every branch of a conditional and every `repeat` row is its own `tpl` template.
 4. Reactive class fields need `#state`. A plain field is not reactive. Module level stores need `#state` and must be objects, never bare primitives.
 5. Prefixes: `:` for props and `:ref`, `@` for events, `~model` / `~onmodel` for two way binding, no prefix for attributes.
-6. Never use `&&` in a hole for conditionals; return `''` or `null` for the empty branch, or use `when`.
+6. Use directives for conditionals that render templates: `when`, `choose` or `match`, not a ternary. Ternaries are only for plain values. Never use `&&` in a hole.
 7. Loop only with `repeat`, and give it a key function returning a unique key (not the array index).
 8. Import each component's module (side effect import) in every file that uses its tag. A class used only as a type needs `import type` plus the side effect import, or the module never loads.
 9. Call `.config()` before `.mount()`.
@@ -825,11 +878,13 @@ VS Code ("Official elemix extension" by neuralfog) and Neovim (`neuralfog/elemix
 14. `this.hasSlot()` is evaluated at render and does not update when children change.
 15. `match` must be exhaustive and only takes literal unions or enums; use `choose` for ranges and open conditions.
 16. Never pass user-controlled strings to `html`.
-17. A compile error does not fail the build; it shows up in the browser when the component loads. Run `etf --write` and the analyzer after every change (section 2).
+17. A compile error does not fail the build; it shows up in the browser when the component loads. Run the project's format and analyzer scripts after every change (section 2).
 18. `render()` is a last resort; prefer reactive state.
 19. Between components, prefer reactive state passed as a prop, then a store. Use a callback prop only when neither fits, and tell the user you chose it and why. Do not use custom events unless the user asks for them.
 20. When elemix itself misbehaves, help the user report it (section 9). Never file an issue without the user's permission.
 21. A component is its element: never name a field or method after an element member (`remove`, `click`, `title`, `id`, `hidden`, `style` and the rest), and never override `connectedCallback` or `disconnectedCallback`.
+22. Prefer small components over big ones. When a template grows long, a part repeats, or a part owns its own state, move that part into its own component and pass it what it needs as props. Each component is a Custom Element, so splitting costs nothing.
+23. Do not extend one component class from another unless the user asks for inheritance. Build on composition instead: small components, props and slots.
 
 ## 9. Reporting elemix bugs
 
