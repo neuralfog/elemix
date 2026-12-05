@@ -1,0 +1,7 @@
+{
+    "name": "hydris-leak-harness-sharp",
+    "private": true,
+    "dependencies": {
+        "@neuralfog/elemix": "link:../../../elemix"
+    }
+}

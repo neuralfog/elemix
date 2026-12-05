@@ -60,6 +60,40 @@ importers:
         specifier: 8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(sass@1.108.2)
 
+  packages/compiler/leak-harness:
+    dependencies:
+      '@neuralfog/elemix':
+        specifier: workspace:*
+        version: link:../../elemix
+    devDependencies:
+      '@biomejs/biome':
+        specifier: 2.6.8
+        version: 2.6.8
+      '@neuralfog/elemix-analyzer':
+        specifier: workspace:*
+        version: link:../../analyzer
+      '@neuralfog/elemix-template-formatter':
+        specifier: workspace:*
+        version: link:../../formatter
+      '@neuralfog/elemix-vite':
+        specifier: workspace:*
+        version: link:../../vite
+      '@neuralfog/ts-config':
+        specifier: 0.1.2
+        version: 0.1.2
+      '@playwright/test':
+        specifier: 1.65.1
+        version: 1.65.1
+      '@types/bun':
+        specifier: 1.4.4
+        version: 1.4.4
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vite:
+        specifier: 8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(sass@1.108.2)
+
   packages/compiler/ssr-harness:
     dependencies:
       '@neuralfog/elemix':

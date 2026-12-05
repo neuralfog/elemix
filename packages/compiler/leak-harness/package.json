@@ -1,0 +1,27 @@
+{
+    "name": "@neuralfog/elemix-leak-harness",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "playwright test",
+        "test:headed": "playwright test --headed",
+        "build:csr": "vite build",
+        "lint": "biome format && biome lint --error-on-warnings && etf --dirs fixtures --root . && ea --dirs fixtures --root . && dotnet format sharp/LeakHarness.csproj --verify-no-changes",
+        "lint:fix": "biome format --write . && biome lint --write . --error-on-warnings && etf --dirs fixtures --root . --write && dotnet format sharp/LeakHarness.csproj"
+    },
+    "dependencies": {
+        "@neuralfog/elemix": "workspace:*"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.8",
+        "@neuralfog/elemix-analyzer": "workspace:*",
+        "@neuralfog/elemix-template-formatter": "workspace:*",
+        "@neuralfog/elemix-vite": "workspace:*",
+        "@neuralfog/ts-config": "0.1.2",
+        "@playwright/test": "1.65.1",
+        "@types/bun": "1.4.4",
+        "typescript": "7.0.2",
+        "vite": "8.3.8"
+    }
+}
