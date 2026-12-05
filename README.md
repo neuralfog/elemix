@@ -2,6 +2,8 @@
 
 [![release](https://github.com/neuralfog/elemix/actions/workflows/release.yml/badge.svg)](https://github.com/neuralfog/elemix/actions/workflows/release.yml)
 
+<a href="https://www.producthunt.com/products/elemix-2?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-elemix-2" target="_blank" rel="noopener noreferrer"><img alt="elemix - Web components done right: compiled, reactive, fast | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1344096&amp;theme=neutral&amp;t=1796430398919"></a>
+
 # Elemix
 
 A compiled frontend library built on Custom Elements - no virtual DOM, incredibly fast, with state management that doesn't suck and frictionless ergonomics that stay out of your way - for the love of the web 💙
