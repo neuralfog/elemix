@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('cross-run text holes (hydration splitRun)', () => {
     test('two text holes split by a static element hydrate without crashing and stay reactive', {

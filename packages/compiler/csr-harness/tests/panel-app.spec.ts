@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('panel-app: rename toggles heading, add increments stat', async ({
     page,

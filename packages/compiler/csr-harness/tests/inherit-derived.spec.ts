@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('inherit-derived: inherited template, effects and merged styles', async ({
     page,

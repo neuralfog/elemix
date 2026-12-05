@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('profile-app: inputs drive child card and likes', async ({ page }) => {
     await page.goto('/view/profile-app');

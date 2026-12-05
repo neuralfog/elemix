@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ClassStateApp', () => {
     test('class instances in state: getters, nested methods, array mutation', async ({

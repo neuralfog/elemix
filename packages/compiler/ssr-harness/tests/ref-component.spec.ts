@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RefComponentApp', () => {
     test('served markup renders the child with its prop and no ref attribute', async ({

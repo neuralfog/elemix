@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('empty-trailing-hole-app: empty trailing interpolation is reactive (CSR)', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SiloApp', () => {
     test('silo values render server-side, then hydrate to a live shallow list and cells', async ({

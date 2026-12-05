@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('fragment-hole (SSR + hydrate)', () => {
     test('hiding a fragment hole removes inner-list-added nodes after hydration', {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('derived-app: computed subtotal/total track qty and price', async ({
     page,

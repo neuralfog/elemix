@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ref-prop-app', () => {
     test('a ref passed as a prop receives the element the child binds', async ({

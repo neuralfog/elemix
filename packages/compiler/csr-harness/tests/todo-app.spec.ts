@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('todo-app: adds and removes todos', async ({ page }) => {
     await page.goto('/view/todo-app');

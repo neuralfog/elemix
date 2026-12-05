@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('ref-light-app: :ref works in a light DOM component', async ({ page }) => {
     await page.goto('/view/ref-light-app');

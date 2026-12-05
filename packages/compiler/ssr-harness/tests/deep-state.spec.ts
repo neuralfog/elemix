@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DeepStateApp', () => {
     test('deep nested state (objects, 2D arrays, arr->obj->arr->obj) hydrates and reacts', async ({

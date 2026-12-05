@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
+
+const CSP_BLOCKED =
+    /^error: Loading the image 'https:\/\/example\.com\/blocked-by-csp\.png' violates the following Content Security Policy directive/;
 
 const POLICY =
     "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' data:";
@@ -19,34 +22,38 @@ test.describe('CSP', () => {
         await expect(button).toHaveText('count is 1');
     });
 
-    test('browser blocks a disallowed image source', async ({
-        page,
-        browserName,
-    }) => {
-        test.skip(
-            browserName !== 'chromium',
-            'violation event is most reliable in chromium',
-        );
+    test.describe(() => {
+        test.use({ allowedConsole: [CSP_BLOCKED] });
 
-        await page.goto('/counter-app');
-        const directive = await page.evaluate(
-            () =>
-                new Promise<string>((resolve) => {
-                    document.addEventListener(
-                        'securitypolicyviolation',
-                        (event) =>
-                            resolve(
-                                event.effectiveDirective ||
-                                    event.violatedDirective,
-                            ),
-                        { once: true },
-                    );
-                    const img = document.createElement('img');
-                    img.src = 'https://example.com/blocked-by-csp.png';
-                    document.body.appendChild(img);
-                    setTimeout(() => resolve('no-violation'), 3000);
-                }),
-        );
-        expect(directive).toBe('img-src');
+        test('browser blocks a disallowed image source', async ({
+            page,
+            browserName,
+        }) => {
+            test.skip(
+                browserName !== 'chromium',
+                'violation event is most reliable in chromium',
+            );
+
+            await page.goto('/counter-app');
+            const directive = await page.evaluate(
+                () =>
+                    new Promise<string>((resolve) => {
+                        document.addEventListener(
+                            'securitypolicyviolation',
+                            (event) =>
+                                resolve(
+                                    event.effectiveDirective ||
+                                        event.violatedDirective,
+                                ),
+                            { once: true },
+                        );
+                        const img = document.createElement('img');
+                        img.src = 'https://example.com/blocked-by-csp.png';
+                        document.body.appendChild(img);
+                        setTimeout(() => resolve('no-violation'), 3000);
+                    }),
+            );
+            expect(directive).toBe('img-src');
+        });
     });
 });

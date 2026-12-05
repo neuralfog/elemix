@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('chat-app: sends messages, ignores blanks, auto-scrolls', async ({
     page,

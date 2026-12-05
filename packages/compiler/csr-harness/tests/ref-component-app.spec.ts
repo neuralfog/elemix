@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ref-component-app', () => {
     test(':ref on a component holds the component instance', async ({

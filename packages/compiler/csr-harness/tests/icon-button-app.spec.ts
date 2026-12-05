@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('icon-button-app: nested icon-button label set and cleared', async ({
     page,

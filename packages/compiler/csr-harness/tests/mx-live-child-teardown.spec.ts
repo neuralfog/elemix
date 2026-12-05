@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-live-child-teardown: dropping a child with live state disposes cleanly and remounts fresh', async ({
     page,

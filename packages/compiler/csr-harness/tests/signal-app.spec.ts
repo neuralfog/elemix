@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('signal-app: two sibling components share a #state store; buttons in one drive the value in the other', async ({
     page,

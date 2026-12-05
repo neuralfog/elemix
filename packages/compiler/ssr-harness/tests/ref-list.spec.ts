@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from './strict';
 
 const probe = async (page: Page): Promise<Record<string, string>> => {
     await page.locator('ref-list-app button.probe').click();

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('NoShadowApp', () => {
     test('#no-shadow SSRs into the light DOM (no DSD) and hydrates in place without duplicating', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RawApp', () => {
     test('raw() class instance (private #field) is non-reactive; manual render() re-reads; reactive state coexists', async ({

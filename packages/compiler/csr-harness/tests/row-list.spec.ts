@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('row-list: renders seeded rows and appends a new one', async ({
     page,

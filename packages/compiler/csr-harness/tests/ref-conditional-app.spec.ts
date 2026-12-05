@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('ref-conditional-app: a ref in a conditional branch follows the element the branch builds', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RefApp', () => {
     test(':ref binds the server-rendered input on hydrate; focus + measure mount the conditional readout', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ViewDataStoreApp', () => {
     test('a module #state store seeded from viewData renders the server value and stays reactive after hydration', async ({

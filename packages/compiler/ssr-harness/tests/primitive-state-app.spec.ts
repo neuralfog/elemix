@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('PrimitiveStateApp', () => {
     test('bare primitive #state fields (number/boolean/string) each hydrate as an independent reactive slice', async ({

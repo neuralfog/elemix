@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('fragment-row-app: inner-edge mutation then outer reorder keeps rows intact', {
     tag: '@regression',

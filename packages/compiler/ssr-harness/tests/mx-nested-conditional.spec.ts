@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxNestedConditional (nested conditional, hydration)', () => {
     test('inner flips under outer and outer drop disposes inner after hydrate', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RefStateApp', () => {
     test('after hydration a ref kept in #state hands back a usable element', {

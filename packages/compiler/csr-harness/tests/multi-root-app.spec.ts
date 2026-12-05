@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('multi-root-app: increments the first root only', async ({ page }) => {
     await page.goto('/view/multi-root-app');

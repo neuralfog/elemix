@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('direct-app: class toggles and disabled binding', async ({ page }) => {
     await page.goto('/view/direct-app');

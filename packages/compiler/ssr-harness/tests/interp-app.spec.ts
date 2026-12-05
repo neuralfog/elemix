@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('InterpApp', () => {
     test('markerless split of adjacent + mixed static/dynamic text holes; reactive', async ({

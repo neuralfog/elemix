@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ViewDataRichApp', () => {
     test('viewData carries primitives, null, arrays, nested objects and arrays of objects across SSR and hydration', async ({

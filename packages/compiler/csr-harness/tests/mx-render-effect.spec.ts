@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-render-effect: render() repaints view but does not fire #effect', async ({
     page,

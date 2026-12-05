@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ModelDeepApp', () => {
     test('a root ref forwarded 3 levels deep stays two-way reactive', {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('fragment-hole-app: hiding a fragment hole removes nodes an inner list added while shown (CSR)', {
     tag: '@regression',

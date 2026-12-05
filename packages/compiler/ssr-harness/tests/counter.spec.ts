@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('CounterApp', () => {
     test('server-rendered count is reactive after hydration', async ({

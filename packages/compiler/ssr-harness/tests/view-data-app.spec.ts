@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ViewDataApp', () => {
     test('viewData passed to Reply.view is readable via this.viewData at every depth, server-rendered and preserved on the client', async ({

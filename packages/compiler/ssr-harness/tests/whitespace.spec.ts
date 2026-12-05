@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('WhitespaceApp', () => {
     test('served markup keeps same line spaces and drops line breaks', {

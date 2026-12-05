@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('FormApp', () => {
     test('form-associated child components + submit hydrate and produce FormData', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxAttrHole (attribute hole transitions, hydration)', () => {
     test('attr present/absent/changed and boolean attr toggle after hydrate', async ({

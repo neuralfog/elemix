@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('svg-app: moves, grows and recolours the circle', async ({ page }) => {
     await page.goto('/view/svg-app');

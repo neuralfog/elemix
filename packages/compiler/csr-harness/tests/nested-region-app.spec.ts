@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('NestedRegionApp', () => {
     test('a nested region after filled sibling regions stays live', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('method-helper-app: helper-driven chips, count and toggle', async ({
     page,

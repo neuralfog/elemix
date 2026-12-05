@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('when-else-app: toggles between idle and ready', async ({ page }) => {
     await page.goto('/view/when-else-app');

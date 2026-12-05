@@ -1,0 +1,19 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/HarnessDocument.ts
+---
+import { $__template, $__clone, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const _t0 = $__template('<html lang="en"><head><meta charset="utf-8"/></head><body><slot></slot></body></html>');
+
+export class HarnessDocument extends Component {
+    static $$__noShadow = true;
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+return _r0;
+}
+}
+$__defineComponent('harness-document', HarnessDocument);
+HarnessDocument.prototype.$$__tag = 'harness-document';

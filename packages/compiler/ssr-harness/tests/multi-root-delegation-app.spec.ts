@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MultiRootDelegationApp (multi-root rows + custom event after hydrate)', () => {
     test('sibling roots delegate and the custom event keeps its direct binding post-hydrate', async ({

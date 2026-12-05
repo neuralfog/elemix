@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-sibling-holes: adjacent holes keep position as each goes null', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MultiRootApp', () => {
     test('a conditional branch with TWO root elements SSRs and hydrates; both survive re-render', async ({

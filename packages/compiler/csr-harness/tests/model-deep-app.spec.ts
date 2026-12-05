@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('model-deep-app: deep model updates readout', async ({ page }) => {
     await page.goto('/view/model-deep-app');

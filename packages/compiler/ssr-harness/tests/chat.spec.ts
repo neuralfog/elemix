@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ChatApp', () => {
     test('seeded messages SSR; send via click + Enter; ~model clears', async ({

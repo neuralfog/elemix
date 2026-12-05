@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-type-flip: a mixed string/markup run flips type each way and stays real markup', async ({
     page,

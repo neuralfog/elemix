@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('NestedTemplateApp', () => {
     test('local const tpl vars (one reused twice) SSR and hydrate from a shared reactive cell', {

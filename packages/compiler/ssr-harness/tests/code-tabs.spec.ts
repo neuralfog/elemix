@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('code tabs (verbatim pre content)', () => {
     test('SSR renders the pre code block byte-for-byte, whitespace and tags intact', {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-render-list: SSRs then repaints via manual render() after hydration', {
     tag: '@regression',

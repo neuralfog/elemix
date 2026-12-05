@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RefMixedApp', () => {
     test('served markup keeps the bound attributes and no ref attribute', async ({

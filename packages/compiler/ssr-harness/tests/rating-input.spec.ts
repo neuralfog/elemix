@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('RatingInput', () => {
     test('#form star repeat SSRs 5 stars and reactively lights up on click', async ({

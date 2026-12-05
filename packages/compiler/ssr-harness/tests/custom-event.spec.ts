@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('CustomEventApp', () => {
     test('@click + @ping custom event hydrate via addEventListener and stay reactive', async ({

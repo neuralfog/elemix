@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('twin-list-app: appends to the two independent lists', async ({
     page,

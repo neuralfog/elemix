@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SlotTextApp', () => {
     test('text hole slotted next to an element hydrates and updates', {

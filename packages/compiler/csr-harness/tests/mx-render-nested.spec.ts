@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-render-nested: list-in-list repaints inner content via render()', {
     tag: '@regression',

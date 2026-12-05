@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('InlineThisApp', () => {
     test('children reading their own members render and update', async ({

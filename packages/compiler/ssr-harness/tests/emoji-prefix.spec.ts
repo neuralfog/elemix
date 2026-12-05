@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('emoji static prefix between two text holes (splitRun UTF-16)', () => {
     test('a non-BMP static segment does not corrupt the following hole on hydrate', {

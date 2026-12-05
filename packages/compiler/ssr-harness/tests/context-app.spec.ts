@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 const TOKEN = /^[A-Za-z0-9_-]{80,}$/;
 

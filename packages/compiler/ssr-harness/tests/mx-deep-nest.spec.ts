@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxDeepNest (conditional>list>component>conditional>hole, hydration)', () => {
     test('a transition at every depth survives hydrate', async ({ page }) => {

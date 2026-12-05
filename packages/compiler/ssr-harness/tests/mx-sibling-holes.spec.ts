@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxSiblingHoles (adjacent holes, hydration)', () => {
     test('adjacent holes keep position as each goes null after hydrate', async ({

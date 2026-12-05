@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('raw-app: raw ticks stay silent until refresh, reactive count updates', async ({
     page,

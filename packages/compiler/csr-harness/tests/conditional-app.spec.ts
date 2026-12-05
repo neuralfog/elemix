@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('conditional-app: sign in/out and tip toggle', async ({ page }) => {
     await page.goto('/view/conditional-app');

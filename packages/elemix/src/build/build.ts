@@ -31,6 +31,11 @@ const logError = (message: string): void =>
 
 const NAV_IMPORT = "import '@neuralfog/elemix/ssr-runtime/client';";
 
+const pickExport = (namespace: string, view: View): string => {
+    const name = JSON.stringify(view.export ?? basename(view.source, '.ts'));
+    return `(${namespace} as Record<string, unknown>)[${name}] ?? (${namespace} as Record<string, unknown>).default ?? Object.values(${namespace}).find((e) => typeof e === 'function')`;
+};
+
 const devBinary = (root: string): string | null => {
     let dir = root;
     for (;;) {
@@ -85,6 +90,7 @@ const platformPackage = (root: string): string | null => {
 export const build = async (
     viewsJson: string,
     outputRoot: string,
+    documentJson?: string,
 ): Promise<number> => {
     const compiler =
         process.env.ELEMIX_COMPILER ??
@@ -217,6 +223,9 @@ export const build = async (
     });
 
     const views: View[] = JSON.parse(await Bun.file(viewsJson).text());
+    const fallback: View | null = documentJson
+        ? (JSON.parse(documentJson) as View)
+        : null;
     rmSync(join(outputRoot, 'ssr'), { recursive: true, force: true });
     rmSync(join(outputRoot, 'public', '_elemix'), {
         recursive: true,
@@ -272,11 +281,15 @@ export const build = async (
             temp,
             `${view.key.replace(/[/\\@]/g, '_')}.entry.ts`,
         );
-        const exportName = view.export ?? basename(view.source, '.ts');
-        const pick = `(page as Record<string, unknown>)[${JSON.stringify(exportName)}] ?? (page as Record<string, unknown>).default ?? Object.values(page).find((e) => typeof e === 'function')`;
+        const documentImport = fallback
+            ? `import * as fallbackDocument from ${JSON.stringify(fallback.source)};\n`
+            : '';
+        const documentCall = fallback
+            ? `(view as { $$__document?: unknown }).$$__document ??= ${pickExport('fallbackDocument', fallback)};\n`
+            : '';
         writeFileSync(
             entry,
-            `import { ${resetImport} } from '@neuralfog/elemix/ssr';\nimport * as page from ${JSON.stringify(view.source)};\n${resetCall}const view = ${pick};\nglobalThis.render = (ctx?: unknown) => render(view as never, ctx as never);\n`,
+            `import { ${resetImport} } from '@neuralfog/elemix/ssr';\nimport * as page from ${JSON.stringify(view.source)};\n${documentImport}${resetCall}const view = ${pickExport('page', view)};\n${documentCall}globalThis.render = (ctx?: unknown) => render(view as never, ctx as never);\n`,
         );
         const result = await Bun.build({
             entrypoints: [entry],
@@ -313,7 +326,7 @@ export const build = async (
         const entry = join(temp, `${name}.client.ts`);
         writeFileSync(
             entry,
-            `${NAV_IMPORT}\nimport ${JSON.stringify(view.source)};\n`,
+            `${NAV_IMPORT}\n${fallback ? `import ${JSON.stringify(fallback.source)};\n` : ''}import ${JSON.stringify(view.source)};\n`,
         );
         return { key: view.key, entry, name: `${name}.client` };
     });

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-conditional-churn: empty and null branches churn and track live value', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('VerbsPanelApp', () => {
     test('bare sibling holes returning templates (arrow fn + method) hydrate without crashing and mount on update', {

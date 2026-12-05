@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('DelegationSweepApp (delegated row events after hydrate)', () => {
     test('delegated events dispatch to the right row and handler post-hydrate', async ({

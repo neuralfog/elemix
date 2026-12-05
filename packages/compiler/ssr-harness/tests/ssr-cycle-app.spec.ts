@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('SsrCycleApp', () => {
     test('every request renders a FRESH module store (no cross-request leak); full lifecycle each reload', async ({

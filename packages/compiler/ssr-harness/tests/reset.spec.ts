@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ResetProbe (App.resetStyles)', () => {
     test('reset is injected into SSR shadow styles, config, and applies after hydrate', async ({

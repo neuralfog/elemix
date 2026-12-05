@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('render-app: silent mutations only paint after render()', async ({
     page,

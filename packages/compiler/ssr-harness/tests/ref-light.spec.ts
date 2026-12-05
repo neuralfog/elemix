@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('RefLightApp: after hydration :ref binds in a light DOM component', async ({
     page,

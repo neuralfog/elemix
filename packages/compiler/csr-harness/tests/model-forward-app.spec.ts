@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('model-forward-app: forwarded model updates readout', async ({ page }) => {
     await page.goto('/view/model-forward-app');

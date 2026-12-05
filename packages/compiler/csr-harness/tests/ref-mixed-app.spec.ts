@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ref-mixed-app', () => {
     test(':ref sits beside attribute and event bindings on the same element', async ({

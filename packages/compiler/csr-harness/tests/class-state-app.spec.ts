@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('class-state-app: class-instance state drives cart totals', async ({
     page,

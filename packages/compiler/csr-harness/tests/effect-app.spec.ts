@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('effect-app: effect writes host data attributes on count change', async ({
     page,

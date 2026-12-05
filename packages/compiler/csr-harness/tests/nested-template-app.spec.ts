@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('nested-template-app: title and tag templates update in place', {
     tag: '@regression',

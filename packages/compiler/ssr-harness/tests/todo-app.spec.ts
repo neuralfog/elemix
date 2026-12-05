@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('TodoApp', () => {
     test('~model draft + keyed todo repeat: add (click + Enter), whitespace guard, remove, rebuild', async ({

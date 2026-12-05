@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-text-hole: primitive run survives null, empty, number and length changes', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('LoremApp10k', () => {
     test('a paragraph repeated 10000 times renders server-side and hydrates', async ({

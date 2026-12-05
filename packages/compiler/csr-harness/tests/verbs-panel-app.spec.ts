@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('verbs-panel-app: bare sibling holes returning templates (arrow fn + method) render and swap in CSR', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('ClientOnlyApp', () => {
     test('#client renders NOTHING server-side (bare host, no before-mount); mounts fresh client-side', async ({

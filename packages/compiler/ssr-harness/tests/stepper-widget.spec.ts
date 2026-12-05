@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('StepperWidget', () => {
     test('#tag ui-stepper overrides the derived tag; SSRs + hydrates under the explicit tag', async ({

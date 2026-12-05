@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('model-app: two-way model binds name and clamps volume', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MultiStateApp', () => {
     test('two independent #state slices hydrate and update without cross-talk', async ({

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('NullGuardApp (conditional reactive deref)', () => {
     test('an inline data-guarded hole survives data flipping to null', {

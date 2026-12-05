@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-render-conditional: SSRs when/choose then repaints branches via render()', {
     tag: '@regression',

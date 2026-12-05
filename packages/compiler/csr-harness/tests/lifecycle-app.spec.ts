@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('lifecycle-app: child mount/update/unmount fires ordered lifecycle hooks into a shared reactive log', async ({
     page,

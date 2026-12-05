@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 const token = (n: number): string => `isotok-${String(n).padStart(3, '0')}`;
 const TOKENS = Array.from({ length: 40 }, (_, i) => token(i));

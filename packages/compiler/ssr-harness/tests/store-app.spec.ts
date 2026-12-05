@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('StoreApp', () => {
     test('a shared reactive object passed as :prop stays live across hydration; child mutates, parent follows', async ({

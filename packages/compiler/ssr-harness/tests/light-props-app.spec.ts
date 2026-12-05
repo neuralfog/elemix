@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('LightPropsApp', () => {
     test('a parent without shadow DOM passes live props to its child, with nothing serialized', async ({

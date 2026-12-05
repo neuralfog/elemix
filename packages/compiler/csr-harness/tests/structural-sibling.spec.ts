@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('structural-sibling-app: conditional sibling of a text hole toggles (CSR)', async ({
     page,

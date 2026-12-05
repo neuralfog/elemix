@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('InheritanceApp', () => {
     test('derived extends base: both lifecycle hooks + both stylesheets + reactivity', async ({

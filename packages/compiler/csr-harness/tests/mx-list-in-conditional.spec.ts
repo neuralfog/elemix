@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('mx-list-in-conditional: toggle the whole list off/on and mutate while shown', async ({
     page,

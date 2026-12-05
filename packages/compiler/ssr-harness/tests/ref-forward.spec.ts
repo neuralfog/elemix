@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('RefForwardApp: after hydration a ref forwarded through two components reaches the innermost element', {
     tag: '@regression',

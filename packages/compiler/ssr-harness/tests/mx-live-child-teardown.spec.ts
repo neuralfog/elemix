@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('MxLiveChildTeardown (drop a live child, hydration)', () => {
     test('dropping a child with live state disposes cleanly and remounts fresh after hydrate', async ({

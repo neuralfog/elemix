@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('deep-leaf: deep inheritance chain runs effects, styles and template', async ({
     page,

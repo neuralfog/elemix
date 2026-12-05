@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('props-app: props flow to child and mutate back through parent', async ({
     page,

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test('scss-app: compiled scss lands in adopted styles and counter reacts', async ({
     page,

@@ -4,7 +4,7 @@ import {
     originalPositionFor,
     TraceMap,
 } from '@jridgewell/trace-mapping';
-import { transformWithEsbuild } from 'vite';
+import { transformWithOxc } from 'vite';
 import { describe, expect, it } from 'vitest';
 import { elemix } from '../src';
 import { BIN, COUNTER_ID, COUNTER_SOURCE, runTransform } from './harness';
@@ -23,11 +23,10 @@ async function compose(chainEc: boolean): Promise<{
     );
     if (!ec) throw new Error('plugin returned null');
 
-    const out = await transformWithEsbuild(ec.code, COMPILED, {
-        loader: 'ts',
+    const out = await transformWithOxc(ec.code, COMPILED, {
+        lang: 'ts',
         sourcemap: true,
         target: 'es2022',
-        format: 'esm',
     });
     const outMap = out.map as unknown as EncodedSourceMap;
 
@@ -45,7 +44,7 @@ function locate(js: string): { line: number; column: number } {
     return { line: line + 1, column: lines[line].indexOf(NEEDLE) };
 }
 
-describe('sourcemap composition (elemix ∘ esbuild, the Rollup chain)', () => {
+describe('sourcemap composition (elemix ∘ oxc, the Rolldown chain)', () => {
     it('resolves a generated line back to the original tpl source', async () => {
         const { js, map } = await compose(true);
         const pos = originalPositionFor(new TraceMap(map), locate(js));

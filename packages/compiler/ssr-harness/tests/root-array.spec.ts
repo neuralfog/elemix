@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('root-array (SSR + hydrate)', () => {
     test('root reactive array length stays tracked after hydration', {

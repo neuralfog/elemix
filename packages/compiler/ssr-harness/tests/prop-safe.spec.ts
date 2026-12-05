@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './strict';
 
 test.describe('prop-safe (SSR + hydrate)', () => {
     test('a scalar-only (propSafe) child keeps its props across hydration and stays reactive', async ({
