@@ -416,9 +416,16 @@ test.describe('cookie store persistence', () => {
             .toContain('"count":2');
     });
 
-    test('write-through survives soft-nav away from the store creator', async ({
-        page,
-    }) => {
+    test('write-through survives soft-nav away from the store creator', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A cookie store stops saving after navigating away from the page that created it',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/nav-store-a');
         await ready(page);
         test.skip(!(await softNavSupported(page)), 'setHTMLUnsafe unsupported');

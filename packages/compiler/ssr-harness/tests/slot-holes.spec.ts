@@ -1,7 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SlotHolesApp', () => {
-    test('every hole kind in slot content stays live', async ({ page }) => {
+    test('every hole kind in slot content stays live', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'when, match and repeat inside slotted content stop updating after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/slot-holes-app');
         await page.waitForFunction(
             () =>

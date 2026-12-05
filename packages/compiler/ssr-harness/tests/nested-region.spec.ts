@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('NestedRegionApp', () => {
-    test('a nested region after filled sibling regions stays live', async ({
-        page,
-    }) => {
+    test('a nested region after filled sibling regions stays live', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A conditional or list nested after other filled regions stops updating after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/nested-region-app');
         await page.waitForFunction(
             () =>

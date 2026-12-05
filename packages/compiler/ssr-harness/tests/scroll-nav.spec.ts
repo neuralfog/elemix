@@ -25,7 +25,16 @@ test.describe('soft-nav resets scroll to the top', () => {
         expect(await page.evaluate(() => window.scrollY)).toBe(0);
     });
 
-    test('re-navigating to the same URL snaps to the top', async ({ page }) => {
+    test('re-navigating to the same URL snaps to the top', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Clicking a link to the current page does not scroll back to the top',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/scroll-nav-a');
         await ready(page);
         test.skip(!(await softNavSupported(page)), 'setHTMLUnsafe unsupported');

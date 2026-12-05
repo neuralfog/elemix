@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('MultiRootRowApp', () => {
-    test('a list row with multiple roots (nested repeat + sibling) survives hydration', async ({
-        page,
-    }) => {
+    test('a list row with multiple roots (nested repeat + sibling) survives hydration', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'List rows with several root nodes break after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
 

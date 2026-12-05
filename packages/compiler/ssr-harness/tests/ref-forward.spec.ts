@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('RefForwardApp: after hydration a ref forwarded through two components reaches the innermost element', async ({
-    page,
-}) => {
+test('RefForwardApp: after hydration a ref forwarded through two components reaches the innermost element', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'A ref passed to a child as a prop stays empty after hydration',
+        },
+    ],
+}, async ({ page }) => {
     const response = await page.goto('/ref-forward-app');
     const served = (await response?.text()) ?? '';
     expect(served).toContain('class="field"');

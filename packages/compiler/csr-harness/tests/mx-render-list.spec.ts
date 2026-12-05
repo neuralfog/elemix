@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('mx-render-list: plain-data keyed list repaints via manual render()', async ({
-    page,
-}) => {
+test('mx-render-list: plain-data keyed list repaints via manual render()', {
+    tag: '@regression',
+    annotation: [
+        { type: 'bug', description: 'Calling render() leaves list rows stale' },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/mx-render-list');
     const items = page.locator('.rows li');
     await expect(items).toHaveCount(3);

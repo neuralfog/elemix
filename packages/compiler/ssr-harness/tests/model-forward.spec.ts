@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('ModelForwardApp', () => {
-    test('a ref forwarded through a child prop stays two-way reactive', async ({
-        page,
-    }) => {
+    test('a ref forwarded through a child prop stays two-way reactive', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Two way binding passed to a child as a prop stops working',
+            },
+        ],
+    }, async ({ page }) => {
         const response = await page.goto('/model-forward-app');
         const served = (await response?.text()) ?? '';
         expect(served).toContain('Hello, Ada');

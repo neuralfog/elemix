@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('empty trailing text hole (hydration splitRun)', () => {
-    test('empty last-child interpolation hydrates without crashing and stays reactive', async ({
-        page,
-    }) => {
+    test('empty last-child interpolation hydrates without crashing and stays reactive', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'An empty text value at the end of an element crashes hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(String(e)));
 

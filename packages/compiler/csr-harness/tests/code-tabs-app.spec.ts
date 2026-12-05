@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('code-tabs-app: pre content hydrates verbatim and the reactive class toggles panels', async ({
-    page,
-}) => {
+test('code-tabs-app: pre content hydrates verbatim and the reactive class toggles panels', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'Whitespace and line breaks inside pre blocks get collapsed',
+        },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/code-tabs-app');
 
     const ts = page.locator('#panel-ts');

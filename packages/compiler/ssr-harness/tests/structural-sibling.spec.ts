@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('structural hole as sibling of a text hole (bounds/span)', () => {
-    test('conditional sibling of a text hole mounts in the right place and toggles', async ({
-        page,
-    }) => {
+    test('conditional sibling of a text hole mounts in the right place and toggles', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A conditional placed right after text mounts in the wrong place after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(String(e)));
 

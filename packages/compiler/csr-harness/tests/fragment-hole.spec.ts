@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('fragment-hole-app: hiding a fragment hole removes nodes an inner list added while shown (CSR)', async ({
-    page,
-}) => {
+test('fragment-hole-app: hiding a fragment hole removes nodes an inner list added while shown (CSR)', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'Hiding a conditional leaves behind list items added while it was shown',
+        },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/fragment-hole-app');
     const box = page.locator('fragment-hole-app .box');
     const parts = () => box.locator('.it, .tail').allTextContents();

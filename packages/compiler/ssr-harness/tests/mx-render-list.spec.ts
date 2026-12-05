@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('mx-render-list: SSRs then repaints via manual render() after hydration', async ({
-    page,
-}) => {
+test('mx-render-list: SSRs then repaints via manual render() after hydration', {
+    tag: '@regression',
+    annotation: [
+        { type: 'bug', description: 'Calling render() leaves list rows stale' },
+    ],
+}, async ({ page }) => {
     const res = await page.goto('/mx-render-list');
     const html = (await res?.text()) ?? '';
     expect(html).toContain('>one<');

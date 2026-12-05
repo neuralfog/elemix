@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('ModelDeepApp', () => {
-    test('a root ref forwarded 3 levels deep stays two-way reactive', async ({
-        page,
-    }) => {
+    test('a root ref forwarded 3 levels deep stays two-way reactive', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Two way binding passed to a child as a prop stops working',
+            },
+        ],
+    }, async ({ page }) => {
         const response = await page.goto('/model-deep-app');
         const served = (await response?.text()) ?? '';
         expect(served).toContain('Hello, Ada');

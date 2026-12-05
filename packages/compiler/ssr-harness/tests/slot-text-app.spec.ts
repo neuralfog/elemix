@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('SlotTextApp', () => {
-    test('text hole slotted next to an element hydrates and updates', async ({
-        page,
-    }) => {
+    test('text hole slotted next to an element hydrates and updates', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Text slotted directly into a component next to an element stops updating after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(e.message));
 

@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('nested-template-app: title and tag templates update in place', async ({
-    page,
-}) => {
+test('nested-template-app: title and tag templates update in place', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'A template getter used in two holes renders in only one of them',
+        },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/nested-template-app');
 
     const h2 = page.locator('h2');

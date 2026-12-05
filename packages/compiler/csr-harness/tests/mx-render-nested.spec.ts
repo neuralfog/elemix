@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('mx-render-nested: list-in-list repaints inner content via render()', async ({
-    page,
-}) => {
+test('mx-render-nested: list-in-list repaints inner content via render()', {
+    tag: '@regression',
+    annotation: [
+        { type: 'bug', description: 'Calling render() leaves list rows stale' },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/mx-render-nested');
     await expect(page.locator('.group[data-id="1"] .item')).toHaveCount(2);
 

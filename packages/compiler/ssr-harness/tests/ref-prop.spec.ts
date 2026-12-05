@@ -10,9 +10,16 @@ test.describe('RefPropApp', () => {
         expect(served).not.toMatch(/<ref-prop-field[^>]*\s(input|box)=/);
     });
 
-    test('after hydration the parent ref holds the input the child binds', async ({
-        page,
-    }) => {
+    test('after hydration the parent ref holds the input the child binds', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A ref passed to a child as a prop stays empty after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/ref-prop-app');
         await page.waitForFunction(() => !!customElements.get('ref-prop-app'));
 
@@ -30,9 +37,16 @@ test.describe('RefPropApp', () => {
         expect(focused).toBe(true);
     });
 
-    test('after hydration a boxed value passed as a prop is shared', async ({
-        page,
-    }) => {
+    test('after hydration a boxed value passed as a prop is shared', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A child that hydrates before its parent gets no props',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/ref-prop-app');
         await page.waitForFunction(() => !!customElements.get('ref-prop-app'));
         const boxed = page.locator('ref-prop-app .boxed');

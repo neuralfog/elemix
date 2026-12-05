@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('mx-render-conditional: SSRs when/choose then repaints branches via render()', async ({
-    page,
-}) => {
+test('mx-render-conditional: SSRs when/choose then repaints branches via render()', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'Calling render() leaves content inside when and choose branches stale',
+        },
+    ],
+}, async ({ page }) => {
     const res = await page.goto('/mx-render-conditional');
     const html = (await res?.text()) ?? '';
     expect(html).toContain('>off<');

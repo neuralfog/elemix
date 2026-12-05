@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('InlineThisApp', () => {
-    test('children reading their own members render and update', async ({
-        page,
-    }) => {
+    test('children reading their own members render and update', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'With -O, a child component that reads its own members renders wrong or never updates',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/inline-this-app');
         await page.waitForFunction(
             () =>

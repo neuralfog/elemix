@@ -11,9 +11,16 @@ test.describe('RefMixedApp', () => {
         expect(served).not.toMatch(/\sref=/);
     });
 
-    test('after hydration refs sit beside attribute and event bindings, across a conditional and in SVG', async ({
-        page,
-    }) => {
+    test('after hydration refs sit beside attribute and event bindings, across a conditional and in SVG', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Hydration crashes on an empty conditional that sits between spaces',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/ref-mixed-app');
         await page.waitForFunction(() => !!customElements.get('ref-mixed-app'));
         const out = page.locator('ref-mixed-app .out');

@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('mx-render-nested: SSRs list-in-list then repaints inner content via render()', async ({
-    page,
-}) => {
+test('mx-render-nested: SSRs list-in-list then repaints inner content via render()', {
+    tag: '@regression',
+    annotation: [
+        { type: 'bug', description: 'Calling render() leaves list rows stale' },
+    ],
+}, async ({ page }) => {
     const res = await page.goto('/mx-render-nested');
     const html = (await res?.text()) ?? '';
     expect(html).toContain('>g1<');
