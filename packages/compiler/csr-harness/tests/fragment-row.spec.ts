@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('fragment-row-app: inner-edge mutation then outer reorder keeps rows intact', async ({
-    page,
-}) => {
+test('fragment-row-app: inner-edge mutation then outer reorder keeps rows intact', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'Reordering list rows that have several root nodes scrambles their content',
+        },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/fragment-row-app');
     const texts = () =>
         page

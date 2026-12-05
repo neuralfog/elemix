@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('code tabs (verbatim pre content)', () => {
-    test('SSR renders the pre code block byte-for-byte, whitespace and tags intact', async ({
-        page,
-    }) => {
+    test('SSR renders the pre code block byte-for-byte, whitespace and tags intact', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Whitespace and line breaks inside pre blocks get collapsed',
+            },
+        ],
+    }, async ({ page }) => {
         const res = await page.goto('/code-tabs-app');
         const html = (await res?.text()) ?? '';
 

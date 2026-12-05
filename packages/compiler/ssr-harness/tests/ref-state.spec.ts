@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('RefStateApp', () => {
-    test('after hydration a ref kept in #state hands back a usable element', async ({
-        page,
-    }) => {
+    test('after hydration a ref kept in #state hands back a usable element', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A ref kept in #state returns a wrapped object instead of the element',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(e.message));
         await page.goto('/ref-state-app');
@@ -29,9 +36,16 @@ test.describe('RefStateApp', () => {
         expect(errors).toEqual([]);
     });
 
-    test('after hydration a ref kept in #state holds the element itself', async ({
-        page,
-    }) => {
+    test('after hydration a ref kept in #state holds the element itself', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A ref kept in #state returns a wrapped object instead of the element',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/ref-state-app');
         await page.waitForFunction(() => !!customElements.get('ref-state-app'));
         await page.locator('ref-state-app button.compare').click();

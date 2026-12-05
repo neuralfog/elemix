@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('NestedTemplateApp', () => {
-    test('local const tpl vars (one reused twice) SSR and hydrate from a shared reactive cell', async ({
-        page,
-    }) => {
+    test('local const tpl vars (one reused twice) SSR and hydrate from a shared reactive cell', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A template getter used in two holes renders in only one of them',
+            },
+        ],
+    }, async ({ page }) => {
         const response = await page.goto('/nested-template-app');
         const served = (await response?.text()) ?? '';
         expect(served).toContain('nested-template-app');

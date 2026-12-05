@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('IconButtonApp', () => {
-    test('an empty dynamic text run before a slot hydrates without crashing', async ({
-        page,
-    }) => {
+    test('an empty dynamic text run before a slot hydrates without crashing', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'An empty text value before a slot crashes hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
 

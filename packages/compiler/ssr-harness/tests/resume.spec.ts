@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('ResumeApp', () => {
-    test('a prop driven branch holding a component hydrates to one node, not two', async ({
-        page,
-    }) => {
+    test('a prop driven branch holding a component hydrates to one node, not two', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A conditional that holds a component renders that component twice after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const response = await page.goto('/resume-app');
         const served = (await response?.text()) ?? '';
         expect(served.match(/<resume-icon/g)?.length).toBe(2);

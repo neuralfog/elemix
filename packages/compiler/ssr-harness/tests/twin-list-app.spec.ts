@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('TwinListApp', () => {
-    test('two sibling list regions in one parent survive hydration', async ({
-        page,
-    }) => {
+    test('two sibling list regions in one parent survive hydration', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Two lists side by side in one parent break after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
 

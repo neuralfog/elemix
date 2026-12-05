@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('HoverTipApp', () => {
-    test('guarded branch never runs after its guard turns false', async ({
-        page,
-    }) => {
+    test('guarded branch never runs after its guard turns false', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Content inside a when keeps running after its condition turns false and throws',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(e.message));
 

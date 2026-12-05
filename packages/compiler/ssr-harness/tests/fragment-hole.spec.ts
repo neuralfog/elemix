@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('fragment-hole (SSR + hydrate)', () => {
-    test('hiding a fragment hole removes inner-list-added nodes after hydration', async ({
-        page,
-    }) => {
+    test('hiding a fragment hole removes inner-list-added nodes after hydration', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Hiding a conditional leaves behind list items added while it was shown',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/fragment-hole-app');
         await page.waitForFunction(
             () => !!customElements.get('fragment-hole-app'),

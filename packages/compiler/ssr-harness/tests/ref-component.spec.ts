@@ -11,9 +11,16 @@ test.describe('RefComponentApp', () => {
         expect(served).not.toContain('[object Object]');
     });
 
-    test('after hydration the ref holds the child instance and its methods drive it', async ({
-        page,
-    }) => {
+    test('after hydration the ref holds the child instance and its methods drive it', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'A child that hydrates before its parent gets no props',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/ref-component-app');
         await page.waitForFunction(
             () => !!customElements.get('ref-component-app'),

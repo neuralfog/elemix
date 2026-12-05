@@ -20,9 +20,16 @@ test.describe('view-data soft navigation', () => {
         expect((await b?.text()) ?? '').toContain('Beta');
     });
 
-    test('viewData-driven body updates after soft-nav to the same view with new data', async ({
-        page,
-    }) => {
+    test('viewData-driven body updates after soft-nav to the same view with new data', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    "After a client side navigation to the same view, the page keeps showing the previous page's data",
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/vd-nav-a');
         await ready(page);
         test.skip(!(await softNavSupported(page)), 'setHTMLUnsafe unsupported');
@@ -35,9 +42,16 @@ test.describe('view-data soft navigation', () => {
         await expect(page.locator('#page')).toHaveText('Beta');
     });
 
-    test('back/forward keeps the viewData-driven body in sync', async ({
-        page,
-    }) => {
+    test('back/forward keeps the viewData-driven body in sync', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    "After a client side navigation to the same view, the page keeps showing the previous page's data",
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/vd-nav-a');
         await ready(page);
         test.skip(!(await softNavSupported(page)), 'setHTMLUnsafe unsupported');

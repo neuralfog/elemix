@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('fragment-row (SSR + hydrate)', () => {
-    test('inner-edge mutation then outer reorder keeps rows intact after hydration', async ({
-        page,
-    }) => {
+    test('inner-edge mutation then outer reorder keeps rows intact after hydration', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Reordering list rows that have several root nodes scrambles their content',
+            },
+        ],
+    }, async ({ page }) => {
         await page.goto('/fragment-row-app');
         await page.waitForFunction(
             () => !!customElements.get('fragment-row-app'),

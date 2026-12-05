@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('VerbsPanelApp', () => {
-    test('bare sibling holes returning templates (arrow fn + method) hydrate without crashing and mount on update', async ({
-        page,
-    }) => {
+    test('bare sibling holes returning templates (arrow fn + method) hydrate without crashing and mount on update', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Side by side holes that return templates crash hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
 

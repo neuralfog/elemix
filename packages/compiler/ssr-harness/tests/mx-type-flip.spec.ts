@@ -1,9 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('MxTypeFlip (string<->markup<->null hole flips, hydration)', () => {
-    test('a mixed string/markup run flips type each way and stays real markup after hydrate', async ({
-        page,
-    }) => {
+    test('a mixed string/markup run flips type each way and stays real markup after hydrate', {
+        tag: '@regression',
+        annotation: [
+            {
+                type: 'bug',
+                description:
+                    'Values that switch between text and markup break after hydration',
+            },
+        ],
+    }, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(e.message));
 

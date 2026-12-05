@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('mx-render-conditional: when/choose branches repaint via render()', async ({
-    page,
-}) => {
+test('mx-render-conditional: when/choose branches repaint via render()', {
+    tag: '@regression',
+    annotation: [
+        {
+            type: 'bug',
+            description:
+                'Calling render() leaves content inside when and choose branches stale',
+        },
+    ],
+}, async ({ page }) => {
     await page.goto('/view/mx-render-conditional');
     await expect(page.locator('.when .hidden')).toHaveText('off');
 
