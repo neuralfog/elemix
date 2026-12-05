@@ -661,20 +661,6 @@ jobs:
           pnpm --filter @neuralfog/elemix build
           pnpm --filter @neuralfog/elemix-testing-library build
 
-      - name: Wait for the elemix peer dependency
-        run: |
-          DEP="${{ needs.version.outputs.value }}"
-          echo "waiting for @neuralfog/elemix@$DEP on npm..."
-          for i in $(seq 1 30); do
-            if npm view "@neuralfog/elemix@$DEP" version >/dev/null 2>&1; then
-              echo "✓ @neuralfog/elemix@$DEP is published"
-              exit 0
-            fi
-            echo "  not yet ($i/30)..."; sleep 5
-          done
-          echo "::error::@neuralfog/elemix@$DEP did not propagate in time"
-          exit 1
-
       - name: Stage changelog
         run: cp CHANGELOG.md packages/testing-library/CHANGELOG.md
 
@@ -726,20 +712,6 @@ jobs:
             fs.writeFileSync(f, JSON.stringify(p, null, 4) + "\n");
             console.log(`elemix-vite@${v} (compiler dep ${v})`);
           '
-
-      - name: Wait for the compiler dependency
-        run: |
-          DEP="${{ needs.version.outputs.value }}"
-          echo "waiting for @neuralfog/elemix-compiler@$DEP on npm..."
-          for i in $(seq 1 30); do
-            if npm view "@neuralfog/elemix-compiler@$DEP" version >/dev/null 2>&1; then
-              echo "✓ @neuralfog/elemix-compiler@$DEP is published"
-              exit 0
-            fi
-            echo "  not yet ($i/30)..."; sleep 5
-          done
-          echo "::error::@neuralfog/elemix-compiler@$DEP did not propagate in time"
-          exit 1
 
       - name: Stage changelog
         run: cp CHANGELOG.md packages/vite/CHANGELOG.md
