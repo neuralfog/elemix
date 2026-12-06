@@ -1,6 +1,7 @@
 using Hydris.Cli.Builtins;
 using Hydris.Cli.Config;
 using Hydris.Cli.Env;
+using Hydris.Cli.Exec;
 using Hydris.Cli.Tasks;
 
 namespace Hydris.Cli;
@@ -61,16 +62,23 @@ public static class Dispatcher {
                 return RoutesCommand.Run();
         }
 
+        var registry = ProcessRegistry.ForProject(config?.RootDir ?? Directory.GetCurrentDirectory());
+
         if (!ShouldRunTask(command, rest.Length, HasTask(config, command))) {
-            return command switch {
-                "build" => BuildCommand.Run(rest, WithConfigEnv(config, env)),
-                "watch" => WatchCommand.Run(rest, WithConfigEnv(config, env)),
-                _ => BuiltinCommands.Run(command, rest),
-            };
+            if (command == "kill")
+                return KillCommand.Run(rest, registry, WithConfigEnv(config, env));
+            if (command is not ("build" or "watch"))
+                return BuiltinCommands.Run(command, rest);
+
+            using var builtinLease = registry.Register(Environment.ProcessId);
+            return command == "build"
+                ? BuildCommand.Run(rest, WithConfigEnv(config, env))
+                : WatchCommand.Run(rest, WithConfigEnv(config, env));
         }
 
         if (config is null)
             return Fail("no hydris.yml found in this directory or any parent");
+        using var taskLease = registry.Register(Environment.ProcessId);
         return TaskRunner.Run(config, command, env);
     }
 
@@ -81,7 +89,7 @@ public static class Dispatcher {
     }
 
     private static bool IsBuiltinCommand(string command) =>
-        command is "build" or "watch" || BuiltinCommands.IsBuiltin(command);
+        command is "build" or "watch" or "kill" || BuiltinCommands.IsBuiltin(command);
 
     private static bool HasTask(LoadedConfig? config, string name) =>
         config is not null && config.File.Tasks.ContainsKey(name);
