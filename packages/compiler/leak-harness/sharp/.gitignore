@@ -4,6 +4,5 @@ node_modules/
 ssr/
 public/_elemix/
 .hydris-build/
-.hydris-views.json
 bun.lock
 csr/

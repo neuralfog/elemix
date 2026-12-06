@@ -8,6 +8,34 @@ const RUNTIME: &str = "@neuralfog/elemix/runtime";
 const SSR_RUNTIME: &str = "@neuralfog/elemix/ssr-runtime";
 const SSR_RUNTIME_CLIENT: &str = "@neuralfog/elemix/ssr-runtime/client";
 
+const ELEMIX: &str = "@neuralfog/elemix";
+const SSR_COMPONENT: &str = "@neuralfog/elemix/ssr/component";
+
+pub fn remap_ssr_component(source: &str) -> String {
+    if !source.contains(ELEMIX) {
+        return source.to_string();
+    }
+    let allocator = Allocator::default();
+    let ret = Parser::new(&allocator, source, SourceType::ts()).parse();
+    let edits: Vec<(usize, usize, String)> = ret
+        .program
+        .body
+        .iter()
+        .filter_map(|stmt| match stmt {
+            Statement::ImportDeclaration(decl) if decl.source.value == ELEMIX => Some((
+                decl.source.span.start as usize,
+                decl.source.span.end as usize,
+                format!("'{SSR_COMPONENT}'"),
+            )),
+            _ => None,
+        })
+        .collect();
+    if edits.is_empty() {
+        return source.to_string();
+    }
+    apply_edits(source, edits)
+}
+
 fn add_runtime_import(code: &str, ids: &[&str], module: &str) -> String {
     let used: Vec<&str> = ids.iter().copied().filter(|id| code.contains(id)).collect();
     if used.is_empty() {
