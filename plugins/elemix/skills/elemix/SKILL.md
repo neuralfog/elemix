@@ -221,7 +221,7 @@ State is plain data: no actions, no setters. Read and change it like any other v
 | State shared across components | `#state` on an exported module level const object (global state, a store) |
 | React to state changes (title, storage, scroll) | `#effect` method |
 | Reactive object outside components, with no hint and no component, or a reusable piece of reactive code | `reactive()` (advanced) |
-| A single reactive value outside components, with no proxy | `silo()` (advanced; the docs say most cases are better served by `#state`) |
+| A single reactive value outside components, with no proxy | `silo()` (only when the user asks for it; use `#state` otherwise) |
 | An object inside deep state that must not be proxied (`Date`, class instances with private fields, objects from other libraries) | `raw()` (advanced; only for objects inside deep state) |
 | Data that should not be watched at all | A plain class field with no hint (not `raw()`) |
 | Update the view by hand | `this.render()`, last resort only |
@@ -328,7 +328,7 @@ export const loadUser = () =>
 ### Silo
 - `silo(initial)` holds one value in `.value`, with no proxy. Reading `.value` is watched; setting it updates whatever read it. Works in a component or any module.
 - Only setting `.value` is watched. A change inside it (pushing to an array) is not: call `.trigger()` after it.
-- Prefer `#state`. Use a silo only when you really need it.
+- Always use `#state`. Use a silo only when the user asks for it.
 - Playground: https://playground.elemix.dev/examples/silo.md
 
 ```ts
@@ -387,7 +387,7 @@ export class ShopApp extends Component {
 ```
 
 ### Template
-- The view is a `tpl` tagged template literal in the `template` field, written ``template = (): Template => tpl`...` ``.
+- The view is a `tpl` tagged template literal in the `template` field, written ``template = () => tpl`...` ``.
 - **The template is evaluated once.** It builds the DOM a single time and never runs again: there is no rerender. Only the holes rerun.
 - A template can have several root elements.
 - A hole is a `${}` expression. Each hole is its own binding: when the state it reads changes, only that hole reruns and updates its part of the DOM.
@@ -864,7 +864,7 @@ VS Code ("Official elemix extension" by neuralfog) and Neovim (`neuralfog/elemix
 
 1. Every component class needs `// #component` on the line directly above it, with no blank line. Hints are comments starting with `// #`; an unknown or misplaced hint is a compile error.
 2. The tag is the class name in kebab case. Always name component classes with two or more words (`ShopCart`, not `Cart`), so the tag gets its hyphen and `#tag` is never needed. `#tag <name>` is a last resort, only when the class name truly cannot change.
-3. The view goes in ``template = (): Template => tpl`...` ``, returning `tpl` directly. Never a block body with a prelude of statements before `return tpl` (see Template in section 5): it runs once and its values never update. Every branch of a conditional and every `repeat` row is its own `tpl` template.
+3. The view goes in ``template = () => tpl`...` ``, returning `tpl` directly. Never a block body with a prelude of statements before `return tpl` (see Template in section 5): it runs once and its values never update. Every branch of a conditional and every `repeat` row is its own `tpl` template.
 4. Reactive class fields need `#state`. A plain field is not reactive. Module level stores need `#state` and must be objects, never bare primitives.
 5. Prefixes: `:` for props and `:ref`, `@` for events, `~model` / `~onmodel` for two way binding, no prefix for attributes.
 6. Use directives for conditionals that render templates: `when`, `choose` or `match`, not a ternary. Ternaries are only for plain values. Never use `&&` in a hole.
@@ -885,6 +885,8 @@ VS Code ("Official elemix extension" by neuralfog) and Neovim (`neuralfog/elemix
 21. A component is its element: never name a field or method after an element member (`remove`, `click`, `title`, `id`, `hidden`, `style` and the rest), and never override `connectedCallback` or `disconnectedCallback`.
 22. Prefer small components over big ones. When a template grows long, a part repeats, or a part owns its own state, move that part into its own component and pass it what it needs as props. Each component is a Custom Element, so splitting costs nothing.
 23. Do not extend one component class from another unless the user asks for inheritance. Build on composition instead: small components, props and slots.
+24. Use `#state` for reactive data. Do not use `silo()` unless the user asks for it.
+25. Let TypeScript infer what it can. Write ``template = () => tpl`...` `` and `state = { counter: { value: 0 } }` without a `Template` annotation or a separate `State` type. Write types where inference cannot do the job: `Props`, unions, values that start as `null`, empty arrays. The docs and playground examples annotate everything on purpose, to show every import; do not copy that.
 
 ## 9. Reporting elemix bugs
 
