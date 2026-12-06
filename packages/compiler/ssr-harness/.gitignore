@@ -6,5 +6,3 @@ playwright-report
 blob-report
 .last-run.json
 tests/.server.pid
-.hydris-views.json
-.hydris-stats.json

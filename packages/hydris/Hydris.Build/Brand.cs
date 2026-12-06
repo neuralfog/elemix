@@ -24,6 +24,12 @@ internal static class Brand {
 
     internal static void Blank() => Console.WriteLine();
 
+    internal static void Hydration(string path) =>
+        Console.WriteLine($"  {Paint("38;2;244;244;245", "[hydration]")} {Dim(path)}");
+
+    internal static void Timings(IEnumerable<(string Stage, TimeSpan Elapsed)> stages) =>
+        Console.WriteLine($"  {Dim(string.Join("   ", stages.Select(s => $"{s.Stage} {Elapsed(s.Elapsed)}")))}");
+
     internal static void Bytecode(string path, long size) =>
         Console.WriteLine($"  {Green("[bytecode]")} {Dim(path)}  {Dim(Size(size))}");
 

@@ -1,7 +1,9 @@
 use clap::Parser;
+use elemix_compiler::build::{compile_module, Job, Module};
 use elemix_compiler::codegen::codegen;
 use elemix_compiler::diagnostics::{Diagnostic, Severity};
 use elemix_compiler::emit::TsEmitter;
+use elemix_compiler::entry::{client_entry, ssr_entry, Entries, EntryJob};
 use elemix_compiler::sourcemap::{json_string, line_map};
 use elemix_compiler::{
     collect_ts_files, compile_diagnostics_mode, compile_hydrate, compile_ssr, find_html_templates,
@@ -10,6 +12,10 @@ use elemix_compiler::{
 use std::fs;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
+
+#[cfg(target_env = "musl")]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 #[derive(Parser)]
 #[command(name = "elemix-compiler", about = "Compile elemix templates")]
@@ -52,6 +58,12 @@ struct Cli {
 
     #[arg(long)]
     registry: Option<PathBuf>,
+
+    #[arg(long)]
+    batch: bool,
+
+    #[arg(long)]
+    entries: bool,
 }
 
 fn main() {
@@ -68,6 +80,14 @@ fn main() {
             }
         }
         return;
+    }
+
+    if cli.batch {
+        std::process::exit(run_batch());
+    }
+
+    if cli.entries {
+        std::process::exit(run_entries());
     }
 
     if cli.ssr_collect_meta {
@@ -151,6 +171,156 @@ fn main() {
             true,
         );
     }
+}
+
+fn read_stdin() -> String {
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input).expect("read stdin");
+    input
+}
+
+fn write_json<T: serde::Serialize>(value: &T) {
+    let json = serde_json::to_string(value).expect("serialize output");
+    io::stdout()
+        .write_all(json.as_bytes())
+        .expect("write stdout");
+}
+
+fn run_batch() -> i32 {
+    let job: Job = match serde_json::from_str(&read_stdin()) {
+        Ok(job) => job,
+        Err(e) => {
+            eprintln!("error: invalid batch job: {e}");
+            return 2;
+        }
+    };
+
+    let mut sources = Vec::with_capacity(job.files.len());
+    for file in &job.files {
+        match &file.source {
+            Some(source) => sources.push(source.clone()),
+            None => match fs::read_to_string(&file.path) {
+                Ok(source) => sources.push(source),
+                Err(e) => {
+                    eprintln!("error reading {}: {e}", file.path);
+                    return 1;
+                }
+            },
+        }
+    }
+
+    let workers = std::thread::available_parallelism()
+        .map_or(1, std::num::NonZero::get)
+        .min(job.files.len().max(1));
+    let chunk = job.files.len().div_ceil(workers).max(1);
+    let indices: Vec<usize> = (0..job.files.len()).collect();
+    let mut results: Vec<Option<(Module, Vec<Diagnostic>)>> = Vec::new();
+    results.resize_with(job.files.len(), || None);
+
+    std::thread::scope(|scope| {
+        let handles: Vec<_> = indices
+            .chunks(chunk)
+            .map(|slice| {
+                let job = &job;
+                let sources = &sources;
+                scope.spawn(move || {
+                    slice
+                        .iter()
+                        .map(|&i| {
+                            (
+                                i,
+                                compile_module(
+                                    &job.files[i].path,
+                                    &sources[i],
+                                    job.mode,
+                                    job.minify,
+                                    &job.registry,
+                                ),
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        for handle in handles {
+            for (i, result) in handle.join().expect("batch worker panicked") {
+                results[i] = Some(result);
+            }
+        }
+    });
+
+    let mut modules = Vec::with_capacity(results.len());
+    for result in results.into_iter().flatten() {
+        let (module, diags) = result;
+        report(Some(Path::new(&module.path)), &diags);
+        modules.push(module);
+    }
+    write_json(&modules);
+    0
+}
+
+fn run_entries() -> i32 {
+    let job: EntryJob = match serde_json::from_str(&read_stdin()) {
+        Ok(job) => job,
+        Err(e) => {
+            eprintln!("error: invalid entries job: {e}");
+            return 2;
+        }
+    };
+
+    let reset = match &job.reset {
+        Some(path) => match elemix_compiler::scss::compile_path(Path::new(path), true) {
+            Some(css) => Some(css),
+            None => {
+                eprintln!("error: failed to compile reset styles {path}");
+                return 1;
+            }
+        },
+        None => None,
+    };
+
+    let document = match &job.document {
+        Some(doc) => match fs::read_to_string(&doc.source) {
+            Ok(source) => Some((doc, source)),
+            Err(e) => {
+                eprintln!("error reading {}: {e}", doc.source);
+                return 1;
+            }
+        },
+        None => None,
+    };
+
+    let mut failed = false;
+    let mut out = Vec::with_capacity(job.views.len());
+    for view in &job.views {
+        let source = match fs::read_to_string(&view.source) {
+            Ok(source) => source,
+            Err(e) => {
+                eprintln!("error reading {}: {e}", view.source);
+                failed = true;
+                continue;
+            }
+        };
+        let doc = document
+            .as_ref()
+            .map(|(doc, source)| (*doc, source.as_str()));
+        match ssr_entry(view, &source, doc, reset.as_deref()) {
+            Ok(ssr) => out.push(Entries {
+                key: view.key.clone(),
+                ssr,
+                client: client_entry(view, job.document.as_ref()),
+            }),
+            Err(message) => {
+                eprintln!("error: view {}: {message}", view.key);
+                failed = true;
+            }
+        }
+    }
+    if failed {
+        return 1;
+    }
+    write_json(&out);
+    0
 }
 
 fn report(path: Option<&Path>, diags: &[Diagnostic]) {

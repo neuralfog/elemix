@@ -22,7 +22,6 @@
         "./dist/**/*",
         "./src/navigation/**/*",
         "./src/ssr/**/*",
-        "./src/build/**/*",
         "CHANGELOG.md"
     ],
     "exports": {
@@ -54,7 +53,6 @@
         "./navigation/NavLink": "./src/navigation/NavLink.ts",
         "./ssr": "./src/ssr/index.ts",
         "./ssr/component": "./src/ssr/component.ts",
-        "./build": "./src/build/index.ts",
         "./types": {
             "types": "./dist/src/types.d.ts"
         }

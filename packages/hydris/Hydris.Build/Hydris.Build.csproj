@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../Hydris/Hydris.csproj" />
     <ProjectReference Include="../Hydris.QuickJs/Hydris.QuickJs.csproj" />
     <InternalsVisibleTo Include="Hydris.Tests" />
   </ItemGroup>

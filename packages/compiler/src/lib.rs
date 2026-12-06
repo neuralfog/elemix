@@ -1,6 +1,8 @@
+pub mod build;
 pub mod codegen;
 pub mod diagnostics;
 pub mod emit;
+pub mod entry;
 pub mod free_template;
 pub mod grammar;
 pub mod imports;
