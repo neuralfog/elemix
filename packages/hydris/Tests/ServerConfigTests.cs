@@ -1,8 +1,14 @@
 using System.Net;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using Hydris;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 namespace Hydris.Tests;
 
@@ -122,9 +128,86 @@ public sealed class ServerConfigTests {
             Protocols = HttpProtocols.Http1,
         };
 
-        ServerConfigMapper.Configure(kestrel, config, 4096);
+        ServerConfigMapper.Configure(kestrel, config, 4096, NullLoggerFactory.Instance);
 
         Assert.Equal(4096, kestrel.Limits.MaxRequestBodySize);
         Assert.Equal(42, kestrel.Limits.MaxConcurrentConnections);
+    }
+
+    [Fact]
+    public void ConfigureWithTlsSetsUpHttps() {
+        var (pem, key) = WritePemCertificate();
+        try {
+            var kestrel = new KestrelServerOptions();
+            var config = new ServerConfig { Port = 8098, Tls = new ServerTls { PemCertPath = pem, PemKeyPath = key } };
+
+            ServerConfigMapper.Configure(kestrel, config, 4096, NullLoggerFactory.Instance);
+
+            Assert.NotNull(kestrel.ApplicationServices);
+        } finally {
+            File.Delete(pem);
+            File.Delete(key);
+        }
+    }
+
+    [Fact]
+    public void ConfigureWithoutTlsLeavesTheServicesAlone() {
+        var kestrel = new KestrelServerOptions();
+
+        ServerConfigMapper.Configure(kestrel, new ServerConfig { Port = 8097 }, 4096, NullLoggerFactory.Instance);
+
+        Assert.Null(kestrel.ApplicationServices);
+    }
+
+    [Fact]
+    public async Task ServesRequestsOverHttps() {
+        var (pem, key) = WritePemCertificate();
+        var port = FreePort();
+        try {
+            var kestrel = new KestrelServerOptions();
+            var config = new ServerConfig { Port = port, Tls = new ServerTls { PemCertPath = pem, PemKeyPath = key } };
+            ServerConfigMapper.Configure(kestrel, config, 4096, NullLoggerFactory.Instance);
+            var transport = new SocketTransportFactory(Options.Create(new SocketTransportOptions()), NullLoggerFactory.Instance);
+            using var server = new KestrelServer(Options.Create(kestrel), transport, NullLoggerFactory.Instance);
+            await server.StartAsync(new Hello(), CancellationToken.None);
+
+            try {
+                using var handler = new HttpClientHandler { ServerCertificateCustomValidationCallback = (_, _, _, _) => true };
+                using var http = new HttpClient(handler);
+                var body = await http.GetStringAsync(new Uri($"https://127.0.0.1:{port}/"));
+                Assert.Equal("hello over tls", body);
+            } finally {
+                await server.StopAsync(CancellationToken.None);
+            }
+        } finally {
+            File.Delete(pem);
+            File.Delete(key);
+        }
+    }
+
+    private static (string Pem, string Key) WritePemCertificate() {
+        using var rsa = RSA.Create(2048);
+        var request = new CertificateRequest("cn=127.0.0.1", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+        using var cert = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5), DateTimeOffset.UtcNow.AddDays(1));
+        var stem = Path.Combine(Path.GetTempPath(), $"hydris-{Guid.NewGuid():N}");
+        File.WriteAllText($"{stem}.pem", cert.ExportCertificatePem());
+        File.WriteAllText($"{stem}-key.pem", rsa.ExportPkcs8PrivateKeyPem());
+        return ($"{stem}.pem", $"{stem}-key.pem");
+    }
+
+    private static int FreePort() {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        return ((IPEndPoint)listener.LocalEndpoint).Port;
+    }
+
+    private sealed class Hello : IHttpApplication<IFeatureCollection> {
+        public IFeatureCollection CreateContext(IFeatureCollection contextFeatures) => contextFeatures;
+
+        public void DisposeContext(IFeatureCollection context, Exception? exception) {
+        }
+
+        public async Task ProcessRequestAsync(IFeatureCollection context) =>
+            await context.Get<IHttpResponseBodyFeature>()!.Writer.WriteAsync("hello over tls"u8.ToArray());
     }
 }

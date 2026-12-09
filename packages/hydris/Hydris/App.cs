@@ -134,7 +134,7 @@ public sealed class App {
 
         var maxBody = config.MaxRequestBodyBytes ?? MaxBody;
         var kestrel = new KestrelServerOptions();
-        ServerConfigMapper.Configure(kestrel, config, MaxBody);
+        ServerConfigMapper.Configure(kestrel, config, MaxBody, loggerFactory);
 
         var transport = new SocketTransportFactory(
             Options.Create(new SocketTransportOptions()),
