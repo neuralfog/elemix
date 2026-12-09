@@ -24,3 +24,8 @@ public sealed class PatchAttribute(string path) : Attribute {
 public sealed class DeleteAttribute(string path) : Attribute {
     public string Path { get; } = path;
 }
+
+[AttributeUsage(AttributeTargets.Method)]
+public sealed class EventsAttribute(string path) : Attribute {
+    public string Path { get; } = path;
+}

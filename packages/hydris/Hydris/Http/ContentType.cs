@@ -30,6 +30,7 @@ public enum ContentType {
     Ttf,
     Otf,
     OctetStream,
+    EventStream,
 }
 
 public static class ContentTypes {
@@ -39,6 +40,7 @@ public static class ContentTypes {
         ContentType.Css => "text/css; charset=utf-8",
         ContentType.JavaScript => "text/javascript; charset=utf-8",
         ContentType.Json => "application/json; charset=utf-8",
+        ContentType.EventStream => "text/event-stream; charset=utf-8",
         ContentType.ApplicationJson => "application/json",
         ContentType.Csv => "text/csv; charset=utf-8",
         ContentType.Xml => "application/xml",

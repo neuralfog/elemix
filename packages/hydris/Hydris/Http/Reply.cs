@@ -54,6 +54,7 @@ public sealed class Reply {
     private List<string>? CookieList;
     private int Code;
     private PendingRender? Pending;
+    private IEventPump? Streamer;
 
     private Reply(byte[] payload, HttpStatus status, ContentType contentType) {
         Payload = payload;
@@ -139,6 +140,29 @@ public sealed class Reply {
         using (var writer = new Utf8JsonWriter(buffer))
             value.Write(writer);
         return new Reply(buffer.WrittenSpan.ToArray(), HttpStatus.Ok, ContentType.Json);
+    }
+
+    public static Reply Events<T>(IAsyncEnumerable<T> source, TimeSpan? heartbeat = null) where T : IViewData {
+        ArgumentNullException.ThrowIfNull(source);
+        return Stream(EventStream.Of(source, Heartbeat(heartbeat)));
+    }
+
+    public static Reply Events<T>(IAsyncEnumerable<ServerEvent<T>> source, TimeSpan? heartbeat = null) where T : IViewData {
+        ArgumentNullException.ThrowIfNull(source);
+        return Stream(EventStream.Of(source, Heartbeat(heartbeat)));
+    }
+
+    private static TimeSpan Heartbeat(TimeSpan? heartbeat) {
+        var every = heartbeat ?? EventStream.DefaultHeartbeat;
+        ArgumentOutOfRangeException.ThrowIfLessThan(every, TimeSpan.FromMilliseconds(10), nameof(heartbeat));
+        return every;
+    }
+
+    private static Reply Stream(IEventPump streamer) {
+        var reply = new Reply([], HttpStatus.Ok, ContentType.EventStream) { Streamer = streamer };
+        reply.HeaderMap[HeaderNames.CacheControl] = "no-store";
+        reply.HeaderMap["X-Accel-Buffering"] = "no";
+        return reply;
     }
 
     public static Reply Action<T>(T value) where T : IViewData {
@@ -272,6 +296,14 @@ public sealed class Reply {
 
     internal bool IsFile => FilePath is not null;
 
+    internal bool IsStream => Streamer is not null;
+
+    internal Task PrimeAsync(CancellationToken cancellation) =>
+        Streamer is null ? Task.CompletedTask : Streamer.PrimeAsync(cancellation);
+
+    internal ValueTask ReleaseAsync() =>
+        Streamer is null ? ValueTask.CompletedTask : Streamer.DisposeAsync();
+
     internal Renderer.CachedView? Cached { get; private set; }
 
     internal void ApplyEncoding(byte[] encoded, string encoding) {
@@ -303,6 +335,19 @@ public sealed class Reply {
             response.Headers.SetCookie = CookieList.ToArray();
 
         var noBody = Code == 304 || Code == 204 || Code < 200;
+
+        if (Streamer is not null) {
+            if (noBody || head) {
+                await Streamer.DisposeAsync();
+                return;
+            }
+
+            body.DisableBuffering();
+            await body.StartAsync(cancellationToken);
+            await Streamer.PumpAsync(body.Writer, cancellationToken);
+            await body.Writer.FlushAsync(cancellationToken);
+            return;
+        }
 
         if (FilePath is not null) {
             if (!noBody)

@@ -77,4 +77,31 @@ public sealed class ViewDiscoveryTests {
             ("bin/Debug/Program.cs", "app.DefaultDocument(\"Views/Document\");"),
             ("obj/Generated.cs", "app.DefaultDocument(\"Views/Document\");")));
     }
+
+    [Fact]
+    public void SkipsNestedProjects() {
+        var documents = Scan(
+            ("Program.cs", "app.DefaultDocument(\"Views/AppDocument\");"),
+            ("Views/AppDocument.ts", "export class AppDocument {}"),
+            ("tools/Kit/Kit.csproj", "<Project />"),
+            ("tools/Kit/Program.cs", "app.DefaultDocument(\"Views/KitDocument\");"),
+            ("Server/Handlers/Home.cs", "class Home {}"));
+
+        Assert.Equal("Views/AppDocument", Assert.Single(documents).Key);
+    }
+
+    [Fact]
+    public void ScansANestedProjectWhenItIsTheRoot() {
+        var temp = Directory.CreateTempSubdirectory("hydris-view-discovery");
+        try {
+            var kit = Path.Combine(temp.FullName, "Kit");
+            Directory.CreateDirectory(kit);
+            File.WriteAllText(Path.Combine(kit, "Kit.csproj"), "<Project />");
+            File.WriteAllText(Path.Combine(kit, "Program.cs"), "app.DefaultDocument(\"Views/KitDocument\");");
+
+            Assert.Equal("Views/KitDocument", Assert.Single(ViewDiscovery.ScanDefaultDocuments(kit, temp.FullName)).Key);
+        } finally {
+            temp.Delete(true);
+        }
+    }
 }

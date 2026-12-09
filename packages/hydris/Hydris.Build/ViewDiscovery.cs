@@ -46,18 +46,16 @@ internal static partial class ViewDiscovery {
     }
 
     private static IEnumerable<string> Sources(string root) {
-        foreach (var file in Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)) {
-            if (!Skipped(file))
+        foreach (var file in Directory.EnumerateFiles(root, "*.cs"))
+            yield return file;
+        foreach (var dir in Directory.EnumerateDirectories(root)) {
+            if (SkipSegments.Contains(Path.GetFileName(dir)) || IsProject(dir))
+                continue;
+            foreach (var file in Sources(dir))
                 yield return file;
         }
     }
 
-    private static bool Skipped(string path) {
-        foreach (var segment in SkipSegments) {
-            if (path.Contains($"{Path.DirectorySeparatorChar}{segment}{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
-                return true;
-        }
-
-        return false;
-    }
+    private static bool IsProject(string dir) =>
+        Directory.EnumerateFiles(dir, "*.csproj").Any();
 }

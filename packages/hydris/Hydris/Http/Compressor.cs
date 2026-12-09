@@ -79,7 +79,7 @@ internal static class Compressor {
         var settings = Settings;
         if (settings is null)
             return;
-        if (request.Method == Method.Head || reply.IsFile)
+        if (request.Method == Method.Head || reply.IsFile || reply.IsStream)
             return;
         if (reply.HeaderValue(HeaderNames.ContentEncoding) is not null)
             return;

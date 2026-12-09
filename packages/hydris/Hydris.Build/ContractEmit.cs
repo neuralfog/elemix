@@ -18,11 +18,13 @@ internal static class ContractEmit {
         var contracts = new Dictionary<string, ContractDef>();
         var enums = new Dictionary<string, EnumDef>();
         var actions = new List<ActionDef>();
+        var feeds = new List<ActionDef>();
 
         foreach (var file in Sources(root)) {
             var node = CSharpSyntaxTree.ParseText(File.ReadAllText(file)).GetRoot();
             foreach (var record in node.DescendantNodes().OfType<RecordDeclarationSyntax>()) {
-                if (record.ParameterList is null || !HasAttribute(record.AttributeLists, "Contract"))
+                if (record.ParameterList is null
+                    || !(HasAttribute(record.AttributeLists, "Contract") || HasAttribute(record.AttributeLists, "ViewData")))
                     continue;
                 var def = ReadContract(record);
                 contracts[def.Name] = def;
@@ -32,6 +34,11 @@ internal static class ContractEmit {
                 enums[declaration.Identifier.Text] = new EnumDef(declaration.Identifier.Text, members);
             }
             foreach (var method in node.DescendantNodes().OfType<MethodDeclarationSyntax>()) {
+                if (ReadFeed(method) is { } feed) {
+                    feeds.Add(feed);
+                    continue;
+                }
+
                 if (!HasAttribute(method.AttributeLists, "Action"))
                     continue;
                 var action = ReadAction(method);
@@ -40,7 +47,7 @@ internal static class ContractEmit {
             }
         }
 
-        if (contracts.Count == 0 && actions.Count == 0)
+        if (actions.Count == 0 && feeds.Count == 0)
             return 0;
 
         var dir = Path.Combine(viewsRoot, "Views", "actions");
@@ -49,9 +56,11 @@ internal static class ContractEmit {
         WriteIfChanged(Path.Combine(dir, "index.ts"), EmitIndex());
         foreach (var action in actions)
             WriteIfChanged(Path.Combine(dir, action.Name + ".ts"), EmitActionFile(action, contracts, enums));
+        foreach (var feed in feeds)
+            WriteIfChanged(Path.Combine(dir, feed.Name + ".ts"), EmitFeedFile(feed, contracts, enums));
 
-        Brand.Info($"generated {actions.Count} action(s) and {contracts.Count} contract(s) to Views/actions");
-        return actions.Count;
+        Brand.Info($"generated {actions.Count} action(s), {feeds.Count} feed(s) and {contracts.Count} type(s) to Views/actions");
+        return actions.Count + feeds.Count;
     }
 
     private static string EmitIndex() {
@@ -84,6 +93,41 @@ internal static class ContractEmit {
         sb.AppendLine("    loading: boolean;");
         sb.AppendLine("    isError: boolean;");
         sb.AppendLine("    error: ActionError | null;");
+        sb.AppendLine("};");
+        sb.AppendLine();
+        sb.AppendLine("export type EventFeed<T> = {");
+        sb.AppendLine("    data: T | null;");
+        sb.AppendLine("    connected: boolean;");
+        sb.AppendLine("    isError: boolean;");
+        sb.AppendLine("    on(name: string, handler: (data: T) => void): void;");
+        sb.AppendLine("    close(): void;");
+        sb.AppendLine("};");
+        sb.AppendLine();
+        sb.AppendLine("export const openFeed = <T>(feed: EventFeed<T>, url: string): (() => void) => {");
+        sb.AppendLine("    if (typeof EventSource === 'undefined') return () => {};");
+        sb.AppendLine("    const source = new EventSource(url);");
+        sb.AppendLine("    source.onopen = (): void => {");
+        sb.AppendLine("        feed.connected = true;");
+        sb.AppendLine("        feed.isError = false;");
+        sb.AppendLine("    };");
+        sb.AppendLine("    source.onerror = (): void => {");
+        sb.AppendLine("        feed.connected = false;");
+        sb.AppendLine("        feed.isError = source.readyState === EventSource.CLOSED;");
+        sb.AppendLine("    };");
+        sb.AppendLine("    source.onmessage = (event: MessageEvent<string>): void => {");
+        sb.AppendLine("        feed.data = JSON.parse(event.data) as T;");
+        sb.AppendLine("    };");
+        sb.AppendLine("    feed.on = (name: string, handler: (data: T) => void): void => {");
+        sb.AppendLine("        source.addEventListener(name, (event: MessageEvent<string>) => {");
+        sb.AppendLine("            const data = JSON.parse(event.data) as T;");
+        sb.AppendLine("            feed.data = data;");
+        sb.AppendLine("            handler(data);");
+        sb.AppendLine("        });");
+        sb.AppendLine("    };");
+        sb.AppendLine("    return (): void => {");
+        sb.AppendLine("        source.close();");
+        sb.AppendLine("        feed.connected = false;");
+        sb.AppendLine("    };");
         sb.AppendLine("};");
         sb.AppendLine();
         sb.AppendLine("export const setParam = (");
@@ -150,6 +194,133 @@ internal static class ContractEmit {
         var responseType = MapType(action.Response, contracts, enums);
         EmitAction(sb, action, routeArgs, queryArgs, bodyType, responseType);
         return sb.ToString();
+    }
+
+    private static string EmitFeedFile(
+        ActionDef feed,
+        Dictionary<string, ContractDef> contracts,
+        Dictionary<string, EnumDef> enums) {
+        var routeNames = RouteParamNames(feed.Path);
+        var routeArgs = new List<(string Name, string Ts)>();
+        var queryArgs = new List<(string Name, string Ts, bool Optional)>();
+        foreach (var parameter in feed.Params) {
+            if (routeNames.Contains(parameter.Name)) {
+                routeArgs.Add((parameter.Name, MapType(parameter.Raw, contracts, enums)));
+            } else {
+                var optional = parameter.Raw.EndsWith("?", StringComparison.Ordinal);
+                queryArgs.Add((parameter.Name, MapType(StripNullable(parameter.Raw), contracts, enums), optional));
+            }
+        }
+
+        var sb = new StringBuilder();
+        sb.AppendLine("// <auto-generated />");
+        sb.AppendLine();
+        sb.AppendLine("import { reactive } from '@neuralfog/elemix';");
+        sb.AppendLine("import type { EventFeed } from './index';");
+        sb.Append("import { ").Append(queryArgs.Count > 0 ? "openFeed, setParam" : "openFeed").AppendLine(" } from './index';");
+        sb.AppendLine();
+
+        var order = new List<string>();
+        Collect(feed.Response, contracts, enums, order, []);
+        foreach (var name in order) {
+            if (enums.TryGetValue(name, out var declaration))
+                EmitEnum(sb, declaration);
+            else if (contracts.TryGetValue(name, out var contract))
+                EmitContractType(sb, contract, contracts, enums);
+            sb.AppendLine();
+        }
+
+        var data = MapType(feed.Response, contracts, enums);
+        var handle = Pascal(feed.Name) + "Feed";
+        var hasParams = routeArgs.Count > 0 || queryArgs.Count > 0;
+        var param = string.Empty;
+        if (hasParams) {
+            var argsType = Pascal(feed.Name) + "Args";
+            var fields = new List<string>();
+            foreach (var (name, ts) in routeArgs)
+                fields.Add($"{name}: {ts}");
+            foreach (var (name, ts, optional) in queryArgs)
+                fields.Add($"{name}{(optional ? "?" : string.Empty)}: {ts}");
+            sb.Append("export type ").Append(argsType).Append(" = { ").Append(string.Join("; ", fields)).AppendLine(" };");
+            sb.AppendLine();
+            param = "args: " + argsType;
+        }
+
+        sb.Append("export type ").Append(handle).Append(" = EventFeed<").Append(data).AppendLine(">;");
+        sb.AppendLine();
+        sb.Append("export const ").Append(SafeIdent(feed.Name)).Append(" = (").Append(param).Append("): ").Append(handle).AppendLine(" => {");
+        if (hasParams) {
+            sb.Append("    const url = ").Append(PathLiteral(feed.Path)).AppendLine(";");
+            if (queryArgs.Count > 0) {
+                sb.AppendLine("    const query = new URLSearchParams();");
+                foreach (var (name, _, _) in queryArgs)
+                    sb.Append("    setParam(query, '").Append(name).Append("', args.").Append(name).AppendLine(");");
+                sb.AppendLine("    const target = query.size ? `${url}?${query.toString()}` : url;");
+            }
+        }
+
+        var target = !hasParams ? "'" + JsSingleQuoted(feed.Path) + "'" : queryArgs.Count > 0 ? "target" : "url";
+        sb.AppendLine("    let stop = (): void => {};");
+        sb.Append("    const feed = reactive<").Append(handle).AppendLine(">({");
+        sb.AppendLine("        data: null,");
+        sb.AppendLine("        connected: false,");
+        sb.AppendLine("        isError: false,");
+        sb.AppendLine("        on(): void {},");
+        sb.AppendLine("        close(): void {");
+        sb.AppendLine("            stop();");
+        sb.AppendLine("        },");
+        sb.AppendLine("    });");
+        sb.Append("    stop = openFeed(feed, ").Append(target).AppendLine(");");
+        sb.AppendLine("    return feed;");
+        sb.AppendLine("};");
+        return sb.ToString();
+    }
+
+    private static ActionDef? ReadFeed(MethodDeclarationSyntax method) {
+        string? path = null;
+        foreach (var list in method.AttributeLists) {
+            foreach (var attribute in list.Attributes) {
+                if (AttrName(attribute.Name) == "Events"
+                    && attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression is LiteralExpressionSyntax literal)
+                    path = literal.Token.ValueText;
+            }
+        }
+
+        if (path is null || FeedItem(method.ReturnType) is not { } item)
+            return null;
+
+        var parameters = new List<ParamDef>();
+        foreach (var parameter in method.ParameterList.Parameters) {
+            if (parameter.Type is null)
+                continue;
+            if (IsCancellation(parameter.Type) || parameter.Identifier.Text == "lastEventId")
+                continue;
+            parameters.Add(new ParamDef(Camel(parameter.Identifier.Text), parameter.Type.ToString()));
+        }
+
+        return new ActionDef("Get", path, Camel(method.Identifier.Text), parameters, item);
+    }
+
+    private static bool IsCancellation(TypeSyntax type) =>
+        type is IdentifierNameSyntax { Identifier.Text: "CancellationToken" }
+            or QualifiedNameSyntax { Right.Identifier.Text: "CancellationToken" }
+            or AliasQualifiedNameSyntax { Name.Identifier.Text: "CancellationToken" };
+
+    private static string? FeedItem(TypeSyntax type) {
+        if (type is QualifiedNameSyntax qualified)
+            return FeedItem(qualified.Right);
+        if (type is not GenericNameSyntax generic
+            || generic.Identifier.Text != "IAsyncEnumerable"
+            || generic.TypeArgumentList.Arguments.Count != 1)
+            return null;
+        var item = generic.TypeArgumentList.Arguments[0];
+        if (item is QualifiedNameSyntax inner)
+            item = inner.Right;
+        if (item is GenericNameSyntax wrapped
+            && wrapped.Identifier.Text == "ServerEvent"
+            && wrapped.TypeArgumentList.Arguments.Count == 1)
+            return wrapped.TypeArgumentList.Arguments[0].ToString();
+        return item.ToString();
     }
 
     private static void Collect(
@@ -435,7 +606,7 @@ internal static class ContractEmit {
 
         var parameters = new List<ParamDef>();
         foreach (var parameter in method.ParameterList.Parameters) {
-            if (parameter.Type is null)
+            if (parameter.Type is null || IsCancellation(parameter.Type))
                 continue;
             parameters.Add(new ParamDef(Camel(parameter.Identifier.Text), parameter.Type.ToString()));
         }

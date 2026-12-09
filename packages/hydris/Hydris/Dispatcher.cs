@@ -16,7 +16,8 @@ internal sealed class Dispatcher(
     bool trustProxy,
     IReadOnlyList<Type> middlewares,
     IErrorRenderer errors,
-    long maxBodyBytes)
+    long maxBodyBytes,
+    CancellationToken stopping = default)
     : IHttpApplication<Dispatcher.Context> {
     public sealed class Context(IFeatureCollection features) {
         public IHttpRequestFeature Request { get; } = features.GetRequiredFeature<IHttpRequestFeature>();
@@ -41,10 +42,14 @@ internal sealed class Dispatcher(
         request.Query = context.Request.QueryString;
         request.BodyStream = context.Request.Body;
         request.MaxBodyBytes = maxBodyBytes;
-        request.Aborted = context.Lifetime.RequestAborted;
+        using var linked = stopping.CanBeCanceled
+            ? CancellationTokenSource.CreateLinkedTokenSource(context.Lifetime.RequestAborted, stopping)
+            : null;
+        request.Aborted = linked?.Token ?? context.Lifetime.RequestAborted;
 
         await using var scope = CoreServiceProvider.RequestScope(services, request);
         Reply reply;
+        Reply? stream = null;
         try {
             if (match is null) {
                 var allowed = router.AllowedMethods(target);
@@ -60,7 +65,16 @@ internal sealed class Dispatcher(
                 reply = await Pipeline.Run(scope, chain, () => match.Handler(scope));
             }
             reply.Materialize(request, scope);
+            if (reply.IsStream) {
+                stream = reply;
+                if (method != Method.Head)
+                    await reply.PrimeAsync(request.Aborted);
+            }
         } catch (Exception error) {
+            if (stream is not null)
+                await stream.ReleaseAsync();
+            if (request.Aborted.IsCancellationRequested && error is OperationCanceledException)
+                return;
             reply = Fail(error, request, match?.Json ?? false);
             try {
                 reply.Materialize(request, scope);
@@ -75,7 +89,19 @@ internal sealed class Dispatcher(
             SecurityHeaderGate.Apply(reply);
         if (Compressor.Enabled)
             Compressor.ApplyDynamic(reply, request);
-        await reply.WriteTo(context.Response, context.Body, method == Method.Head, context.Lifetime.RequestAborted);
+        if (!reply.IsStream) {
+            await reply.WriteTo(context.Response, context.Body, method == Method.Head, context.Lifetime.RequestAborted);
+            return;
+        }
+
+        try {
+            await reply.WriteTo(context.Response, context.Body, method == Method.Head, request.Aborted);
+        } catch (Exception error) when (request.Aborted.IsCancellationRequested
+            && error is OperationCanceledException or IOException or ObjectDisposedException) {
+            return;
+        } catch (Exception error) {
+            services.Get<Logger>().Error($"event stream {request.Path} failed: {error.Message}", error);
+        }
     }
 
     public void DisposeContext(Context context, Exception? exception) { }

@@ -31,7 +31,7 @@ public sealed class Request(
     public string Query { get; internal set; } = string.Empty;
 
     internal Stream? BodyStream { get; set; }
-    internal CancellationToken Aborted { get; set; }
+    public CancellationToken Aborted { get; internal set; }
 
     public const long DefaultMaxBodyBytes = 1024 * 1024;
 

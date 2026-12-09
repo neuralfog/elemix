@@ -142,7 +142,8 @@ public sealed class App {
 
         using var server = new KestrelServer(Options.Create(kestrel), transport, loggerFactory);
 
-        await server.StartAsync(new Dispatcher(Routes, Container, TrustProxyEnabled, Middlewares, Errors, maxBody), CancellationToken.None);
+        using var stopping = new CancellationTokenSource();
+        await server.StartAsync(new Dispatcher(Routes, Container, TrustProxyEnabled, Middlewares, Errors, maxBody, stopping.Token), CancellationToken.None);
 
         var version = typeof(App).Assembly.GetName().Version?.ToString(3) ?? string.Empty;
         var development = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") != "Production";
@@ -155,6 +156,7 @@ public sealed class App {
 
         await shutdown.Task;
 
+        await stopping.CancelAsync();
         await server.StopAsync(CancellationToken.None);
         await Container.DisposeAsync();
 

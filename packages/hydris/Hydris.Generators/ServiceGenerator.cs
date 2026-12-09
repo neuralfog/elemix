@@ -108,16 +108,19 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
         var routePut = RouteRegistrations(context, "Hydris.Routing.PutAttribute", "Put");
         var routePatch = RouteRegistrations(context, "Hydris.Routing.PatchAttribute", "Patch");
         var routeDelete = RouteRegistrations(context, "Hydris.Routing.DeleteAttribute", "Delete");
+        var routeEvents = RouteRegistrations(context, "Hydris.Routing.EventsAttribute", Events);
 
         var routes = routeGet.Collect()
             .Combine(routePost.Collect())
             .Combine(routePut.Collect())
             .Combine(routePatch.Collect())
-            .Combine(routeDelete.Collect());
+            .Combine(routeDelete.Collect())
+            .Combine(routeEvents.Collect());
 
         context.RegisterSourceOutput(routes, static (production, data) => {
-            var ((((get, post), put), patch), delete) = data;
+            var (((((get, post), put), patch), delete), events) = data;
             var lines = new List<string>();
+            Collect(lines, events);
             Collect(lines, get);
             Collect(lines, post);
             Collect(lines, put);
@@ -126,6 +129,8 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
             production.AddSource("GeneratedRoutes.g.cs", EmitRoutes(lines));
         });
     }
+
+    private const string Events = "Events";
 
     private static IncrementalValuesProvider<string?> RouteRegistrations(
         IncrementalGeneratorInitializationContext context,
@@ -158,6 +163,9 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
         var noCsrf = HasNoCsrf(method.ContainingType.GetAttributes()) || HasNoCsrf(method.GetAttributes())
             ? "true"
             : "false";
+
+        if (httpMethod == Events)
+            return EmitEventsRoute(method, literal, path, chain, noCsrf);
 
         if (HasAction(method.GetAttributes()) || method.Parameters.Length > 0)
             return EmitBoundRoute(method, httpMethod, literal, path, chain, noCsrf);
@@ -210,6 +218,11 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
         foreach (var parameter in method.Parameters) {
             var arg = "__arg_" + parameter.Name;
             var type = parameter.Type.ToDisplayString(FullyQualified);
+            if (IsCancellationToken(parameter.Type)) {
+                args.Add("request.Aborted");
+                continue;
+            }
+
             if (IsContract(parameter.Type)) {
                 builder.Append("byte[] __body = await request.ReadBodyAsync(); ");
                 builder.Append(type).Append("? ").Append(arg).Append(" = ").Append(type).Append(".Parse(__body, errors); ");
@@ -234,6 +247,63 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
 
         return builder.ToString();
     }
+
+    private static string EmitEventsRoute(IMethodSymbol method, string literal, string path, string chain, string noCsrf) {
+        var controller = method.ContainingType.ToDisplayString(FullyQualified);
+        if (!IsAsyncEnumerable(method.ReturnType))
+            return "#error HYD020: [Events] method " + controller + "." + method.Name
+                + " must return IAsyncEnumerable<T> or IAsyncEnumerable<ServerEvent<T>> where T is [ViewData] or [Contract]";
+
+        var routeParams = RouteParamNames(path);
+        var json = HasJson(method.ContainingType.GetAttributes()) || HasJson(method.GetAttributes());
+        var builder = new StringBuilder();
+        builder.Append("router.Map(global::Hydris.Routing.Method.Get, ").Append(literal).Append(", ").Append(chain).Append(", ").Append(json ? "true" : "false").Append(", ").Append(noCsrf).Append(", ");
+        builder.Append("static scope => { ");
+        builder.Append("var handler = scope.Get<").Append(controller).Append(">(); ");
+        builder.Append("var request = scope.Get<global::Hydris.Http.Request>(); ");
+        builder.Append("var errors = new global::Hydris.Contracts.ContractValidation(); ");
+
+        var args = new List<string>();
+        foreach (var parameter in method.Parameters) {
+            if (IsCancellationToken(parameter.Type)) {
+                args.Add("request.Aborted");
+                continue;
+            }
+
+            if (parameter.Name == "lastEventId" && parameter.Type.SpecialType == SpecialType.System_String) {
+                args.Add("request.Header(\"Last-Event-ID\")");
+                continue;
+            }
+
+            if (IsContract(parameter.Type)) {
+                return "#error HYD021: [Events] method " + controller + "." + method.Name
+                    + " cannot take a request body; bind route and query parameters instead";
+            }
+
+            var arg = "__arg_" + parameter.Name;
+            var route = routeParams.Contains(parameter.Name);
+            var source = route
+                ? $"request.Param(\"{parameter.Name}\")"
+                : $"request.QueryValue(\"{parameter.Name}\")";
+            var nullable = UnwrapNullable(parameter.Type) is not null
+                || parameter.NullableAnnotation == NullableAnnotation.Annotated;
+            EmitScalarBind(builder, arg, parameter.Type, source, parameter.Name, route || !nullable);
+            args.Add(arg);
+        }
+
+        builder.Append("if (errors.Failed) return global::System.Threading.Tasks.Task.FromResult(errors.ToReply()); ");
+        builder.Append("return global::System.Threading.Tasks.Task.FromResult(global::Hydris.Http.Reply.Events(handler.")
+            .Append(method.Name).Append('(').Append(string.Join(", ", args)).Append("))); });");
+        return builder.ToString();
+    }
+
+    private static bool IsCancellationToken(ITypeSymbol type) =>
+        type.ToDisplayString(FullyQualified) == "global::System.Threading.CancellationToken";
+
+    private static bool IsAsyncEnumerable(ITypeSymbol type) =>
+        type is INamedTypeSymbol named
+        && named.TypeArguments.Length == 1
+        && named.OriginalDefinition.ToDisplayString() == "System.Collections.Generic.IAsyncEnumerable<T>";
 
     private static string Return(string expr, bool async) =>
         async ? "return " + expr + ";" : "return global::System.Threading.Tasks.Task.FromResult(" + expr + ");";
