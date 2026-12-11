@@ -227,7 +227,8 @@ State is plain data: no actions, no setters. Read and change it like any other v
 | Update the view by hand | `this.render()`, last resort only |
 
 ### Local state
-- A class field marked `#state`. Primitives and objects both work. A component can have any number of `#state` fields.
+- A class field marked `#state`. Primitives and objects both work.
+- **Keep a component's local state in one `#state` object** (`state = { ... }`), read as `this.state.x`. Refs go inside it too: `state = { email: ref(''), pending: false }`, bound as `~model=${this.state.email}` or `:value=${this.state.email}`. Split it into more `#state` fields only when the split is needed or makes the code clearly cleaner, such as a component whose only state is one value (`count = 0`).
 - Object state is deep state, backed by a proxy: nested writes and array mutations (`push`) update the view.
 - Playground: https://playground.elemix.dev/examples/counter.md and https://playground.elemix.dev/examples/todo.md
 
@@ -270,6 +271,7 @@ template = (): Template => tpl`<div class="value">${counter.count}</div>`;
 - A method marked `#effect` watches the reactive state it reads.
 - Runs after the first render, then whenever the state it reads changes, until the component is removed.
 - A component can have any number of `#effect` methods.
+- An effect that compares against a ref also depends on that ref. When an effect keeps two refs in sync (for example it parses `text` into `model`), a handler that changes both writes the one the effect reads from first (`text`), then the other (`model`). In the other order, the effect reruns on the first write and reverts it from the stale value.
 - Playground: https://playground.elemix.dev/examples/effects.md
 
 ```ts
@@ -568,23 +570,25 @@ ${this.state.loggedIn ? tpl`<p>Welcome back</p>` : tpl`<p>Please sign in</p>`}
 ### Two way binding
 - `~model=${ref}` binds an input's value to a ref. Typing writes the ref; writing the ref updates the input. Read the value with `.value`.
 - `~onmodel=${transform}` makes a controlled input: the transform runs on every input before anything is written, and its result goes into both the input and the ref. A transform is a `(value: string): string` function, for example `clamp` keeping a value between 0 and 100.
+- An input uses `~model` or `@input`, never both. When it needs its own `@input` handler, drop `~model`: the handler writes the ref (`this.state.query.value = input.value`), and an `#effect` writes the ref back into the input.
+- Never build a ref inline in a template (`~model=${ref('')}`, `:value=${ref('10')}`). When the hole reruns, the input or child gets a fresh ref and loses its value. Bound refs live in the component's `#state` object.
 - Playground: https://playground.elemix.dev/examples/two-way-binding.md
 
 ```ts
 // #state
-name = ref('Ada');
+state = { name: ref('Ada') };
 
 template = (): Template => tpl`
-    <input ~model=${this.name} />
-    <p>Hello, ${this.name.value}</p>
+    <input ~model=${this.state.name} />
+    <p>Hello, ${this.state.name.value}</p>
 `;
 ```
 
 ```ts
 // #state
-volume = ref('50');
+state = { volume: ref('50') };
 
-template = (): Template => tpl`<input ~model=${this.volume} ~onmodel=${clamp} />`;
+template = (): Template => tpl`<input ~model=${this.state.volume} ~onmodel=${clamp} />`;
 ```
 
 ### Styling
@@ -885,8 +889,10 @@ VS Code ("Official elemix extension" by neuralfog) and Neovim (`neuralfog/elemix
 21. A component is its element: never name a field or method after an element member (`remove`, `click`, `title`, `id`, `hidden`, `style` and the rest), and never override `connectedCallback` or `disconnectedCallback`.
 22. Prefer small components over big ones. When a template grows long, a part repeats, or a part owns its own state, move that part into its own component and pass it what it needs as props. Each component is a Custom Element, so splitting costs nothing.
 23. Do not extend one component class from another unless the user asks for inheritance. Build on composition instead: small components, props and slots.
-24. Use `#state` for reactive data. Do not use `silo()` unless the user asks for it.
+24. Use `#state` for reactive data, as one `#state` object per component with its refs inside it. Add more `#state` fields only when a split is needed or clearly cleaner. Do not use `silo()` unless the user asks for it.
 25. Let TypeScript infer what it can. Write ``template = () => tpl`...` `` and `state = { counter: { value: 0 } }` without a `Template` annotation or a separate `State` type. Write types where inference cannot do the job: `Props`, unions, values that start as `null`, empty arrays. The docs and playground examples annotate everything on purpose, to show every import; do not copy that.
+26. Never create a ref inline in a template hole; keep bound refs in `#state`. An input uses `~model` or `@input`, never both.
+27. An `#effect` that compares against a ref depends on it: when a handler changes two refs an effect keeps in sync, write the one the effect reads from first.
 
 ## 9. Reporting elemix bugs
 
