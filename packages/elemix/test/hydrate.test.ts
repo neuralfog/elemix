@@ -8,10 +8,9 @@ import {
 } from '../src/runtime/dom';
 import {
     $__bounds,
-    $__dynLens,
     $__fence,
+    $__lens,
     $__reanchor,
-    $__rootLens,
     $__seat,
     $__splitRun,
 } from '../src/runtime/hydrate';
@@ -43,7 +42,7 @@ class CounterApp extends Component {
 
     $$__hydrate(root: Node): void {
         const _n0 = root.firstChild as Element;
-        const _d = $__dynLens(_n0);
+        const _d = $__lens(_n0);
         const _v = $__splitRun(_n0.firstChild as Text, [9], _d);
         $__event(_n0, 'click', this.increment);
         $__effect(() => {
@@ -54,7 +53,7 @@ class CounterApp extends Component {
 
 const serverShadow =
     '<style data-ssr>button{color:red}</style>' +
-    '<button data-t="1">count is 0</button>';
+    '<button><!--t:1-->count is 0</button>';
 
 describe('hydration', () => {
     test('adopts the server shadow and becomes reactive without rebuilding', () => {
@@ -68,7 +67,6 @@ describe('hydration', () => {
         expect(button).not.toBeNull();
         expect(host.shadowRoot?.querySelectorAll('button').length).toBe(1);
         expect(host.shadowRoot?.querySelector('style[data-ssr]')).toBeNull();
-        expect(button?.getAttribute('data-t')).toBeNull();
         expect(
             [...(button?.childNodes ?? [])].filter((n) => n.nodeType === 8)
                 .length,
@@ -129,18 +127,18 @@ describe('$__fence', () => {
     });
 });
 
-describe('$__rootLens', () => {
+describe('$__lens', () => {
     test('reads and removes the leading lengths comment', () => {
         const host = document.createElement('div');
         host.innerHTML = '<!--t:1,3-->Tabc';
-        expect($__rootLens(host)).toEqual([1, 3]);
+        expect($__lens(host)).toEqual([1, 3]);
         expect(host.childNodes.length).toBe(1);
     });
 
     test('leaves other content alone', () => {
         const host = document.createElement('div');
         host.innerHTML = '<!--x-->T';
-        expect($__rootLens(host)).toEqual([]);
+        expect($__lens(host)).toEqual([]);
         expect(host.childNodes.length).toBe(2);
     });
 });

@@ -6,10 +6,10 @@ test.describe('InterpApp', () => {
     }) => {
         const response = await page.goto('/interp-app');
         const served = (await response?.text()) ?? '';
-        expect(served).toContain('class="full" data-t="3,8"');
+        expect(served).toContain('<p class="full"><!--t:3,8-->');
         expect(served).toContain('full:</span> AdaLovelace</p>');
         expect(served).toContain('dash:</span> Ada-Lovelace</p>');
-        expect(served).toContain('class="middle" data-t="0"');
+        expect(served).toContain('<p class="middle"><!--t:0-->');
         expect(served).toContain('middle:</span> []</p>');
         expect(served).toContain('num:</span> 0</p>');
 

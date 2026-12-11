@@ -15,7 +15,7 @@ const leafCss = '.btn { text-decoration-line: underline; }';
 
 export class DeepBase extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'deep-base'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${baseCss}</style>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button class="btn" data-t="${_h0[1]}">count ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'deep-base'}>`];
+return [`<${this.$$__tag ?? 'deep-base'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${baseCss}</style>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button class="btn"><!--t:${_h0[1]}-->count ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'deep-base'}>`];
 }
 
 

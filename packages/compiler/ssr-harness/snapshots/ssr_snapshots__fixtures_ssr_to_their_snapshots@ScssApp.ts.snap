@@ -14,7 +14,7 @@ type State = {
 
 export class ScssApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'scss-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="card"><h2>SCSS styles</h2><p>Imported from a <code>.scss</code> file as <code>?inline</code> and adopted via <code>#styles</code>.</p>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button data-t="${_h0[1]}">count is ${_h0[0]}</button>`;})()}</div></template></${this.$$__tag ?? 'scss-app'}>`];
+return [`<${this.$$__tag ?? 'scss-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="card"><h2>SCSS styles</h2><p>Imported from a <code>.scss</code> file as <code>?inline</code> and adopted via <code>#styles</code>.</p>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button><!--t:${_h0[1]}-->count is ${_h0[0]}</button>`;})()}</div></template></${this.$$__tag ?? 'scss-app'}>`];
 }
 
 

@@ -13,7 +13,7 @@ type State = { left: Mode; right: Mode };
 
 export class MxTypeFlip extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-type-flip'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap">${(() => {const _h0 = $__ssrHole((this.left));const _h1 = $__ssrHole((this.right));return `<section class="mix" data-t="${_h0[1]},${_h1[1]}"><span class="start">[</span> ${_h0[0]} ${_h1[0]} <span class="end">]</span></section>`;})()}<button id="l-text">l-text</button><button id="l-markup">l-markup</button><button id="l-null">l-null</button><button id="r-text">r-text</button><button id="r-markup">r-markup</button><button id="r-null">r-null</button></div></template></${this.$$__tag ?? 'mx-type-flip'}>`];
+return [`<${this.$$__tag ?? 'mx-type-flip'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap">${(() => {const _h0 = $__ssrHole((this.left));const _h1 = $__ssrHole((this.right));return `<section class="mix"><!--t:${_h0[1]},${_h1[1]}--><span class="start">[</span> ${_h0[0]} ${_h1[0]} <span class="end">]</span></section>`;})()}<button id="l-text">l-text</button><button id="l-markup">l-markup</button><button id="l-null">l-null</button><button id="r-text">r-text</button><button id="r-markup">r-markup</button><button id="r-null">r-null</button></div></template></${this.$$__tag ?? 'mx-type-flip'}>`];
 }
 
     state = $__state<State>({ left: 'text', right: 'markup' });

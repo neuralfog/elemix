@@ -37,14 +37,7 @@ export const $__resetModuleStates = (): void => {
     }
 };
 
-export const $__dynLens = (el: Element): number[] => {
-    const data = el.getAttribute('data-t');
-    if (data === null) return [];
-    el.removeAttribute('data-t');
-    return data.split(',').map(Number);
-};
-
-export const $__rootLens = (root: Node): number[] => {
+export const $__lens = (root: Node): number[] => {
     const first = root.firstChild;
     if (first === null || first.nodeType !== 8) return [];
     const data = (first as Comment).data;

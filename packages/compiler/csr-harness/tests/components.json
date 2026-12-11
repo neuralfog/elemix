@@ -292,6 +292,14 @@
         "fixture": "MxAdjacentHoles"
     },
     {
+        "tag": "mx-raw-text-holes",
+        "fixture": "MxRawTextHoles"
+    },
+    {
+        "tag": "mx-user-data-t",
+        "fixture": "MxUserDataT"
+    },
+    {
         "tag": "mx-text-hole",
         "fixture": "MxTextHole"
     },

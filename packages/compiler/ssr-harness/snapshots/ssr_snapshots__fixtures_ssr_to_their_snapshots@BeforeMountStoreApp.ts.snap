@@ -18,7 +18,7 @@ export class BeforeMountStoreApp extends Component {
         this.seed();
     }
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'before-mount-store-app'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((counter.count));return `<button data-t="${_h0[1]}">count is ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'before-mount-store-app'}>`];
+return [`<${this.$$__tag ?? 'before-mount-store-app'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((counter.count));return `<button><!--t:${_h0[1]}-->count is ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'before-mount-store-app'}>`];
 }
 
     seed(): void {

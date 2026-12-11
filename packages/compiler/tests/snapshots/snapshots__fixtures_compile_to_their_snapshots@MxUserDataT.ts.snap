@@ -1,0 +1,41 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/MxUserDataT.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const _t0 = $__template('<p class="full" data-t="mine"><!----><!----></p><button id="swap">swap</button>');
+
+export class MxUserDataT extends Component {
+    state = $__state({ first: 'Ada', last: 'Lovelace' });
+
+    swap = (): void => {
+        const first = this.state.first;
+        this.state.first = this.state.last;
+        this.state.last = first;
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.firstChild!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n1.nextSibling!;
+const _x5 = document.createTextNode('');
+_n2.replaceWith(_x5);
+const _x6 = document.createTextNode('');
+_n3.replaceWith(_x6);
+(_n4 as HTMLElement).onclick = (this.swap);
+$__effect(() => {
+$__setText(_x5, this.state.first);
+});
+$__effect(() => {
+$__setText(_x6, this.state.last);
+});
+return _r0;
+}
+}
+$__defineComponent('mx-user-data-t', MxUserDataT);
+MxUserDataT.prototype.$$__tag = 'mx-user-data-t';

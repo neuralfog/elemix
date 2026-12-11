@@ -14,7 +14,7 @@ type Props = {
 
 export class InlineThisChild extends Component<Props> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'inline-this-child'}><template shadowrootmode="open" shadowrootserializable=""><div class="child"><span class="upper">`, $__ssrText(this.upper), `</span>`, (() => {const _h0 = $__ssrHole((this.unit));return [`<span class="total" data-t="${_h0[1]}"><!--[-->`, (this.total()), `<!--]--> ${_h0[0]}</span>`];})(), `<span class="describe">`, $__ssrText(this.describe()), `</span><svg viewBox="0 0 40 40"><path class="line"${$__ssrAttr('d', this.path())}></path></svg></div></template></${this.$$__tag ?? 'inline-this-child'}>`];
+return [`<${this.$$__tag ?? 'inline-this-child'}><template shadowrootmode="open" shadowrootserializable=""><div class="child"><span class="upper">`, $__ssrText(this.upper), `</span>`, (() => {const _h0 = $__ssrHole((this.unit));return [`<span class="total"><!--t:${_h0[1]}--><!--[-->`, (this.total()), `<!--]--> ${_h0[0]}</span>`];})(), `<span class="describe">`, $__ssrText(this.describe()), `</span><svg viewBox="0 0 40 40"><path class="line"${$__ssrAttr('d', this.path())}></path></svg></div></template></${this.$$__tag ?? 'inline-this-child'}>`];
 }
 
     unit = 'pts';

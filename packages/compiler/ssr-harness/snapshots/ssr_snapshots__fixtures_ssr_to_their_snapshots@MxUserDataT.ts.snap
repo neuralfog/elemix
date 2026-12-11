@@ -1,0 +1,26 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxUserDataT.ts
+---
+import { $__ssrHole } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class MxUserDataT extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-user-data-t'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((this.state.first));const _h1 = $__ssrHole((this.state.last));return `<p class="full" data-t="mine"><!--t:${_h0[1]},${_h1[1]}-->${(_h0[0] + _h1[0]) || '<!---->'}</p>`;})()}<button id="swap">swap</button></template></${this.$$__tag ?? 'mx-user-data-t'}>`];
+}
+
+    state = $__state({ first: 'Ada', last: 'Lovelace' });
+
+    swap = (): void => {
+        const first = this.state.first;
+        this.state.first = this.state.last;
+        this.state.last = first;
+    };
+
+    
+}
+$__defineComponent('mx-user-data-t', MxUserDataT);
+MxUserDataT.prototype.$$__tag = 'mx-user-data-t';

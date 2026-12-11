@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/VerbsPanelApp.ts
 ---
-import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__templateEl, $__cloneEl, $__child, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _ft0 = $__template('<pre class="cell"> </pre>');
 const _ft1 = $__template('<pre class="row"> </pre>');
@@ -27,11 +27,11 @@ const _a7 = $__reanchor(_n0, _b2[0], _b2[1]);
 const _a8 = $__reanchor(_n0, _b3[0], _b3[1]);
 const _a9 = $__reanchor(_n0, _b4[0], _b4[1]);
 const _a10 = $__reanchor(_n0, _b5[0], _b5[1]);
-const _n11 = _n0.firstChild!.nextSibling!;
-const _n12 = _n11.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
-const _d13 = $__dynLens(_n12);
-const _v14 = $__splitRun(_n12.firstChild as Text, [8], _d13);
-(_n11 as HTMLElement).onclick = (this.toggle);
+const _n11 = _n0.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _d12 = $__lens(_n11);
+const _n13 = _n0.firstChild!.nextSibling!;
+const _v14 = $__splitRun(_n11.firstChild as Text, [8], _d12);
+(_n13 as HTMLElement).onclick = (this.toggle);
 $__effect(() => {
 $__setText(_v14[0], (this.state.open ? 'open' : 'none'));
 });

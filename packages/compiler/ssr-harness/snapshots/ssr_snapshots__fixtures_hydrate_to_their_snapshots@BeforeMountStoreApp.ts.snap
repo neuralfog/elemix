@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/BeforeMountStoreApp.ts
 ---
-import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
 import { $__moduleState } from '@neuralfog/elemix/ssr-runtime/client';
 import { Component } from '@neuralfog/elemix';
@@ -22,7 +22,7 @@ export class BeforeMountStoreApp extends Component {
     }
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _d1 = $__dynLens(_n0);
+const _d1 = $__lens(_n0);
 const _v2 = $__splitRun(_n0.firstChild as Text, [9], _d1);
 (_n0 as HTMLElement).onclick = (this.increment);
 $__effect(() => {

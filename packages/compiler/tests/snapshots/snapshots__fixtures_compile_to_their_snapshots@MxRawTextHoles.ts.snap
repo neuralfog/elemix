@@ -1,0 +1,38 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/MxRawTextHoles.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const _t0 = $__template('<title> </title><textarea> </textarea><button id="swap">swap</button>');
+
+export class MxRawTextHoles extends Component {
+    state = $__state({ a: 'Ada', b: 'Lovelace' });
+
+    swap = (): void => {
+        const a = this.state.a;
+        this.state.a = this.state.b;
+        this.state.b = a;
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n1.firstChild!;
+const _n4 = _n2.firstChild!;
+const _n5 = _n2.nextSibling!;
+(_n5 as HTMLElement).onclick = (this.swap);
+$__effect(() => {
+$__setText(_n3, (`${(this.state.a) ?? ''} | ${(this.state.b) ?? ''}`));
+});
+$__effect(() => {
+$__setText(_n4, (`${(this.state.a) ?? ''} | ${(this.state.b) ?? ''}`));
+});
+return _r0;
+}
+}
+$__defineComponent('mx-raw-text-holes', MxRawTextHoles);
+MxRawTextHoles.prototype.$$__tag = 'mx-raw-text-holes';

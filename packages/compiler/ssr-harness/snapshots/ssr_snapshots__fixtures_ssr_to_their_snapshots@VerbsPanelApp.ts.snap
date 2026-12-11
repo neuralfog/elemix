@@ -9,7 +9,7 @@ import { Component } from '@neuralfog/elemix';
 
 export class VerbsPanelApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'verbs-panel-app'}><template shadowrootmode="open" shadowrootserializable=""><main><h1>Panel</h1><button class="toggle">toggle</button> <!--[-->`, (this.state.open ? $__ssrTpl(`<p class="busy">busy</p>`) : ''), `<!--]--> <!--[-->`, (this.cell('POST')), `<!--]--> <!--[-->`, (this.row('GET')), `<!--]--> <h2>Verbs</h2>${(() => {const _h0 = $__ssrHole((this.state.open ? 'open' : 'none'));return `<p data-t="${_h0[1]}">Status (${_h0[0]}).</p>`;})()}<button>DO</button> <!--[-->`, (this.cell('PUT')), `<!--]--> <!--[-->`, (this.row('PATCH')), `<!--]--></main></template></${this.$$__tag ?? 'verbs-panel-app'}>`];
+return [`<${this.$$__tag ?? 'verbs-panel-app'}><template shadowrootmode="open" shadowrootserializable=""><main><h1>Panel</h1><button class="toggle">toggle</button> <!--[-->`, (this.state.open ? $__ssrTpl(`<p class="busy">busy</p>`) : ''), `<!--]--> <!--[-->`, (this.cell('POST')), `<!--]--> <!--[-->`, (this.row('GET')), `<!--]--> <h2>Verbs</h2>${(() => {const _h0 = $__ssrHole((this.state.open ? 'open' : 'none'));return `<p><!--t:${_h0[1]}-->Status (${_h0[0]}).</p>`;})()}<button>DO</button> <!--[-->`, (this.cell('PUT')), `<!--]--> <!--[-->`, (this.row('PATCH')), `<!--]--></main></template></${this.$$__tag ?? 'verbs-panel-app'}>`];
 }
 
     state = $__state({ open: false });

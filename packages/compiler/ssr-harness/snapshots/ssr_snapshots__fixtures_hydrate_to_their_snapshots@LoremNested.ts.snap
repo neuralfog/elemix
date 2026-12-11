@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/LoremNested.ts
 ---
-import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__sheet } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
@@ -31,7 +31,7 @@ const _t0 = $__template('<div class="node"><p class="para"><!---->: <!----></p><
 export class LoremNested extends Component<Props> {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!;
-const _d1 = $__dynLens(_n0);
+const _d1 = $__lens(_n0);
 const _v2 = $__splitRun(_n0.firstChild as Text, [0, 2], _d1);
 $__effect(() => {
 $__setText(_v2[0], this.props.index);

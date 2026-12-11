@@ -370,6 +370,56 @@ fn is_raw_elem(tag: &str) -> bool {
     matches!(tag, "pre" | "textarea" | "script" | "style")
 }
 
+fn is_raw_text_elem(tag: &str) -> bool {
+    matches!(
+        tag,
+        "title"
+            | "textarea"
+            | "script"
+            | "style"
+            | "xmp"
+            | "iframe"
+            | "noembed"
+            | "noframes"
+            | "noscript"
+    )
+}
+
+fn join_raw_text(el: &mut El) {
+    if !is_raw_text_elem(&el.tag) {
+        return;
+    }
+    let holes = el
+        .children
+        .iter()
+        .filter(|c| matches!(c, Child::Anchor(..)))
+        .count();
+    if holes == 0 || el.children.len() == 1 {
+        return;
+    }
+    let all_text = el.children.iter().all(|c| match c {
+        Child::Anchor(e, _) => crate::grammar::is_text_content(e),
+        _ => true,
+    });
+    if !all_text {
+        return;
+    }
+    let mut expr = String::from("`");
+    let mut span = None;
+    for child in &el.children {
+        match child {
+            Child::Text(t) => expr.push_str(&esc_tpl(t)),
+            Child::Anchor(e, sp) => {
+                expr.push_str(&format!("${{({e}) ?? ''}}"));
+                span.get_or_insert(*sp);
+            }
+            Child::Elem(_) => {}
+        }
+    }
+    expr.push('`');
+    el.children = vec![Child::Anchor(expr, span.unwrap_or_default())];
+}
+
 fn normalize(children: &mut Vec<Child>) {
     let breaks: Vec<bool> = children
         .iter()
@@ -378,8 +428,11 @@ fn normalize(children: &mut Vec<Child>) {
     for ch in children.iter_mut() {
         match ch {
             Child::Text(t) => *t = collapse_ws(t),
-            Child::Elem(e) if is_raw_elem(&e.tag) => {}
-            Child::Elem(e) => normalize(&mut e.children),
+            Child::Elem(e) if is_raw_elem(&e.tag) => join_raw_text(e),
+            Child::Elem(e) => {
+                normalize(&mut e.children);
+                join_raw_text(e);
+            }
             Child::Anchor(..) => {}
         }
     }
@@ -676,7 +729,7 @@ fn emit_child(tag: &str, props: &str, slot: &[Chunk], attrs: &str, names: &[Stri
 const FENCE_OPEN: &str = "<!--[-->";
 const FENCE_CLOSE: &str = "<!--]-->";
 const EMPTY_RUN: &str = "<!---->";
-const ROOT_LENS: &str = "t:";
+const LENS: &str = "t:";
 
 fn is_region(children: &[Child], idx: usize) -> bool {
     matches!(&children[idx], Child::Anchor(e, _) if !text_hole(children, idx, e))
@@ -822,7 +875,7 @@ fn serialize_component(el: &El, r: &mut Rope, counter: &mut usize, hydratable: b
         props.push_str(expr);
         props.push(')');
     }
-    let mut attrs = format!("{}{}", esc_tpl(&el.static_attrs), attr_holes_str(el));
+    let attrs = format!("{}{}", esc_tpl(&el.static_attrs), attr_holes_str(el));
     let names = collect_slot_names(&el.children);
     if !needs_lens(&el.children, hydratable) {
         let mut slot = Rope::new();
@@ -831,10 +884,12 @@ fn serialize_component(el: &El, r: &mut Rope, counter: &mut usize, hydratable: b
         return;
     }
     let Lensed { decls, lens, body } = serialize_lensed(&el.children, counter);
-    attrs.push_str(&format!(" data-t=\"{lens}\""));
+    let mut slot = Rope::new();
+    slot.static_str(&format!("<!--{LENS}{lens}-->"));
+    slot.extend(body.chunks);
     r.content(format!(
         "(() => {{{decls}return {};}})()",
-        emit_child(&el.tag, &props, &body.chunks, &attrs, &names)
+        emit_child(&el.tag, &props, &slot.chunks, &attrs, &names)
     ));
 }
 
@@ -863,7 +918,7 @@ fn serialize_element(el: &El, r: &mut Rope, counter: &mut usize, hydratable: boo
         return;
     }
     let Lensed { decls, lens, body } = serialize_lensed(&el.children, counter);
-    let open = format!("{open_tag} data-t=\"{lens}\">");
+    let open = format!("{open_tag}><!--{LENS}{lens}-->");
     if body.chunks.iter().all(|c| matches!(c, Chunk::Static(_))) {
         let text: String = body
             .chunks
@@ -951,7 +1006,7 @@ fn ssr_body(statics: &[String], holes: &[String], hydratable: bool) -> Vec<Chunk
     }
     let Lensed { decls, lens, body } = serialize_lensed(&root.children, &mut counter);
     let mut inner = Rope::new();
-    inner.static_str(&format!("<!--{ROOT_LENS}{lens}-->"));
+    inner.static_str(&format!("<!--{LENS}{lens}-->"));
     inner.extend(body.chunks);
     r.content(format!(
         "(() => {{{decls}return {};}})()",

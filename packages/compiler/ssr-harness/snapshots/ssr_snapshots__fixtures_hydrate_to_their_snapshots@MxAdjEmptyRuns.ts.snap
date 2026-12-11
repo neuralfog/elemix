@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MxAdjEmptyRuns.ts
 ---
-import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 import { adjacent } from './mxAdjacent';
@@ -13,7 +13,7 @@ const _t0 = $__template('<p><!----><b>x</b><!----></p>');
 export class MxAdjEmptyRuns extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _d1 = $__dynLens(_n0);
+const _d1 = $__lens(_n0);
 const _c2 = _n0.firstChild;
 const _c3 = _n0.firstChild!.nextSibling!.nextSibling;
 const _v4 = $__splitRun(_c2 as Text, [0], _d1.slice(0, 1));

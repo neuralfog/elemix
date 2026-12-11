@@ -15,7 +15,7 @@ type State = {
 
 export class DocumentPageApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'document-page-app'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((this.state.count));return `<button data-t="${_h0[1]}">count is ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'document-page-app'}>`];
+return [`<${this.$$__tag ?? 'document-page-app'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((this.state.count));return `<button><!--t:${_h0[1]}-->count is ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'document-page-app'}>`];
 }
 
 

@@ -16,7 +16,7 @@ type State = {
 
 export class ModelForwardApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'model-forward-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('model-forward-input', {model: (this.state.name)}), `${(() => {const _h0 = $__ssrHole((this.state.name.value));return `<div class="out" data-t="${_h0[1]}">Hello, ${_h0[0]}</div>`;})()}</template></${this.$$__tag ?? 'model-forward-app'}>`];
+return [`<${this.$$__tag ?? 'model-forward-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('model-forward-input', {model: (this.state.name)}), `${(() => {const _h0 = $__ssrHole((this.state.name.value));return `<div class="out"><!--t:${_h0[1]}-->Hello, ${_h0[0]}</div>`;})()}</template></${this.$$__tag ?? 'model-forward-app'}>`];
 }
 
     state = $__state<State>({

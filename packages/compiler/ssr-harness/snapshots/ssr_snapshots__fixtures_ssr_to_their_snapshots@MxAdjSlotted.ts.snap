@@ -11,7 +11,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjSlotted extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-slotted'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return $__ssrChild('mx-adj-box', {}, [`${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]--><!--[-->`, ($__ssrWhen(adjacent.off, () => ($__ssrTpl(`<i>V</i>`)))), `<!--]-->`], ` data-t="${_h0[1]}"`);})(), `</template></${this.$$__tag ?? 'mx-adj-slotted'}>`];
+return [`<${this.$$__tag ?? 'mx-adj-slotted'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return $__ssrChild('mx-adj-box', {}, [`<!--t:${_h0[1]}-->${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]--><!--[-->`, ($__ssrWhen(adjacent.off, () => ($__ssrTpl(`<i>V</i>`)))), `<!--]-->`]);})(), `</template></${this.$$__tag ?? 'mx-adj-slotted'}>`];
 }
 
     

@@ -148,30 +148,39 @@ fn hydrate_bind(
     let is_baked_text =
         |b: &crate::grammar::Binding| matches!(b.kind, BindingKind::Text) && b.baked;
 
-    let root_lens = if !el && text_groups.iter().any(|(p, _)| p.is_empty()) {
-        let var = ctx.var("d");
-        lines.push(emitter.root_lens(&var, root));
-        Some(var)
-    } else {
-        None
-    };
-
     let all_holes = structural_holes(statics, holes);
     let mut groups: Vec<(NodePath, Vec<usize>)> = Vec::new();
     for (i, sh) in all_holes.iter().enumerate() {
-        match groups.iter_mut().find(|(p, _)| *p == sh.parent) {
+        let parent = adj(&sh.parent);
+        match groups.iter_mut().find(|(p, _)| *p == parent) {
             Some(g) => g.1.push(i),
-            None => groups.push((sh.parent.clone(), vec![i])),
+            None => groups.push((parent, vec![i])),
         }
     }
-    groups.sort_by_key(|(p, _)| p.len());
 
+    let mut parents: Vec<NodePath> = text_groups
+        .iter()
+        .map(|(p, _)| p.clone())
+        .chain(groups.iter().map(|(p, _)| p.clone()))
+        .collect();
+    parents.sort_by_key(Vec::len);
+    parents.dedup();
+
+    let mut lenses: Vec<String> = vec![String::new(); text_groups.len()];
     let mut seated: Vec<Option<(String, StructHole)>> = vec![None; all_holes.len()];
     let mut mounts: Vec<Option<(String, StructHole)>> = vec![None; all_holes.len()];
-    for (path, idxs) in groups {
-        let parent = grab(ctx, emitter, root, &adj(&path), &mut grabbed, &mut lines);
+    for path in &parents {
+        let parent = grab(ctx, emitter, root, path, &mut grabbed, &mut lines);
+        if let Some(ti) = text_groups.iter().position(|(p, _)| p == path) {
+            let var = ctx.var("d");
+            lines.push(emitter.lens(&var, &parent));
+            lenses[ti] = var;
+        }
+        let Some((_, idxs)) = groups.iter().find(|(p, _)| p == path) else {
+            continue;
+        };
         let mut bounds: Vec<String> = Vec::with_capacity(idxs.len());
-        for &i in &idxs {
+        for &i in idxs {
             let sh = &all_holes[i];
             let var = ctx.var("b");
             match sh.fence {
@@ -214,16 +223,8 @@ fn hydrate_bind(
         node_for[i] = grab(ctx, emitter, root, &adj(&b.path), &mut grabbed, &mut lines);
     }
 
-    for (parent, idxs) in &text_groups {
+    for ((parent, idxs), lens) in text_groups.iter().zip(&lenses) {
         let el_var = grab(ctx, emitter, root, parent, &mut grabbed, &mut lines);
-        let lens = match &root_lens {
-            Some(var) if parent.is_empty() => var.clone(),
-            _ => {
-                let var = ctx.var("d");
-                lines.push(emitter.dyn_lens(&var, &el_var));
-                var
-            }
-        };
         let mut runs: Vec<(usize, usize)> = Vec::new();
         let mut s = 0;
         while s < idxs.len() {
@@ -240,7 +241,7 @@ fn hydrate_bind(
             let run_index = parsed.holes[idxs[s]].run_index;
             let prefixes: Vec<usize> = idxs[s..e].iter().map(|&i| parsed.holes[i].prefix).collect();
             let vals = ctx.var("v");
-            lines.push(emitter.split_run(&vals, &el_var, run_index, &prefixes, &lens));
+            lines.push(emitter.split_run(&vals, &el_var, run_index, &prefixes, lens));
             for (k, i) in (s..e).enumerate() {
                 node_for[idxs[i]] = format!("{vals}[{k}]");
             }

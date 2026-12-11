@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/EmojiPrefixApp.ts
 ---
-import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
@@ -11,11 +11,11 @@ const _t0 = $__template('<p class="e"><!---->🎉<!----></p><button>bump</button
 
 export class EmojiPrefixApp extends Component {
 $$__hydrate(root: Node): void {
-const _n0 = root.firstChild!.nextSibling!;
-const _n1 = root.firstChild!;
-const _d2 = $__dynLens(_n1);
-const _v3 = $__splitRun(_n1.firstChild as Text, [0, 2], _d2);
-(_n0 as HTMLElement).onclick = (this.bump);
+const _n0 = root.firstChild!;
+const _d1 = $__lens(_n0);
+const _n2 = _n0.nextSibling!;
+const _v3 = $__splitRun(_n0.firstChild as Text, [0, 2], _d1);
+(_n2 as HTMLElement).onclick = (this.bump);
 $__effect(() => {
 $__setText(_v3[0], this.state.a);
 });

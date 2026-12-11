@@ -12,8 +12,7 @@ pub trait Emitter {
     fn grab(&self, var: &str, parent: &str, path: &NodePath) -> String;
     fn grab_atoms(&self, var: &str, parent: &str, atoms: &[bool]) -> String;
     fn text_anchor(&self, var: &str, anchor: &str) -> String;
-    fn dyn_lens(&self, var: &str, el: &str) -> String;
-    fn root_lens(&self, var: &str, root: &str) -> String;
+    fn lens(&self, var: &str, el: &str) -> String;
     fn split_run(&self, var: &str, el: &str, run: usize, statics: &[usize], lens: &str) -> String;
     fn run_start(&self, var: &str, el: &str, run: usize) -> String;
     fn split_run_at(&self, var: &str, node: &str, statics: &[usize], lens: &str) -> String;

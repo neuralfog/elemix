@@ -10,7 +10,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjRepeatText extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-repeat-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}"><!--[-->`, ($__ssrRepeat(
+return [`<${this.$$__tag ?? 'mx-adj-repeat-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p><!--t:${_h0[1]}--><!--[-->`, ($__ssrRepeat(
                 adjacent.items,
                 (item) => $__ssrTpl(`<u>`, $__ssrText(item), `</u>`),
                 (item) => item,

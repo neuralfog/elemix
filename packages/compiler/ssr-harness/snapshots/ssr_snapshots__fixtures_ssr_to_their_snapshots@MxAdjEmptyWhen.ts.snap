@@ -10,7 +10,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjEmptyWhen extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-empty-when'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.e));const _h1 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]},${_h1[1]}">${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]-->${(_h1[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-empty-when'}>`];
+return [`<${this.$$__tag ?? 'mx-adj-empty-when'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.e));const _h1 = $__ssrHole((adjacent.t));return [`<p><!--t:${_h0[1]},${_h1[1]}-->${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]-->${(_h1[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-empty-when'}>`];
 }
 
     
