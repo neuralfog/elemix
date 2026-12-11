@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MxLiveChildTeardown.ts
 ---
-import { $__bounds, $__seat, $__resume } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__seat, $__resume } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setProp, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<mx-counter-child></mx-counter-child>');
 const _h1 = $__templateEl('<span class="gone">gone</span>');
@@ -20,7 +20,7 @@ const _t2 = $__templateEl('<span class="gone">gone</span>');
 export class MxLiveChildTeardown extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__bounds(_n0, 2, 0);
+const _b1 = $__fence(_n0, 0);
 const _s2 = $__seat(_n0, _b1[0], _b1[1]);
 const _n3 = _n0.firstChild!;
 (_n3 as HTMLElement).onclick = (this.toggle);

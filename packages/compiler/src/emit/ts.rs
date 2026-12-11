@@ -51,6 +51,10 @@ impl Emitter for TsEmitter {
         format!("const {var} = $__dynLens({el});")
     }
 
+    fn root_lens(&self, var: &str, root: &str) -> String {
+        format!("const {var} = $__rootLens({root});")
+    }
+
     fn split_run(&self, var: &str, el: &str, run: usize, statics: &[usize], lens: &str) -> String {
         let arr = statics
             .iter()
@@ -139,8 +143,8 @@ impl Emitter for TsEmitter {
         format!("const {var} = $__bounds({parent}, {before}, {after});")
     }
 
-    fn span(&self, var: &str, parent: &str, lead: usize, ordinal: usize) -> String {
-        format!("const {var} = $__span({parent}, {lead}, {ordinal});")
+    fn fence(&self, var: &str, parent: &str, ordinal: usize) -> String {
+        format!("const {var} = $__fence({parent}, {ordinal});")
     }
 
     fn reanchor(&self, var: &str, parent: &str, bounds: &str) -> String {

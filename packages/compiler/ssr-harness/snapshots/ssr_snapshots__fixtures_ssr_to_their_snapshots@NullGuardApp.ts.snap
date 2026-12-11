@@ -11,9 +11,9 @@ type Row = { id: string };
 
 export class NullGuardApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'null-guard-app'}><template shadowrootmode="open" shadowrootserializable=""><main><button id="toggle">toggle</button> `, (this.model.row
+return [`<${this.$$__tag ?? 'null-guard-app'}><template shadowrootmode="open" shadowrootserializable=""><main><button id="toggle">toggle</button> <!--[-->`, (this.model.row
                     ? $__ssrTpl(`<p class="val">`, $__ssrText(this.model.row.id), `</p>`)
-                    : $__ssrTpl(`<p class="empty">empty</p>`)), `</main></template></${this.$$__tag ?? 'null-guard-app'}>`];
+                    : $__ssrTpl(`<p class="empty">empty</p>`)), `<!--]--></main></template></${this.$$__tag ?? 'null-guard-app'}>`];
 }
 
     model = $__state<{ row: Row | null }>({ row: { id: 'first' } });

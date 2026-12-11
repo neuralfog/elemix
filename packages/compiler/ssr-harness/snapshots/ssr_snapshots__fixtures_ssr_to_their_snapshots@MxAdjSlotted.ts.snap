@@ -1,0 +1,20 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjSlotted.ts
+---
+import { $__ssrHole, $__ssrChild, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import './MxAdjBox';
+import { adjacent } from './mxAdjacent';
+
+export class MxAdjSlotted extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adj-slotted'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return $__ssrChild('mx-adj-box', {}, [`${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]--><!--[-->`, ($__ssrWhen(adjacent.off, () => ($__ssrTpl(`<i>V</i>`)))), `<!--]-->`], ` data-t="${_h0[1]}"`);})(), `</template></${this.$$__tag ?? 'mx-adj-slotted'}>`];
+}
+
+    
+}
+$__defineComponent('mx-adj-slotted', MxAdjSlotted);
+MxAdjSlotted.prototype.$$__tag = 'mx-adj-slotted';

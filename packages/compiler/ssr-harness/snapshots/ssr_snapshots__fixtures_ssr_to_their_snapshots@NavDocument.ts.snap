@@ -13,9 +13,9 @@ type Data = { title?: string; page?: string };
 export class NavDocument extends Component<unknown, Data> {
     static $$__noShadow = true;
 $$__ssr(): unknown[] {
-return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $__ssrText(this.viewData?.title ?? 'Nav'), `</title><meta name="page"${$__ssrAttr('content', this.viewData?.page ?? '')}/><style id="nav-style">.nav{display:flex;gap:8px}</style><script id="head-once">window.__headRuns=(window.__headRuns||0)+1;</script> `, (this.viewData?.page === 'about'
+return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $__ssrText(this.viewData?.title ?? 'Nav'), `</title><meta name="page"${$__ssrAttr('content', this.viewData?.page ?? '')}/><style id="nav-style">.nav{display:flex;gap:8px}</style><script id="head-once">window.__headRuns=(window.__headRuns||0)+1;</script> <!--[-->`, (this.viewData?.page === 'about'
                         ? $__ssrTpl(`<meta name="about-only" content="yes"/><style id="about-style">.about{color:red}</style><script>window.__aboutScript=(window.__aboutScript||0)+1;</script>`)
-                        : ''), `</head><body><nav class="nav">`, $__ssrChild('nav-link', {}, `<a id="to-home" href="/nav-home-app">Home</a>`, ` route="/nav-home-app"`), $__ssrChild('nav-link', {}, `<a id="to-about" href="/nav-about-app">About</a>`, ` route="/nav-about-app"`), `<a id="hard-link" href="/nav-home-app">Hard</a>`, $__ssrChild('nav-link', {}, `<button id="disabled-btn" aria-disabled="true">Off</button>`, ` route="/nav-about-app"`), `</nav><slot></slot></body></html>`];
+                        : ''), `<!--]--></head><body><nav class="nav">`, $__ssrChild('nav-link', {}, `<a id="to-home" href="/nav-home-app">Home</a>`, ` route="/nav-home-app"`), $__ssrChild('nav-link', {}, `<a id="to-about" href="/nav-about-app">About</a>`, ` route="/nav-about-app"`), `<a id="hard-link" href="/nav-home-app">Hard</a>`, $__ssrChild('nav-link', {}, `<button id="disabled-btn" aria-disabled="true">Off</button>`, ` route="/nav-about-app"`), `</nav><slot></slot></body></html>`];
 }
 
     

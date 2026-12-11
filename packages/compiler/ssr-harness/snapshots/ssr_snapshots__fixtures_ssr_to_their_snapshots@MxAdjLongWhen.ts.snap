@@ -1,0 +1,19 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjLongWhen.ts
+---
+import { $__ssrHole, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+export class MxAdjLongWhen extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adj-long-when'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.long));const _h1 = $__ssrHole((adjacent.u));return [`<p data-t="${_h0[1]},${_h1[1]}">${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.off, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]-->${(_h1[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-long-when'}>`];
+}
+
+    
+}
+$__defineComponent('mx-adj-long-when', MxAdjLongWhen);
+MxAdjLongWhen.prototype.$$__tag = 'mx-adj-long-when';

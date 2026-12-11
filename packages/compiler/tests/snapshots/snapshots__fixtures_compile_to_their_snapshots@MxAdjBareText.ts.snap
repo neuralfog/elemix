@@ -1,0 +1,31 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/MxAdjBareText.ts
+---
+import { $__template, $__clone, $__child, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+const _t0 = $__template('<p><!----><!----></p>');
+const _t1 = $__template('W');
+
+export class MxAdjBareText extends Component {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!;
+$__child(_n1, () => (adjacent.on ? (() => {
+const _r3 = $__clone(_t1);
+return _r3;
+})() : ''));
+const _x4 = document.createTextNode('');
+_n2.replaceWith(_x4);
+$__effect(() => {
+$__setText(_x4, adjacent.t);
+});
+return _r0;
+}
+}
+$__defineComponent('mx-adj-bare-text', MxAdjBareText);
+MxAdjBareText.prototype.$$__tag = 'mx-adj-bare-text';

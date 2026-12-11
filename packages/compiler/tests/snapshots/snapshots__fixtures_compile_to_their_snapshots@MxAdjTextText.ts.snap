@@ -1,0 +1,31 @@
+---
+source: tests/snapshots.rs
+expression: compile(&source)
+input_file: fixtures/MxAdjTextText.ts
+---
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+const _t0 = $__template('<p><!----><!----></p>');
+
+export class MxAdjTextText extends Component {
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!;
+const _x3 = document.createTextNode('');
+_n1.replaceWith(_x3);
+const _x4 = document.createTextNode('');
+_n2.replaceWith(_x4);
+$__effect(() => {
+$__setText(_x3, adjacent.t);
+});
+$__effect(() => {
+$__setText(_x4, adjacent.u);
+});
+return _r0;
+}
+}
+$__defineComponent('mx-adj-text-text', MxAdjTextText);
+MxAdjTextText.prototype.$$__tag = 'mx-adj-text-text';

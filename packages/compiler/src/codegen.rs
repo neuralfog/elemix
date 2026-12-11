@@ -103,29 +103,6 @@ pub fn generate_hydrate(statics: &[String], holes: &[String], emitter: &dyn Emit
     }
 }
 
-fn region_meta(holes: &[StructHole]) -> Vec<(bool, usize, usize)> {
-    let mut groups: Vec<(NodePath, Vec<usize>)> = Vec::new();
-    for (i, h) in holes.iter().enumerate() {
-        match groups.iter_mut().find(|(p, _)| *p == h.parent) {
-            Some(g) => g.1.push(i),
-            None => groups.push((h.parent.clone(), vec![i])),
-        }
-    }
-    let mut meta = vec![(false, 0usize, 0usize); holes.len()];
-    for (_, idxs) in &groups {
-        let multi = idxs.len() >= 2;
-        for (ord, &i) in idxs.iter().enumerate() {
-            let lead = if ord == 0 {
-                holes[i].before
-            } else {
-                holes[i].before - holes[idxs[ord - 1]].before - 1
-            };
-            meta[i] = (multi, ord, lead);
-        }
-    }
-    meta
-}
-
 fn hydrate_bind(
     statics: &[String],
     holes: &[String],
@@ -171,8 +148,15 @@ fn hydrate_bind(
     let is_baked_text =
         |b: &crate::grammar::Binding| matches!(b.kind, BindingKind::Text) && b.baked;
 
+    let root_lens = if !el && text_groups.iter().any(|(p, _)| p.is_empty()) {
+        let var = ctx.var("d");
+        lines.push(emitter.root_lens(&var, root));
+        Some(var)
+    } else {
+        None
+    };
+
     let all_holes = structural_holes(statics, holes);
-    let region_meta = region_meta(&all_holes);
     let mut groups: Vec<(NodePath, Vec<usize>)> = Vec::new();
     for (i, sh) in all_holes.iter().enumerate() {
         match groups.iter_mut().find(|(p, _)| *p == sh.parent) {
@@ -190,11 +174,9 @@ fn hydrate_bind(
         for &i in &idxs {
             let sh = &all_holes[i];
             let var = ctx.var("b");
-            let (multi, ordinal, lead) = region_meta[i];
-            if multi {
-                lines.push(emitter.span(&var, &parent, lead, ordinal));
-            } else {
-                lines.push(emitter.bounds(&var, &parent, sh.before, sh.after));
+            match sh.fence {
+                Some(ordinal) => lines.push(emitter.fence(&var, &parent, ordinal)),
+                None => lines.push(emitter.bounds(&var, &parent, sh.before, sh.after)),
             }
             bounds.push(var);
         }
@@ -234,8 +216,14 @@ fn hydrate_bind(
 
     for (parent, idxs) in &text_groups {
         let el_var = grab(ctx, emitter, root, parent, &mut grabbed, &mut lines);
-        let lens = ctx.var("d");
-        lines.push(emitter.dyn_lens(&lens, &el_var));
+        let lens = match &root_lens {
+            Some(var) if parent.is_empty() => var.clone(),
+            _ => {
+                let var = ctx.var("d");
+                lines.push(emitter.dyn_lens(&var, &el_var));
+                var
+            }
+        };
         let mut runs: Vec<(usize, usize)> = Vec::new();
         let mut s = 0;
         while s < idxs.len() {

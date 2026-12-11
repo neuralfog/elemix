@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/ActionsApp.ts
 ---
-import { $__bounds, $__span, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__list, $__effect, $__setText, $__setAttr, $__setClass, $__model, $__child, $__defineComponent } from '@neuralfog/elemix/runtime';
 const _ft0 = $__template('<ul><!----></ul>');
 const _ft1 = $__templateEl('<li class="err"> </li>');
@@ -49,32 +49,32 @@ const _t7 = $__templateEl('<p class="echo-data"><!----> <!----></p>');
 export class ActionsApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!;
-const _b1 = $__span(_n0, 8, 0);
-const _b2 = $__span(_n0, 1, 1);
-const _b3 = $__span(_n0, 1, 2);
+const _b1 = $__fence(_n0, 0);
+const _b2 = $__fence(_n0, 1);
+const _b3 = $__fence(_n0, 2);
 const _a4 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _a5 = $__reanchor(_n0, _b2[0], _b2[1]);
 const _a6 = $__reanchor(_n0, _b3[0], _b3[1]);
 const _n7 = _n0.nextSibling!;
-const _b8 = $__span(_n7, 4, 0);
-const _b9 = $__span(_n7, 1, 1);
+const _b8 = $__fence(_n7, 0);
+const _b9 = $__fence(_n7, 1);
 const _a10 = $__reanchor(_n7, _b8[0], _b8[1]);
 const _a11 = $__reanchor(_n7, _b9[0], _b9[1]);
 const _n12 = _n7.nextSibling!;
-const _b13 = $__span(_n12, 3, 0);
-const _b14 = $__span(_n12, 1, 1);
+const _b13 = $__fence(_n12, 0);
+const _b14 = $__fence(_n12, 1);
 const _a15 = $__reanchor(_n12, _b13[0], _b13[1]);
 const _a16 = $__reanchor(_n12, _b14[0], _b14[1]);
 const _n17 = _n12.nextSibling!;
-const _b18 = $__bounds(_n17, 3, 0);
+const _b18 = $__fence(_n17, 0);
 const _a19 = $__reanchor(_n17, _b18[0], _b18[1]);
 const _n20 = _n17.nextSibling!;
-const _b21 = $__span(_n20, 8, 0);
-const _b22 = $__span(_n20, 1, 1);
+const _b21 = $__fence(_n20, 0);
+const _b22 = $__fence(_n20, 1);
 const _a23 = $__reanchor(_n20, _b21[0], _b21[1]);
 const _a24 = $__reanchor(_n20, _b22[0], _b22[1]);
 const _n25 = _n20.nextSibling!;
-const _b26 = $__bounds(_n25, 4, 0);
+const _b26 = $__fence(_n25, 0);
 const _a27 = $__reanchor(_n25, _b26[0], _b26[1]);
 const _n28 = _n0.firstChild!.nextSibling!.firstChild!.nextSibling!;
 const _n29 = _n0.firstChild!.nextSibling!.nextSibling!.firstChild!.nextSibling!;

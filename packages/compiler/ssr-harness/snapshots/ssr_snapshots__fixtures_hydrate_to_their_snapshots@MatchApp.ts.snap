@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MatchApp.ts
 ---
-import { $__bounds, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__bounds, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__sheet, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<div class="card failed">✕ <!----></div>');
 const _h1 = $__templateEl('<div class="card ready">✓ Deployed to <!----></div>');
@@ -82,7 +82,7 @@ const _t6 = $__templateEl('<span class="mode">compact</span>');
 
 export class MatchApp extends Component {
 $$__hydrate(root: Node): void {
-const _b0 = $__bounds(root, 4, 0);
+const _b0 = $__fence(root, 0);
 const _a1 = $__reanchor(root, _b0[0], _b0[1]);
 const _n2 = root.firstChild!.nextSibling!;
 const _b3 = $__bounds(_n2, 0, 0);

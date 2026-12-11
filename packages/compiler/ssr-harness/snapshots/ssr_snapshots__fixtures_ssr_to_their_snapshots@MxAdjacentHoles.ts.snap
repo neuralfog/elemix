@@ -1,0 +1,67 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjacentHoles.ts
+---
+import { $__ssrChild } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import './MxAdjTextWhen';
+import './MxAdjWhenText';
+import './MxAdjWhenWhen';
+import './MxAdjTextWhenText';
+import './MxAdjElseText';
+import './MxAdjBareText';
+import './MxAdjTextBare';
+import './MxAdjWhenRepeatText';
+import './MxAdjStaticWhenText';
+import './MxAdjMatchText';
+import './MxAdjTextText';
+import './MxAdjWhenRepeat';
+import './MxAdjRepeatText';
+import './MxAdjRootTextWhen';
+import './MxAdjRootMixed';
+import './MxAdjEmptyRuns';
+import './MxAdjEmptyWhen';
+import './MxAdjLongWhen';
+import './MxAdjSlotted';
+import { adjacent } from './mxAdjacent';
+
+
+export class MxAdjacentHoles extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adjacent-holes'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('mx-adj-text-when', {}, undefined, ` class="r1"`), $__ssrChild('mx-adj-when-text', {}, undefined, ` class="r2"`), $__ssrChild('mx-adj-when-when', {}, undefined, ` class="r3"`), $__ssrChild('mx-adj-text-when-text', {}, undefined, ` class="r4"`), $__ssrChild('mx-adj-else-text', {}, undefined, ` class="r5"`), $__ssrChild('mx-adj-bare-text', {}, undefined, ` class="r6"`), $__ssrChild('mx-adj-text-bare', {}, undefined, ` class="r7"`), $__ssrChild('mx-adj-when-repeat-text', {}, undefined, ` class="r8"`), $__ssrChild('mx-adj-static-when-text', {}, undefined, ` class="r9"`), $__ssrChild('mx-adj-match-text', {}, undefined, ` class="r10"`), $__ssrChild('mx-adj-text-text', {}, undefined, ` class="r11"`), $__ssrChild('mx-adj-when-repeat', {}, undefined, ` class="r12"`), $__ssrChild('mx-adj-repeat-text', {}, undefined, ` class="r13"`), $__ssrChild('mx-adj-root-text-when', {}, undefined, ` class="r14"`), $__ssrChild('mx-adj-root-mixed', {}, undefined, ` class="r15"`), $__ssrChild('mx-adj-empty-runs', {}, undefined, ` class="r16"`), $__ssrChild('mx-adj-empty-when', {}, undefined, ` class="r17"`), $__ssrChild('mx-adj-long-when', {}, undefined, ` class="r18"`), $__ssrChild('mx-adj-slotted', {}, undefined, ` class="r19"`), `<button id="toggle-on">on</button><button id="toggle-off">off</button><button id="set-t">t</button><button id="empty-t">empty</button><button id="add-item">add</button><button id="fill-e">e</button><button id="flip-mode">mode</button></template></${this.$$__tag ?? 'mx-adjacent-holes'}>`];
+}
+
+    toggleOn = (): void => {
+        adjacent.on = !adjacent.on;
+    };
+
+    toggleOff = (): void => {
+        adjacent.off = !adjacent.off;
+    };
+
+    setT = (): void => {
+        adjacent.t = adjacent.t === 'T' ? 'T2' : 'T';
+    };
+
+    emptyT = (): void => {
+        adjacent.t = '';
+    };
+
+    addItem = (): void => {
+        adjacent.items.push(String(adjacent.items.length + 1));
+    };
+
+    fillE = (): void => {
+        adjacent.e = adjacent.e === '' ? 'E' : '';
+    };
+
+    flipMode = (): void => {
+        adjacent.mode = adjacent.mode === 'a' ? 'b' : 'a';
+    };
+
+    
+}
+$__defineComponent('mx-adjacent-holes', MxAdjacentHoles);
+MxAdjacentHoles.prototype.$$__tag = 'mx-adjacent-holes';

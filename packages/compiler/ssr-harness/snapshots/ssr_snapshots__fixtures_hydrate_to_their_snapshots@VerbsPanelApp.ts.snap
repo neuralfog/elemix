@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/VerbsPanelApp.ts
 ---
-import { $__dynLens, $__splitRun, $__span, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__templateEl, $__cloneEl, $__child, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _ft0 = $__template('<pre class="cell"> </pre>');
 const _ft1 = $__template('<pre class="row"> </pre>');
@@ -17,11 +17,11 @@ const _t1 = $__templateEl('<p class="busy">busy</p>');
 export class VerbsPanelApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__span(_n0, 3, 0);
-const _b2 = $__span(_n0, 1, 1);
-const _b3 = $__span(_n0, 1, 2);
-const _b4 = $__span(_n0, 5, 3);
-const _b5 = $__span(_n0, 1, 4);
+const _b1 = $__fence(_n0, 0);
+const _b2 = $__fence(_n0, 1);
+const _b3 = $__fence(_n0, 2);
+const _b4 = $__fence(_n0, 3);
+const _b5 = $__fence(_n0, 4);
 const _a6 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _a7 = $__reanchor(_n0, _b2[0], _b2[1]);
 const _a8 = $__reanchor(_n0, _b3[0], _b3[1]);

@@ -134,6 +134,9 @@ public sealed class Fixtures {
     [Get("/mx-live-child-teardown")]
     public Reply MxLiveChildTeardown() => Reply.View("fixtures/MxLiveChildTeardown");
 
+    [Get("/mx-adjacent-holes")]
+    public Reply MxAdjacentHoles() => Reply.View("fixtures/MxAdjacentHoles");
+
     [Get("/mx-text-hole")]
     public Reply MxTextHole() => Reply.View("fixtures/MxTextHole");
 

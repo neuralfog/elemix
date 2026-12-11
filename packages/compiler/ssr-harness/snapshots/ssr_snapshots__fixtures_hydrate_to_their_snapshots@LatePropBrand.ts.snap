@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/LatePropBrand.ts
 ---
-import { $__bounds, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__setStyle, $__defineComponent } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<span class="ver">v<!----></span>');
 
@@ -21,7 +21,7 @@ const _t1 = $__templateEl('<span class="ver">v<!----></span>');
 export class LatePropBrand extends Component<Props> {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!;
-const _b1 = $__bounds(_n0, 2, 0);
+const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
 $__effect(() => {
 $__setStyle(_n0 as HTMLElement, (`--brand-logo: ${this.props.size ?? 38}px`));

@@ -14,7 +14,7 @@ type State = {
 
 export class RefConditionalApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'ref-conditional-app'}><template shadowrootmode="open" shadowrootserializable=""><button class="toggle">Toggle</button><button class="mark">Mark</button><button class="probe">Probe</button> `, (this.state.show ? $__ssrTpl(`<input class="cond" type="text"/>`) : ''), ` <div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-conditional-app'}>`];
+return [`<${this.$$__tag ?? 'ref-conditional-app'}><template shadowrootmode="open" shadowrootserializable=""><button class="toggle">Toggle</button><button class="mark">Mark</button><button class="probe">Probe</button> <!--[-->`, (this.state.show ? $__ssrTpl(`<input class="cond" type="text"/>`) : ''), `<!--]--> <div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-conditional-app'}>`];
 }
 
     field = ref<HTMLInputElement>();

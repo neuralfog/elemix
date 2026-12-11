@@ -73,9 +73,10 @@ pub fn add_hydrate_runtime_import(code: &str) -> String {
         code,
         &[
             "$__dynLens",
+            "$__rootLens",
             "$__splitRun",
             "$__bounds",
-            "$__span",
+            "$__fence",
             "$__reanchor",
             "$__seat",
             "$__resume",

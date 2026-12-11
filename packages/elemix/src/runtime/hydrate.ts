@@ -44,6 +44,15 @@ export const $__dynLens = (el: Element): number[] => {
     return data.split(',').map(Number);
 };
 
+export const $__rootLens = (root: Node): number[] => {
+    const first = root.firstChild;
+    if (first === null || first.nodeType !== 8) return [];
+    const data = (first as Comment).data;
+    if (!data.startsWith('t:')) return [];
+    root.removeChild(first);
+    return data.slice(2).split(',').map(Number);
+};
+
 export const $__splitRun = (
     node: Text,
     statics: number[],
@@ -51,9 +60,9 @@ export const $__splitRun = (
 ): Text[] => {
     const out: Text[] = [];
     let n: Node | null = node;
-    if (n.nodeType !== 3 && dyns[0] !== -1) {
+    if (n.nodeType === 8 && (n as Comment).data === '' && dyns[0] !== -1) {
         const text = document.createTextNode('');
-        n.parentNode?.insertBefore(text, n);
+        n.parentNode?.replaceChild(text, n);
         n = text;
     }
     for (let i = 0; i < dyns.length; i++) {
@@ -124,49 +133,35 @@ export const $__fresh = <T>(fn: () => T): T => {
     }
 };
 
+const isMark = (node: Node, mark: string): boolean =>
+    node.nodeType === 8 && (node as Comment).data === mark;
+
 export const $__bounds = (
     parent: Node,
     before: number,
     after: number,
-): [Node | null, number] => {
-    if (parent.childNodes.length - before - after < 0 && before > 0) {
-        const merged = parent.childNodes[before - 1];
-        if (merged?.nodeType === 3 && (merged as Text).length > 1) {
-            (merged as Text).splitText(Math.ceil((merged as Text).length / 2));
-        }
-    }
-    return [
-        parent.childNodes[before] ?? null,
-        Math.max(0, parent.childNodes.length - before - after),
-    ];
-};
+): [Node | null, number] => [
+    parent.childNodes[before] ?? null,
+    Math.max(0, parent.childNodes.length - before - after),
+];
 
-export const $__span = (
+export const $__fence = (
     parent: Node,
-    lead: number,
     ordinal: number,
 ): [Node | null, number] => {
-    let marker: Node | null = null;
-    let prev: Node | null = null;
     let seen = -1;
-    for (let n = parent.firstChild; n; n = n.nextSibling) {
-        if (n.nodeType === 8 && (n as Comment).data === '$') {
-            seen++;
-            if (seen === ordinal - 1) prev = n;
-            if (seen === ordinal) {
-                marker = n;
-                break;
-            }
-        }
+    let open: Node | null = parent.firstChild;
+    while (open !== null) {
+        if (isMark(open, '[') && ++seen === ordinal) break;
+        open = open.nextSibling;
     }
-    let start: Node | null = prev ? prev.nextSibling : parent.firstChild;
-    for (let i = 0; i < lead && start; i++) start = start.nextSibling;
+    if (open === null) return [null, 0];
     let count = 0;
-    for (let n = start; n; n = n.nextSibling) {
+    for (let n: Node | null = open; n !== null; n = n.nextSibling) {
         count++;
-        if (n === marker) break;
+        if (isMark(n, ']')) break;
     }
-    return [start, count];
+    return [open, count];
 };
 
 export const $__reanchor = (
@@ -196,8 +191,8 @@ export const $__seat = (
     let n = anchor.nextSibling;
     while (count-- > 0 && n) {
         const next = n.nextSibling;
-        const marker = n.nodeType === 8 && (n as Comment).data === '$';
-        if (!marker && server === null) server = n;
+        const fence = isMark(n, '[') || isMark(n, ']');
+        if (!fence && server === null) server = n;
         parent.removeChild(n);
         n = next;
     }

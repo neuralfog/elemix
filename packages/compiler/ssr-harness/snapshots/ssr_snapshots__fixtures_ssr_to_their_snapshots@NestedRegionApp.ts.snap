@@ -11,10 +11,10 @@ import './SlotHoleBadge';
 
 export class NestedRegionApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'nested-region-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap"><b class="lead">`, $__ssrText(this.count), `</b> `, ($__ssrWhen(this.show, () => ($__ssrTpl(`<p class="plain">plain</p>`)))), `<!--$--> `, ($__ssrWhen(
+return [`<${this.$$__tag ?? 'nested-region-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap"><b class="lead">`, $__ssrText(this.count), `</b> <!--[-->`, ($__ssrWhen(this.show, () => ($__ssrTpl(`<p class="plain">plain</p>`)))), `<!--]--> <!--[-->`, ($__ssrWhen(
                 this.show,
                 () => ($__ssrTpl($__ssrChild('slot-hole-badge', {label: (`seat ${this.count}`)}, undefined, ` class="seated"`))),
-            )), `<!--$--> <ul class="list">`, ($__ssrRepeat(
+            )), `<!--]--> <ul class="list">`, ($__ssrRepeat(
                     this.items,
                     (item) => $__ssrTpl(`<li>`, $__ssrText(item), `</li>`),
                     (item) => item,

@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MxNestedConditional.ts
 ---
-import { $__bounds, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<section class="outer-on"><span class="outer-label">outer</span> <!----></section>');
 const _h1 = $__templateEl('<span class="inner-on">inner-on</span>');
@@ -23,7 +23,7 @@ const _t4 = $__templateEl('<p class="outer-off">outer-off</p>');
 export class MxNestedConditional extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__bounds(_n0, 3, 0);
+const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _n3 = _n0.firstChild!;
 const _n4 = _n3.nextSibling!;

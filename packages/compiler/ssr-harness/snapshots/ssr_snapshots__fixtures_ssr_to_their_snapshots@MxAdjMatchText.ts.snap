@@ -1,0 +1,22 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjMatchText.ts
+---
+import { $__ssrHole, $__ssrTpl, $__ssrMatch } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+export class MxAdjMatchText extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adj-match-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}"><!--[-->`, ($__ssrMatch(adjacent.mode, {
+                a: () => ($__ssrTpl(`<b>MA</b>`)),
+                b: () => ($__ssrTpl(`MB`)),
+            })), `<!--]-->${(_h0[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-match-text'}>`];
+}
+
+    
+}
+$__defineComponent('mx-adj-match-text', MxAdjMatchText);
+MxAdjMatchText.prototype.$$__tag = 'mx-adj-match-text';

@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/NestedRegionApp.ts
 ---
-import { $__bounds, $__span, $__reanchor, $__seat, $__resume, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__bounds, $__fence, $__reanchor, $__seat, $__resume, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__list, $__effect, $__setText, $__setAttr, $__setProp, $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<slot-hole-badge class="seated"></slot-hole-badge>');
 const _h1 = $__templateEl('<p class="plain">plain</p>');
@@ -21,8 +21,8 @@ const _t3 = $__templateEl('<li> </li>');
 export class NestedRegionApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__span(_n0, 2, 0);
-const _b2 = $__span(_n0, 1, 1);
+const _b1 = $__fence(_n0, 0);
+const _b2 = $__fence(_n0, 1);
 const _a3 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _s4 = $__seat(_n0, _b2[0], _b2[1]);
 const _n5 = _n0.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;

@@ -69,9 +69,9 @@ const css = `
 
 export class FormApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'form-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><form><label>Name <input name="name" type="text" value="Ada"/></label><label>Rating `, $__ssrChild('rating-input', {}, undefined, ` name="rating"`), `</label>`, $__ssrChild('submit-button', {}, `Submit`), `</form> `, (this.state.result
+return [`<${this.$$__tag ?? 'form-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><form><label>Name <input name="name" type="text" value="Ada"/></label><label>Rating `, $__ssrChild('rating-input', {}, undefined, ` name="rating"`), `</label>`, $__ssrChild('submit-button', {}, `Submit`), `</form> <!--[-->`, (this.state.result
                 ? $__ssrTpl(`<pre class="out">`, $__ssrText(this.state.result), `</pre>`)
-                : ''), `</template></${this.$$__tag ?? 'form-app'}>`];
+                : ''), `<!--]--></template></${this.$$__tag ?? 'form-app'}>`];
 }
 
 

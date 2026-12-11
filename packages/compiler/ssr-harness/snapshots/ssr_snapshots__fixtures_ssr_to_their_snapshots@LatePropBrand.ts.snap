@@ -15,10 +15,10 @@ type Props = {
 
 export class LatePropBrand extends Component<Props> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'late-prop-brand'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('nav-link', {}, [`<a class="brand" href="/" aria-label="home"${$__ssrStyle(`--brand-logo: ${this.props.size ?? 38}px`)}><span class="word">elemix</span> `, ($__ssrWhen(
+return [`<${this.$$__tag ?? 'late-prop-brand'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('nav-link', {}, [`<a class="brand" href="/" aria-label="home"${$__ssrStyle(`--brand-logo: ${this.props.size ?? 38}px`)}><span class="word">elemix</span> <!--[-->`, ($__ssrWhen(
                     this.props.version,
                     () => ($__ssrTpl(`<span class="ver">v`, $__ssrText(this.props.version), `</span>`)),
-                )), `</a>`], ` route="/"`), `</template></${this.$$__tag ?? 'late-prop-brand'}>`];
+                )), `<!--]--></a>`], ` route="/"`), `</template></${this.$$__tag ?? 'late-prop-brand'}>`];
 }
 
     

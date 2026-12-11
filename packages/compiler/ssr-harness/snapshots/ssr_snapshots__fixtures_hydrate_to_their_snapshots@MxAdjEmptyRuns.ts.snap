@@ -1,0 +1,47 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/MxAdjEmptyRuns.ts
+---
+import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+const _t0 = $__template('<p><!----><b>x</b><!----></p>');
+
+export class MxAdjEmptyRuns extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _d1 = $__dynLens(_n0);
+const _c2 = _n0.firstChild;
+const _c3 = _n0.firstChild!.nextSibling!.nextSibling;
+const _v4 = $__splitRun(_c2 as Text, [0], _d1.slice(0, 1));
+const _v5 = $__splitRun(_c3 as Text, [0], _d1.slice(1, 2));
+$__effect(() => {
+$__setText(_v4[0], adjacent.e);
+});
+$__effect(() => {
+$__setText(_v5[0], adjacent.t);
+});
+}
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!.nextSibling!;
+const _x3 = document.createTextNode('');
+_n1.replaceWith(_x3);
+const _x4 = document.createTextNode('');
+_n2.replaceWith(_x4);
+$__effect(() => {
+$__setText(_x3, adjacent.e);
+});
+$__effect(() => {
+$__setText(_x4, adjacent.t);
+});
+return _r0;
+}
+}
+$__defineComponent('mx-adj-empty-runs', MxAdjEmptyRuns);
+MxAdjEmptyRuns.prototype.$$__tag = 'mx-adj-empty-runs';

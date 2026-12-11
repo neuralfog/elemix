@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/RefConditionalApp.ts
 ---
-import { $__bounds, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<input class="cond" type="text"/>');
 
@@ -19,7 +19,7 @@ const _t1 = $__templateEl('<input class="cond" type="text"/>');
 
 export class RefConditionalApp extends Component {
 $$__hydrate(root: Node): void {
-const _b0 = $__bounds(root, 4, 2);
+const _b0 = $__fence(root, 0);
 const _a1 = $__reanchor(root, _b0[0], _b0[1]);
 const _n2 = root.firstChild!;
 const _n3 = _n2.nextSibling!;

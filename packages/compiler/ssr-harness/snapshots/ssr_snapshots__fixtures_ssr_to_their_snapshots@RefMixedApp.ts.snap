@@ -16,7 +16,7 @@ type State = {
 
 export class RefMixedApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'ref-mixed-app'}><template shadowrootmode="open" shadowrootserializable=""><button class="first"${$__ssrAttr('data-tone', this.state.tone)}>First</button> `, (this.state.open ? $__ssrTpl(`<p class="panel">Open</p>`) : ''), ` <button class="last"${$__ssrAttr('data-tone', this.state.tone)}>Last</button><svg width="10" height="10"><circle cx="5" cy="5" r="4"></circle></svg><button class="probe">Probe</button><div class="clicks">`, $__ssrText(this.state.clicks), `</div><div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-mixed-app'}>`];
+return [`<${this.$$__tag ?? 'ref-mixed-app'}><template shadowrootmode="open" shadowrootserializable=""><button class="first"${$__ssrAttr('data-tone', this.state.tone)}>First</button> <!--[-->`, (this.state.open ? $__ssrTpl(`<p class="panel">Open</p>`) : ''), `<!--]--> <button class="last"${$__ssrAttr('data-tone', this.state.tone)}>Last</button><svg width="10" height="10"><circle cx="5" cy="5" r="4"></circle></svg><button class="probe">Probe</button><div class="clicks">`, $__ssrText(this.state.clicks), `</div><div class="out">`, $__ssrText(this.state.probe), `</div></template></${this.$$__tag ?? 'ref-mixed-app'}>`];
 }
 
     first = ref<HTMLButtonElement>();

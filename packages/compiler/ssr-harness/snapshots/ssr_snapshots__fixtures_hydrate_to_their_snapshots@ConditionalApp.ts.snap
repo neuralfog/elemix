@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/ConditionalApp.ts
 ---
-import { $__span, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__sheet, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<div class="card welcome"><strong>Welcome back! 🎉</strong><span>You are signed in.</span></div>');
 const _h1 = $__templateEl('<div class="card guest"><strong>You are signed out</strong><span>Sign in to see your dashboard.</span></div>');
@@ -88,8 +88,8 @@ const _t3 = $__templateEl('<div class="tip">💡 Toggle the buttons to watch eac
 export class ConditionalApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__span(_n0, 0, 0);
-const _b2 = $__span(_n0, 1, 1);
+const _b1 = $__fence(_n0, 0);
+const _b2 = $__fence(_n0, 1);
 const _a3 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _a4 = $__reanchor(_n0, _b2[0], _b2[1]);
 const _n5 = _n0.nextSibling!.firstChild!;
