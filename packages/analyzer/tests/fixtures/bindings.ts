@@ -9,6 +9,8 @@ export class BindCard extends Component {
     onKey = (e: KeyboardEvent): void => {
         void e;
     };
+    maybeClick?: (e: MouseEvent) => void;
+    maybeKey?: (e: KeyboardEvent) => void;
     box: { value: Element | null } = { value: null };
     field = { value: '' };
 
@@ -17,6 +19,8 @@ export class BindCard extends Component {
         <div @click=${42}>bad</div>
         <input @keydown=${this.onKey} />
         <div @click=${this.onKey}>wrong event type</div>
+        <div @click=${this.maybeClick}>optional</div>
+        <div @dblclick=${this.maybeKey}>optional wrong event type</div>
         <div :ref=${this.box}></div>
         <div :ref=${42}></div>
         <input ~model=${this.field} />

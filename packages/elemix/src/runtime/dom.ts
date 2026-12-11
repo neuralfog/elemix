@@ -165,19 +165,22 @@ export const $__onmodel = (
 export const $__event = (
     el: Element,
     name: string,
-    handler: EventListener,
+    handler: EventListener | undefined,
 ): void => {
     const key = `on${name}`;
     if (key in el) {
-        (el as unknown as Record<string, EventListener>)[key] = handler;
+        (el as unknown as Record<string, EventListener | null>)[key] =
+            handler ?? null;
         return;
     }
-    const store = el as unknown as Record<string, EventListener | undefined>;
+    const store = el as unknown as Record<string, unknown>;
     const slot = `__ev_${name}`;
-    if (store[slot] === undefined) {
-        el.addEventListener(name, (e) => store[slot]?.(e));
-    }
     store[slot] = handler;
+    if (handler === undefined || store[`${slot}_on`] === true) return;
+    store[`${slot}_on`] = true;
+    el.addEventListener(name, (e) =>
+        (store[slot] as EventListener | undefined)?.(e),
+    );
 };
 
 const $__delegatedTypes = new Set<string>();
@@ -208,9 +211,10 @@ const $__delegatedDispatch = (type: string): EventListener => {
 export const $__delegate = (
     el: Element,
     type: string,
-    handler: EventListener,
+    handler: EventListener | undefined,
 ): void => {
-    (el as unknown as Record<string, EventListener>)[`$$${type}`] = handler;
+    (el as unknown as Record<string, EventListener | undefined>)[`$$${type}`] =
+        handler;
     if (!$__delegatedTypes.has(type)) {
         $__delegatedTypes.add(type);
         document.addEventListener(type, $__delegatedDispatch(type));

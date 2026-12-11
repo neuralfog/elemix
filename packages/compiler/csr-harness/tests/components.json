@@ -308,6 +308,10 @@
         "fixture": "MxSsrStyles"
     },
     {
+        "tag": "mx-optional-handler",
+        "fixture": "MxOptionalHandler"
+    },
+    {
         "tag": "mx-text-hole",
         "fixture": "MxTextHole"
     },

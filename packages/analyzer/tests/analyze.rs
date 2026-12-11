@@ -38,8 +38,8 @@ fn flags_exactly_the_bad_prop_holes() {
 
     assert_eq!(
         items.len(),
-        23,
-        "expected exactly 23 findings, got: {stdout}"
+        24,
+        "expected exactly 24 findings, got: {stdout}"
     );
 
     let messages: Vec<&str> = items
@@ -81,6 +81,18 @@ fn flags_exactly_the_bad_prop_holes() {
             .iter()
             .any(|m| m.contains("@click on <div>") && m.contains("KeyboardEvent")),
         "missing the @event wrong-event-type mismatch: {messages:?}"
+    );
+    assert!(
+        messages
+            .iter()
+            .any(|m| m.contains("@dblclick on <div>") && m.contains("KeyboardEvent")),
+        "missing the optional @event wrong-event-type mismatch: {messages:?}"
+    );
+    assert!(
+        !messages
+            .iter()
+            .any(|m| m.contains("@click on <div>") && m.contains("undefined")),
+        "an optional @event handler must be accepted: {messages:?}"
     );
     assert!(
         messages
