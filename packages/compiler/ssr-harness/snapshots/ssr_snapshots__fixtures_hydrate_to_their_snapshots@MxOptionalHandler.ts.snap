@@ -1,0 +1,93 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/MxOptionalHandler.ts
+---
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__event, $__effect, $__setText, $__setProp, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+type Props = {
+    onPick?: (event: MouseEvent) => void;
+    onPing?: (event: Event) => void;
+};
+
+const _t0 = $__template('<button class="pick">pick</button><p class="ping">ping</p>');
+const _t1 = $__template('<mx-optional-button class="with"></mx-optional-button><mx-optional-button class="without"></mx-optional-button><p class="count"><!----> <!----></p>');
+
+export class MxOptionalButton extends Component<Props> {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _n1 = _n0.nextSibling!;
+(_n0 as HTMLElement).onclick = (this.props.onPick);
+$__event(_n1, 'ping', this.props.onPing);
+}
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!;
+const _n2 = _n1.nextSibling!;
+(_n1 as HTMLElement).onclick = (this.props.onPick);
+$__event(_n2, 'ping', this.props.onPing);
+return _r0;
+}
+}
+$__defineComponent('mx-optional-button', MxOptionalButton);
+MxOptionalButton.prototype.$$__tag = 'mx-optional-button';
+
+export class MxOptionalHandler extends Component {
+$$__hydrate(root: Node): void {
+const _n2 = root.firstChild!.nextSibling!.nextSibling!;
+const _d3 = $__lens(_n2);
+const _n4 = root.firstChild!;
+const _v5 = $__splitRun(_n2.firstChild as Text, [0, 1], _d3);
+$__effect(() => {
+$__setProp(_n4, 'onPick', this.pick);
+});
+$__effect(() => {
+$__setProp(_n4, 'onPing', this.ping);
+});
+$__effect(() => {
+$__setText(_v5[0], this.state.picks);
+});
+$__effect(() => {
+$__setText(_v5[1], this.state.pings);
+});
+}
+
+    state = $__state({ picks: 0, pings: 0 });
+
+    pick = (): void => {
+        this.state.picks++;
+    };
+
+    ping = (): void => {
+        this.state.pings++;
+    };
+
+    $$__view(): DocumentFragment {
+const _r3 = $__clone(_t1);
+const _n4 = _r3.firstChild!;
+const _n5 = _n4.nextSibling!.nextSibling!.firstChild!;
+const _n6 = _n5.nextSibling!.nextSibling!;
+const _x7 = document.createTextNode('');
+_n5.replaceWith(_x7);
+const _x8 = document.createTextNode('');
+_n6.replaceWith(_x8);
+$__effect(() => {
+$__setProp(_n4, 'onPick', this.pick);
+});
+$__effect(() => {
+$__setProp(_n4, 'onPing', this.ping);
+});
+$__effect(() => {
+$__setText(_x7, this.state.picks);
+});
+$__effect(() => {
+$__setText(_x8, this.state.pings);
+});
+return _r3;
+}
+}
+$__defineComponent('mx-optional-handler', MxOptionalHandler);
+MxOptionalHandler.prototype.$$__tag = 'mx-optional-handler';

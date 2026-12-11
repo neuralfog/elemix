@@ -149,6 +149,9 @@ public sealed class Fixtures {
     [Get("/mx-ssr-styles")]
     public Reply MxSsrStyles() => Reply.View("fixtures/MxSsrStyles");
 
+    [Get("/mx-optional-handler")]
+    public Reply MxOptionalHandler() => Reply.View("fixtures/MxOptionalHandler");
+
     [Get("/mx-text-hole")]
     public Reply MxTextHole() => Reply.View("fixtures/MxTextHole");
 

@@ -179,7 +179,7 @@ pub fn build_overlay(
 
     let helper = "declare function __ck<C extends { props: Record<string, unknown> }, K extends keyof C['props']>(v: C['props'][K]): void;\n\
                   declare function __props<C extends { props: Record<string, unknown> }>(p: C['props']): void;\n\
-                  declare function __event<K extends string>(name: K, h: (ev: K extends keyof HTMLElementEventMap ? HTMLElementEventMap[K] : Event) => void): void;\n\
+                  declare function __event<K extends string>(name: K, h: ((ev: K extends keyof HTMLElementEventMap ? HTMLElementEventMap[K] : Event) => void) | undefined): void;\n\
                   declare function __ref(r: { value: unknown }): void;\n\
                   declare function __model(m: { value: string }): void;\n\
                   declare function __onmodel(t: (value: string) => string): void;\n";
