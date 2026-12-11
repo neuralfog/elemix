@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/NavDocument.ts
 ---
-import { $__bounds, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__child, $__effect, $__setText, $__setAttr, $__defineComponent } from '@neuralfog/elemix/runtime';
 const _h0 = $__template('<meta name="about-only" content="yes"/><style id="about-style">.about{color:red}</style><script>window.__aboutScript=(window.__aboutScript||0)+1;</script>');
 
@@ -19,7 +19,7 @@ export class NavDocument extends Component<unknown, Data> {
     static $$__noShadow = true;
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!;
-const _b1 = $__bounds(_n0, 6, 0);
+const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _n3 = _n0.firstChild!.nextSibling!;
 const _n4 = $__text(_n3);

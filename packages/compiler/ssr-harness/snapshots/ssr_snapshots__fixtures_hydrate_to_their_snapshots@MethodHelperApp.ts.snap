@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MethodHelperApp.ts
 ---
-import { $__bounds, $__span, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<span class="chip"> </span>');
 const _h1 = $__templateEl('<div class="open"><!----><span class="count"> </span></div>');
@@ -21,11 +21,11 @@ const _t3 = $__templateEl('<div class="closed">closed</div>');
 export class MethodHelperApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__bounds(_n0, 2, 3);
+const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _n3 = _n0.firstChild!;
-const _b4 = $__span(_n3, 0, 0);
-const _b5 = $__span(_n3, 0, 1);
+const _b4 = $__fence(_n3, 0);
+const _b5 = $__fence(_n3, 1);
 const _a6 = $__reanchor(_n3, _b4[0], _b4[1]);
 const _a7 = $__reanchor(_n3, _b5[0], _b5[1]);
 const _n8 = _n3.nextSibling!.nextSibling!.nextSibling!.nextSibling!;

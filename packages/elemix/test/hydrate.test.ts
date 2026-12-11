@@ -9,7 +9,10 @@ import {
 import {
     $__bounds,
     $__dynLens,
+    $__fence,
     $__reanchor,
+    $__rootLens,
+    $__seat,
     $__splitRun,
 } from '../src/runtime/hydrate';
 import { $__effect } from '../src/runtime/reactive';
@@ -80,29 +83,77 @@ describe('hydration', () => {
     });
 });
 
-describe('$__bounds with an empty region between text', () => {
-    test('splits the merged text so the nodes after the region stay where hydration expects them', () => {
+describe('$__bounds', () => {
+    test('takes the nodes between the counted nodes before and after', () => {
         const host = document.createElement('div');
-        host.innerHTML = '<b>first</b>  <i>last</i><u>end</u>';
-        expect(host.childNodes.length).toBe(4);
-
-        const [first, count] = $__bounds(host, 2, 3);
-        expect(count).toBe(0);
-        expect(host.childNodes.length).toBe(5);
-        expect(host.textContent).toBe('first  lastend');
-
-        const anchor = $__reanchor(host, first, count);
-        expect(anchor.previousSibling?.nodeType).toBe(3);
-        expect(anchor.nextSibling?.nodeType).toBe(3);
-        expect(anchor.nextSibling?.nextSibling).toBe(host.querySelector('i'));
+        host.innerHTML = '<b>first</b><p>open</p><i>last</i>';
+        const [first, count] = $__bounds(host, 1, 1);
+        expect(first).toBe(host.querySelector('p'));
+        expect(count).toBe(1);
     });
 
-    test('leaves a region that already has the expected nodes alone', () => {
+    test('an empty region takes no nodes', () => {
         const host = document.createElement('div');
-        host.innerHTML = '<b>first</b> <p>open</p> <i>last</i>';
-        const [first, count] = $__bounds(host, 2, 2);
-        expect(count).toBe(1);
-        expect(first).toBe(host.querySelector('p'));
+        host.innerHTML = '<b>first</b><i>last</i>';
+        const [first, count] = $__bounds(host, 1, 1);
+        expect(first).toBe(host.querySelector('i'));
+        expect(count).toBe(0);
+    });
+});
+
+describe('$__fence', () => {
+    test('finds each fenced region by its position, next to text', () => {
+        const host = document.createElement('div');
+        host.innerHTML =
+            'T<!--[--><b>W</b><!--]--><!--[-->V<!--]-->U<!--[--><!--]-->';
+        const regions = [0, 1, 2].map((ordinal) => $__fence(host, ordinal));
+        const anchors = regions.map(([first, count]) =>
+            $__reanchor(host, first, count),
+        );
+
         expect(host.childNodes.length).toBe(5);
+        expect(host.childNodes[0]?.textContent).toBe('T');
+        expect(host.childNodes[1]).toBe(anchors[0]);
+        expect(host.childNodes[2]).toBe(anchors[1]);
+        expect(host.childNodes[3]?.textContent).toBe('U');
+        expect(host.childNodes[4]).toBe(anchors[2]);
+    });
+
+    test('a seated region skips the fences to find the server node', () => {
+        const host = document.createElement('div');
+        host.innerHTML = 'T<!--[--><b>W</b><!--]-->';
+        const [first, count] = $__fence(host, 0);
+        const [anchor, server] = $__seat(host, first, count);
+        expect((server as Element).tagName).toBe('B');
+        expect(host.lastChild).toBe(anchor);
+    });
+});
+
+describe('$__rootLens', () => {
+    test('reads and removes the leading lengths comment', () => {
+        const host = document.createElement('div');
+        host.innerHTML = '<!--t:1,3-->Tabc';
+        expect($__rootLens(host)).toEqual([1, 3]);
+        expect(host.childNodes.length).toBe(1);
+    });
+
+    test('leaves other content alone', () => {
+        const host = document.createElement('div');
+        host.innerHTML = '<!--x-->T';
+        expect($__rootLens(host)).toEqual([]);
+        expect(host.childNodes.length).toBe(2);
+    });
+});
+
+describe('$__splitRun with an empty run', () => {
+    test('turns the placeholder into the text node the holes write to', () => {
+        const host = document.createElement('div');
+        host.innerHTML = '<!----><b>x</b>T';
+        const [value] = $__splitRun(host.firstChild as Text, [0], [0]);
+        expect(value?.nodeType).toBe(3);
+        expect(host.firstChild).toBe(value);
+        expect([...host.childNodes].some((n) => n.nodeType === 8)).toBe(false);
+        $__setText(value as Text, 'E');
+        expect(host.textContent).toBe('ExT');
     });
 });

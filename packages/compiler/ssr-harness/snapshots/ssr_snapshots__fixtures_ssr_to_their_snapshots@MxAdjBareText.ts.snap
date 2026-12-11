@@ -1,0 +1,19 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjBareText.ts
+---
+import { $__ssrHole, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+export class MxAdjBareText extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adj-bare-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}"><!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`W`)))), `<!--]-->${(_h0[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-bare-text'}>`];
+}
+
+    
+}
+$__defineComponent('mx-adj-bare-text', MxAdjBareText);
+MxAdjBareText.prototype.$$__tag = 'mx-adj-bare-text';

@@ -1,0 +1,19 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjRootMixed.ts
+---
+import { $__ssrHole, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+export class MxAdjRootMixed extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adj-root-mixed'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));const _h1 = $__ssrHole((adjacent.u));return [`<!--t:${_h0[1]},${_h1[1]}-->${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`W`)))), `<!--]--> <i>x</i> ${_h1[0]}`];})(), `</template></${this.$$__tag ?? 'mx-adj-root-mixed'}>`];
+}
+
+    
+}
+$__defineComponent('mx-adj-root-mixed', MxAdjRootMixed);
+MxAdjRootMixed.prototype.$$__tag = 'mx-adj-root-mixed';

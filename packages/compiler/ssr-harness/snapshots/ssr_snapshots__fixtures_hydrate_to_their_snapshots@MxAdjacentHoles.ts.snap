@@ -1,0 +1,98 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/MxAdjacentHoles.ts
+---
+import { $__template, $__clone, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+import './MxAdjTextWhen';
+import './MxAdjWhenText';
+import './MxAdjWhenWhen';
+import './MxAdjTextWhenText';
+import './MxAdjElseText';
+import './MxAdjBareText';
+import './MxAdjTextBare';
+import './MxAdjWhenRepeatText';
+import './MxAdjStaticWhenText';
+import './MxAdjMatchText';
+import './MxAdjTextText';
+import './MxAdjWhenRepeat';
+import './MxAdjRepeatText';
+import './MxAdjRootTextWhen';
+import './MxAdjRootMixed';
+import './MxAdjEmptyRuns';
+import './MxAdjEmptyWhen';
+import './MxAdjLongWhen';
+import './MxAdjSlotted';
+import { adjacent } from './mxAdjacent';
+
+
+const _t0 = $__template('<mx-adj-text-when class="r1"></mx-adj-text-when><mx-adj-when-text class="r2"></mx-adj-when-text><mx-adj-when-when class="r3"></mx-adj-when-when><mx-adj-text-when-text class="r4"></mx-adj-text-when-text><mx-adj-else-text class="r5"></mx-adj-else-text><mx-adj-bare-text class="r6"></mx-adj-bare-text><mx-adj-text-bare class="r7"></mx-adj-text-bare><mx-adj-when-repeat-text class="r8"></mx-adj-when-repeat-text><mx-adj-static-when-text class="r9"></mx-adj-static-when-text><mx-adj-match-text class="r10"></mx-adj-match-text><mx-adj-text-text class="r11"></mx-adj-text-text><mx-adj-when-repeat class="r12"></mx-adj-when-repeat><mx-adj-repeat-text class="r13"></mx-adj-repeat-text><mx-adj-root-text-when class="r14"></mx-adj-root-text-when><mx-adj-root-mixed class="r15"></mx-adj-root-mixed><mx-adj-empty-runs class="r16"></mx-adj-empty-runs><mx-adj-empty-when class="r17"></mx-adj-empty-when><mx-adj-long-when class="r18"></mx-adj-long-when><mx-adj-slotted class="r19"></mx-adj-slotted><button id="toggle-on">on</button><button id="toggle-off">off</button><button id="set-t">t</button><button id="empty-t">empty</button><button id="add-item">add</button><button id="fill-e">e</button><button id="flip-mode">mode</button>');
+
+export class MxAdjacentHoles extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _n1 = _n0.nextSibling!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!;
+const _n6 = _n5.nextSibling!;
+(_n0 as HTMLElement).onclick = (this.toggleOn);
+(_n1 as HTMLElement).onclick = (this.toggleOff);
+(_n2 as HTMLElement).onclick = (this.setT);
+(_n3 as HTMLElement).onclick = (this.emptyT);
+(_n4 as HTMLElement).onclick = (this.addItem);
+(_n5 as HTMLElement).onclick = (this.fillE);
+(_n6 as HTMLElement).onclick = (this.flipMode);
+}
+
+    toggleOn = (): void => {
+        adjacent.on = !adjacent.on;
+    };
+
+    toggleOff = (): void => {
+        adjacent.off = !adjacent.off;
+    };
+
+    setT = (): void => {
+        adjacent.t = adjacent.t === 'T' ? 'T2' : 'T';
+    };
+
+    emptyT = (): void => {
+        adjacent.t = '';
+    };
+
+    addItem = (): void => {
+        adjacent.items.push(String(adjacent.items.length + 1));
+    };
+
+    fillE = (): void => {
+        adjacent.e = adjacent.e === '' ? 'E' : '';
+    };
+
+    flipMode = (): void => {
+        adjacent.mode = adjacent.mode === 'a' ? 'b' : 'a';
+    };
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _n2 = _n1.nextSibling!;
+const _n3 = _n2.nextSibling!;
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!;
+const _n6 = _n5.nextSibling!;
+const _n7 = _n6.nextSibling!;
+(_n1 as HTMLElement).onclick = (this.toggleOn);
+(_n2 as HTMLElement).onclick = (this.toggleOff);
+(_n3 as HTMLElement).onclick = (this.setT);
+(_n4 as HTMLElement).onclick = (this.emptyT);
+(_n5 as HTMLElement).onclick = (this.addItem);
+(_n6 as HTMLElement).onclick = (this.fillE);
+(_n7 as HTMLElement).onclick = (this.flipMode);
+return _r0;
+}
+}
+$__defineComponent('mx-adjacent-holes', MxAdjacentHoles);
+MxAdjacentHoles.prototype.$$__tag = 'mx-adjacent-holes';

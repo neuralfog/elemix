@@ -16,26 +16,26 @@ const NEXT: Record<Tab, Tab> = { a: 'b', b: 'c', c: 'a' };
 
 export class SlotHolesApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'slot-holes-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="bar"><button class="inc">inc</button><button class="toggle">toggle</button><button class="next">next</button><button class="push">push</button></div>`, $__ssrChild('slot-hole-card', {heading: (`Count ${this.count}`)}, [`<span slot="header" class="named">`, $__ssrText(this.count), `</span>${(() => {const _h0 = $__ssrHole((this.count));return `<p class="text" data-t="${_h0[1]}">Count is ${_h0[0]}</p>`;})()}<p class="attr"${$__ssrAttr('data-count', this.count)}>attr</p><button class="slotted-inc">slotted inc</button> `, ($__ssrWhen(
+return [`<${this.$$__tag ?? 'slot-holes-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="bar"><button class="inc">inc</button><button class="toggle">toggle</button><button class="next">next</button><button class="push">push</button></div>`, $__ssrChild('slot-hole-card', {heading: (`Count ${this.count}`)}, [`<span slot="header" class="named">`, $__ssrText(this.count), `</span>${(() => {const _h0 = $__ssrHole((this.count));return `<p class="text" data-t="${_h0[1]}">Count is ${_h0[0]}</p>`;})()}<p class="attr"${$__ssrAttr('data-count', this.count)}>attr</p><button class="slotted-inc">slotted inc</button> <!--[-->`, ($__ssrWhen(
                 this.show,
                 () => ($__ssrTpl(`<p class="when">shown</p>`)),
                 () => ($__ssrTpl(`<p class="when-else">hidden</p>`)),
-            )), `<!--$--> `, ($__ssrMatch(this.tab, {
+            )), `<!--]--> <!--[-->`, ($__ssrMatch(this.tab, {
                 a: () => ($__ssrTpl(`<p class="tab tab-a">A</p>`)),
                 b: () => ($__ssrTpl(`<p class="tab tab-b">B</p>`)),
                 c: () => ($__ssrTpl(`<p class="tab tab-c">C</p>`)),
-            })), `<!--$--> <ul class="list">`, ($__ssrRepeat(
+            })), `<!--]--> <ul class="list">`, ($__ssrRepeat(
                     this.items,
                     (item) => $__ssrTpl(`<li>`, $__ssrText(item), `</li>`),
                     (item) => item,
-                )), `</ul> `, ($__ssrRepeat(
+                )), `</ul> <!--[-->`, ($__ssrRepeat(
                 this.items,
                 (item) => $__ssrTpl(`<i class="direct">`, $__ssrText(item), `</i>`),
                 (item) => item,
-            )), `<!--$--> `, $__ssrChild('slot-hole-badge', {label: (`badge ${this.count}`)}, undefined, ` class="prop-badge"`), ` `, ($__ssrWhen(
+            )), `<!--]--> `, $__ssrChild('slot-hole-badge', {label: (`badge ${this.count}`)}, undefined, ` class="prop-badge"`), ` <!--[-->`, ($__ssrWhen(
                 this.show,
                 () => ($__ssrTpl($__ssrChild('slot-hole-badge', {label: (`cond ${this.count}`)}, undefined, ` class="cond-badge"`))),
-            )), `<!--$--> `, $__ssrChild('slot-hole-card', {heading: ('Inner')}, ($__ssrMatch(this.tab, {
+            )), `<!--]--> `, $__ssrChild('slot-hole-card', {heading: ('Inner')}, ($__ssrMatch(this.tab, {
                     a: () => ($__ssrTpl(`<em class="inner-tab">inner A</em>`)),
                     b: () => ($__ssrTpl(`<em class="inner-tab">inner B</em>`)),
                     c: () => ($__ssrTpl(`<em class="inner-tab">inner C</em>`)),

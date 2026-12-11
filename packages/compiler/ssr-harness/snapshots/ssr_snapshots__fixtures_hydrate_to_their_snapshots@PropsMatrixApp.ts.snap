@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/PropsMatrixApp.ts
 ---
-import { $__bounds, $__span, $__reanchor, $__seat, $__resume, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__bounds, $__fence, $__reanchor, $__seat, $__resume, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__delegate, $__child, $__list, $__effect, $__setText, $__setAttr, $__setProp, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<props-matrix-leaf data-at="branch"></props-matrix-leaf>');
 const _h1 = $__templateEl('<button> </button>');
@@ -48,8 +48,8 @@ const _t3 = $__templateEl('<props-matrix-leaf data-at="row"></props-matrix-leaf>
 
 export class PropsMatrixApp extends Component {
 $$__hydrate(root: Node): void {
-const _b0 = $__span(root, 8, 0);
-const _b1 = $__span(root, 1, 1);
+const _b0 = $__fence(root, 0);
+const _b1 = $__fence(root, 1);
 const _s2 = $__seat(root, _b0[0], _b0[1]);
 const _a3 = $__reanchor(root, _b1[0], _b1[1]);
 const _n4 = root.firstChild!;

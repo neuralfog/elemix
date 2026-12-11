@@ -1,0 +1,59 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/MxAdjMatchText.ts
+---
+import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
+const _h0 = $__template('MB');
+const _h1 = $__templateEl('<b>MA</b>');
+
+import { Component } from '@neuralfog/elemix';
+import { adjacent } from './mxAdjacent';
+
+const _t0 = $__template('<p><!----><!----></p>');
+const _t1 = $__template('MB');
+const _t2 = $__templateEl('<b>MA</b>');
+
+export class MxAdjMatchText extends Component {
+$$__hydrate(root: Node): void {
+const _n0 = root.firstChild!;
+const _b1 = $__fence(_n0, 0);
+const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
+const _d3 = $__dynLens(_n0);
+const _v4 = $__splitRun(_n0.firstChild!.nextSibling as Text, [0], _d3);
+$__effect(() => {
+$__setText(_v4[0], adjacent.t);
+});
+$__fresh(() => {
+$__child(_a2, () => (adjacent.mode === 'a' ? (() => {
+const _r6 = $__cloneEl(_h1);
+return _r6;
+})() : adjacent.mode === 'b' ? (() => {
+const _r5 = $__clone(_h0);
+return _r5;
+})() : ''));
+});
+}
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+const _n1 = _r0.firstChild!.firstChild!;
+const _n2 = _n1.nextSibling!;
+$__child(_n1, () => (adjacent.mode === 'a' ? (() => {
+const _r4 = $__cloneEl(_t2);
+return _r4;
+})() : adjacent.mode === 'b' ? (() => {
+const _r3 = $__clone(_t1);
+return _r3;
+})() : ''));
+const _x5 = document.createTextNode('');
+_n2.replaceWith(_x5);
+$__effect(() => {
+$__setText(_x5, adjacent.t);
+});
+return _r0;
+}
+}
+$__defineComponent('mx-adj-match-text', MxAdjMatchText);
+MxAdjMatchText.prototype.$$__tag = 'mx-adj-match-text';

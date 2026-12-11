@@ -288,6 +288,10 @@
         "fixture": "MxLiveChildTeardown"
     },
     {
+        "tag": "mx-adjacent-holes",
+        "fixture": "MxAdjacentHoles"
+    },
+    {
         "tag": "mx-text-hole",
         "fixture": "MxTextHole"
     },

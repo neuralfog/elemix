@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MxSiblingHoles.ts
 ---
-import { $__span, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__child, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _ft0 = $__template('<i class="hole a">A</i>');
 const _ft1 = $__template('<i class="hole b">B</i>');
@@ -17,9 +17,9 @@ const _t0 = $__template('<div class="row"><button id="toggle-a">a</button><butto
 export class MxSiblingHoles extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!.nextSibling!.nextSibling!.nextSibling!;
-const _b1 = $__span(_n0, 2, 0);
-const _b2 = $__span(_n0, 1, 1);
-const _b3 = $__span(_n0, 1, 2);
+const _b1 = $__fence(_n0, 0);
+const _b2 = $__fence(_n0, 1);
+const _b3 = $__fence(_n0, 2);
 const _a4 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _a5 = $__reanchor(_n0, _b2[0], _b2[1]);
 const _a6 = $__reanchor(_n0, _b3[0], _b3[1]);

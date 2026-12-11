@@ -1,0 +1,17 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxAdjBox.ts
+---
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class MxAdjBox extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-adj-box'}><template shadowrootmode="open" shadowrootserializable=""><p><slot></slot></p></template></${this.$$__tag ?? 'mx-adj-box'}>`];
+}
+
+    
+}
+$__defineComponent('mx-adj-box', MxAdjBox);
+MxAdjBox.prototype.$$__tag = 'mx-adj-box';

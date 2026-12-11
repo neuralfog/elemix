@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/SecondHelper.ts
 ---
-import { $__bounds, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__defineComponent } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<h2 class="heading">Title</h2>');
 
@@ -29,7 +29,7 @@ PlainNote.prototype.$$__tag = 'plain-note';
 export class TitledNote extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__bounds(_n0, 0, 2);
+const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
 $__fresh(() => {
 $__child(_a2, () => ((() => {

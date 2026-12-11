@@ -13,6 +13,7 @@ pub trait Emitter {
     fn grab_atoms(&self, var: &str, parent: &str, atoms: &[bool]) -> String;
     fn text_anchor(&self, var: &str, anchor: &str) -> String;
     fn dyn_lens(&self, var: &str, el: &str) -> String;
+    fn root_lens(&self, var: &str, root: &str) -> String;
     fn split_run(&self, var: &str, el: &str, run: usize, statics: &[usize], lens: &str) -> String;
     fn run_start(&self, var: &str, el: &str, run: usize) -> String;
     fn split_run_at(&self, var: &str, node: &str, statics: &[usize], lens: &str) -> String;
@@ -30,7 +31,7 @@ pub trait Emitter {
 
     fn bounds(&self, var: &str, parent: &str, before: usize, after: usize) -> String;
 
-    fn span(&self, var: &str, parent: &str, lead: usize, ordinal: usize) -> String;
+    fn fence(&self, var: &str, parent: &str, ordinal: usize) -> String;
 
     fn reanchor(&self, var: &str, parent: &str, bounds: &str) -> String;
 

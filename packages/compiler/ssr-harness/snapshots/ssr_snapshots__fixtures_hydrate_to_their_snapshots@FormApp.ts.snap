@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/FormApp.ts
 ---
-import { $__bounds, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__sheet, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<pre class="out"> </pre>');
 
@@ -75,7 +75,7 @@ const _t1 = $__templateEl('<pre class="out"> </pre>');
 
 export class FormApp extends Component {
 $$__hydrate(root: Node): void {
-const _b0 = $__bounds(root, 2, 0);
+const _b0 = $__fence(root, 0);
 const _a1 = $__reanchor(root, _b0[0], _b0[1]);
 const _n2 = root.firstChild!;
 (_n2 as HTMLElement).onsubmit = (this.submit);

@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/InlineThisChild.ts
 ---
-import { $__dynLens, $__splitRun, $__bounds, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh, $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__child, $__effect, $__setText, $__setAttr, $__defineComponent } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
@@ -17,7 +17,7 @@ const _t0 = $__template('<div class="child"><span class="upper"> </span><span cl
 export class InlineThisChild extends Component<Props> {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!.nextSibling!;
-const _b1 = $__bounds(_n0, 0, 1);
+const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
 const _n3 = root.firstChild!.firstChild!;
 const _n4 = $__text(_n3);

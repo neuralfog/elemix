@@ -1,0 +1,18 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/mxAdjacent.ts
+---
+import { $__moduleState } from '@neuralfog/elemix/ssr-runtime/client';
+export type Mode = 'a' | 'b';
+
+export const adjacent = $__moduleState(() => ({
+    on: true,
+    off: false,
+    t: 'T',
+    e: '',
+    long: 'LLL',
+    u: 'U',
+    items: ['1'] as string[],
+    mode: 'a' as Mode,
+}));

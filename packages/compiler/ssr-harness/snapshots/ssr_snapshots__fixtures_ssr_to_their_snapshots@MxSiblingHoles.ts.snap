@@ -11,7 +11,7 @@ type State = { a: boolean; b: boolean; c: boolean };
 
 export class MxSiblingHoles extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-sibling-holes'}><template shadowrootmode="open" shadowrootserializable=""><div class="row"><button id="toggle-a">a</button><button id="toggle-b">b</button><button id="toggle-c">c</button><section class="holes"><span class="start">[</span> `, ((this.holeA)), `<!--$--> `, ((this.holeB)), `<!--$--> `, ((this.holeC)), `<!--$--> <span class="end">]</span></section></div></template></${this.$$__tag ?? 'mx-sibling-holes'}>`];
+return [`<${this.$$__tag ?? 'mx-sibling-holes'}><template shadowrootmode="open" shadowrootserializable=""><div class="row"><button id="toggle-a">a</button><button id="toggle-b">b</button><button id="toggle-c">c</button><section class="holes"><span class="start">[</span> <!--[-->`, ((this.holeA)), `<!--]--> <!--[-->`, ((this.holeB)), `<!--]--> <!--[-->`, ((this.holeC)), `<!--]--> <span class="end">]</span></section></div></template></${this.$$__tag ?? 'mx-sibling-holes'}>`];
 }
 
     state = $__state<State>({ a: true, b: true, c: true });

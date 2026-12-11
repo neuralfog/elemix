@@ -14,15 +14,15 @@ type State = {
 
 export class TwinListApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'twin-list-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap">`, ($__ssrRepeat(
+return [`<${this.$$__tag ?? 'twin-list-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="wrap"><!--[-->`, ($__ssrRepeat(
                 this.state.left,
                 (item) => $__ssrTpl(`<span class="left">`, $__ssrText(item), `</span>`),
                 (item) => item,
-            )), `<!--$--> `, ($__ssrRepeat(
+            )), `<!--]--> <!--[-->`, ($__ssrRepeat(
                 this.state.right,
                 (item) => $__ssrTpl(`<span class="right">`, $__ssrText(item), `</span>`),
                 (item) => item,
-            )), `<!--$--></div><button class="add-left">+left</button><button class="add-right">+right</button></template></${this.$$__tag ?? 'twin-list-app'}>`];
+            )), `<!--]--></div><button class="add-left">+left</button><button class="add-right">+right</button></template></${this.$$__tag ?? 'twin-list-app'}>`];
 }
 
     state = $__state<State>({
