@@ -152,6 +152,35 @@ export const $__ssrStyle = (value: unknown): string => {
     return css === '' ? '' : ` style="${attrEsc(css)}"`;
 };
 
+export const $__ssrCss = (value: unknown): string =>
+    Array.isArray(value)
+        ? value.map($__ssrCss).join('')
+        : typeof value === 'string'
+          ? value
+          : '';
+
+const STYLE_OPEN = '<style data-ssr>';
+const SHADOW_OPEN = 'shadowrootserializable="">';
+
+export const $__ssrRestyle = (rendered: Rope, css: string): Rope => {
+    const parts: Rope[] = Array.isArray(rendered) ? [...rendered] : [rendered];
+    const first = parts[0];
+    if (typeof first !== 'string') return parts;
+    const style = first.indexOf(STYLE_OPEN);
+    if (style !== -1) {
+        const from = style + STYLE_OPEN.length;
+        const to = first.indexOf('</style>', from);
+        parts[0] = `${first.slice(0, from)}${css}${first.slice(to)}`;
+        return parts;
+    }
+    const shadow = first.indexOf(SHADOW_OPEN);
+    if (shadow !== -1 && css !== '') {
+        const at = shadow + SHADOW_OPEN.length;
+        parts[0] = `${first.slice(0, at)}${STYLE_OPEN}${css}</style>${first.slice(at)}`;
+    }
+    return parts;
+};
+
 export const $__ssrLen = (value: unknown): number =>
     Array.isArray(value) ? -1 : value == null ? 0 : String(value).length;
 

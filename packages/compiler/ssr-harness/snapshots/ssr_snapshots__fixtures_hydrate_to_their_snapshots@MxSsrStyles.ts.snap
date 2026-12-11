@@ -1,0 +1,71 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_hydrate(&source, false).0"
+input_file: fixtures/MxSsrStyles.ts
+---
+import { $__template, $__clone, $__defineComponent, $__sheet } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const base = '.a { color: rgb(255, 0, 0); }';
+const sheet = '.b { color: rgb(0, 0, 255); }';
+const extra = '.c { color: rgb(0, 128, 0); }';
+const parent = '.d { color: rgb(128, 0, 128); }';
+const child = '.e { color: rgb(255, 165, 0); }';
+
+const _s0 = $__sheet([base, sheet]);
+const _s1 = $__sheet(extra);
+const _t0 = $__template('<p class="a">base</p><p class="b">array</p><p class="c">extra</p>');
+const _t1 = $__template('<p class="d">parent</p><p class="e">child</p>');
+const _t2 = $__template('<mx-sheets-card></mx-sheets-card><mx-child-card></mx-child-card>');
+
+export class MxSheetsCard extends Component {
+$$__hydrate(root: Node): void {
+
+}
+
+
+
+    $$__view(): DocumentFragment {
+const _r0 = $__clone(_t0);
+return _r0;
+}
+}
+MxSheetsCard.$$__sheets = [..._s0, ..._s1];
+$__defineComponent('mx-sheets-card', MxSheetsCard);
+MxSheetsCard.prototype.$$__tag = 'mx-sheets-card';
+
+const _s2 = $__sheet(parent);
+export class MxParentCard extends Component {
+$$__hydrate(root: Node): void {
+
+}
+
+
+    $$__view(): DocumentFragment {
+const _r1 = $__clone(_t1);
+return _r1;
+}
+}
+MxParentCard.$$__sheets = [..._s2];
+$__defineComponent('mx-parent-card', MxParentCard);
+MxParentCard.prototype.$$__tag = 'mx-parent-card';
+
+const _s3 = $__sheet(child);
+export class MxChildCard extends MxParentCard {
+}
+MxChildCard.$$__sheets = [...(Object.getPrototypeOf(MxChildCard).$$__sheets ?? []), ..._s3];
+$__defineComponent('mx-child-card', MxChildCard);
+MxChildCard.prototype.$$__tag = 'mx-child-card';
+
+export class MxSsrStyles extends Component {
+$$__hydrate(root: Node): void {
+
+}
+
+    $$__view(): DocumentFragment {
+const _r2 = $__clone(_t2);
+return _r2;
+}
+}
+$__defineComponent('mx-ssr-styles', MxSsrStyles);
+MxSsrStyles.prototype.$$__tag = 'mx-ssr-styles';

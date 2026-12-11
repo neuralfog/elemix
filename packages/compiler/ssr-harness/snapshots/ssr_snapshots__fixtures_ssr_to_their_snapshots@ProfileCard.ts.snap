@@ -33,6 +33,10 @@ const css = `
 `;
 
 export class ProfileCard extends Component<Props> {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'profile-card'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="card"><div class="avatar">`, $__ssrText(this.props.name.charAt(0)), `</div><div class="info"><strong>`, $__ssrText(this.props.name), `</strong><span>`, $__ssrText(this.props.role), `</span></div>${(() => {const _h0 = $__ssrHole((this.props.likes));return `<div class="likes"><!--t:${_h0[1]}-->❤️ ${_h0[0]}</div>`;})()}</div></template></${this.$$__tag ?? 'profile-card'}>`];
 }

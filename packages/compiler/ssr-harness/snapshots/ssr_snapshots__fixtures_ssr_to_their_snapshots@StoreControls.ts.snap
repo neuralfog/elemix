@@ -48,6 +48,10 @@ const css = `
 `;
 
 export class StoreControls extends Component<Props> {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'store-controls'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="panel"><span class="label">Child controls</span><div class="buttons"><button>−</button><span class="value">`, $__ssrText(this.props.counter.value), `</span><button>+</button></div></div></template></${this.$$__tag ?? 'store-controls'}>`];
 }

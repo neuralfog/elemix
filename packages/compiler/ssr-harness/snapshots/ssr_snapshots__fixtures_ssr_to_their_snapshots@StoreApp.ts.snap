@@ -43,6 +43,10 @@ const css = `
 `;
 
 export class StoreApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'store-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="readout">Parent reads: <strong>`, $__ssrText(this.state.counter.value), `</strong></div>`, $__ssrChild('store-controls', {counter: (this.state.counter)}), `</template></${this.$$__tag ?? 'store-app'}>`];
 }

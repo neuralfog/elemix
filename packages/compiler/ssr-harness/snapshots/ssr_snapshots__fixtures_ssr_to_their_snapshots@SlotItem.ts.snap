@@ -26,6 +26,10 @@ const css = `
 `;
 
 export class SlotItem extends Component<{ title: string }> {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'slot-item'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="item"><h3>`, $__ssrText(this.props.title), `</h3><slot></slot></div></template></${this.$$__tag ?? 'slot-item'}>`];
 }

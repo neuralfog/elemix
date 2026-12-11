@@ -61,6 +61,8 @@ pub fn add_ssr_runtime_import(code: &str) -> String {
             "$__ssrWhen",
             "$__ssrChoose",
             "$__ssrMatch",
+            "$__ssrCss",
+            "$__ssrRestyle",
             "$__moduleState",
             "$__store",
         ],

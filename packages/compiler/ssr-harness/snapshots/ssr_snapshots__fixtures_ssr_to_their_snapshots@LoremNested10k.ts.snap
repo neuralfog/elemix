@@ -34,6 +34,10 @@ const nest = (depth: number): Template => {
 };
 
 export class LoremNested10k extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'lorem-nested10k'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="lorem">`, $__ssrText(nest(10000)), `</div></template></${this.$$__tag ?? 'lorem-nested10k'}>`];
 }

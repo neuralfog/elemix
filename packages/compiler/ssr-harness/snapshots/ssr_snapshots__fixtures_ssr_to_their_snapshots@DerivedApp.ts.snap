@@ -37,6 +37,10 @@ const css = `
 `;
 
 export class DerivedApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'derived-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div><div class="row"><button class="add-qty">qty +1</button><span class="num qty">`, $__ssrText(this.state.qty), `</span></div><div class="row"><button class="bump-price">price +5</button><span class="num price">`, $__ssrText(this.state.price), `</span></div><div class="row"><span>subtotal</span><span class="num subtotal">`, $__ssrText(this.subtotal), `</span></div><div class="row"><span>total +20%</span><span class="num total">`, $__ssrText(this.total), `</span></div></div></template></${this.$$__tag ?? 'derived-app'}>`];
 }

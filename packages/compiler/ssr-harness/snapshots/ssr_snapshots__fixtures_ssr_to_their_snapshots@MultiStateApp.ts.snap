@@ -67,6 +67,10 @@ const css = `
 `;
 
 export class MultiStateApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'multi-state-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="slice"><span class="count">`, $__ssrText(this.counter.count), `</span><button>+1</button><button>reset</button></div><div class="slice"><strong class="name">`, $__ssrText(this.user.name), `</strong><span class="status">`, $__ssrText(this.user.online ? 'online' : 'offline'), `</span><button>toggle status</button><button>rename</button></div></template></${this.$$__tag ?? 'multi-state-app'}>`];
 }

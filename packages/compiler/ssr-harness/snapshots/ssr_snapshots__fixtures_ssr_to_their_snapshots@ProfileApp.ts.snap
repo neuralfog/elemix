@@ -39,6 +39,10 @@ const css = `
 `;
 
 export class ProfileApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'profile-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="controls"><label>Name <input type="text"${$__ssrAttr('value', (this.state.name).value)}/></label><label>Role <input type="text"${$__ssrAttr('value', (this.state.role).value)}/></label><button>👍 Like</button></div>`, $__ssrChild('profile-card', {name: (this.state.name.value), role: (this.state.role.value), likes: (this.state.likes)}), `</template></${this.$$__tag ?? 'profile-app'}>`];
 }

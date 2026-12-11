@@ -9,6 +9,10 @@ import { Component } from '@neuralfog/elemix';
 import { ScrollNavDocument } from './ScrollNavDocument';
 
 export class ScrollNavBApp extends Component {
+$$__shadowCss(): string {
+return `${':host{display:block}'}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'scroll-nav-b-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${':host{display:block}'}</style><main id="page" data-page="b"><h1>Page B</h1><div id="spacer-b" style="height: 3000px"></div><div id="bottom-b">bottom b</div></main></template></${this.$$__tag ?? 'scroll-nav-b-app'}>`];
 }

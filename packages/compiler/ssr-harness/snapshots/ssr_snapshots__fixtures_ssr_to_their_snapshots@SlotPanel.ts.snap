@@ -20,6 +20,10 @@ const css = `
 `;
 
 export class SlotPanel extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'slot-panel'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="panel"><slot></slot></div></template></${this.$$__tag ?? 'slot-panel'}>`];
 }

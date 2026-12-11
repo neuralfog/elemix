@@ -91,6 +91,10 @@ const css = `
 `;
 
 export class DirectApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'direct-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div${$__ssrClass({
                 box: true,

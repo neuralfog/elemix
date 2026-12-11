@@ -40,6 +40,10 @@ const css = `
 `;
 
 export class InterpApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'interp-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style>${(() => {const _h0 = $__ssrHole((this.state.first));const _h1 = $__ssrHole((this.state.last));return `<p class="full"><!--t:${_h0[1]},${_h1[1]}--><span class="k">full:</span> ${_h0[0]}${_h1[0]}</p>`;})()}${(() => {const _h2 = $__ssrHole((this.state.first));const _h3 = $__ssrHole((this.state.last));return `<p class="dash"><!--t:${_h2[1]},${_h3[1]}--><span class="k">dash:</span> ${_h2[0]}-${_h3[0]}</p>`;})()}${(() => {const _h4 = $__ssrHole((this.state.middle));return `<p class="middle"><!--t:${_h4[1]}--><span class="k">middle:</span> [${_h4[0]}]</p>`;})()}${(() => {const _h5 = $__ssrHole((this.state.n));return `<p class="num"><!--t:${_h5[1]}--><span class="k">num:</span> ${_h5[0]}</p>`;})()}<button>swap</button><button>set middle</button><button>inc</button></template></${this.$$__tag ?? 'interp-app'}>`];
 }

@@ -33,6 +33,10 @@ const css = `
 `;
 
 export class AppCard extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'app-card'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="card"><!--[-->`, (this.hasSlot('header')
                     ? $__ssrTpl(`<div class="header"><slot name="header"></slot></div>`)

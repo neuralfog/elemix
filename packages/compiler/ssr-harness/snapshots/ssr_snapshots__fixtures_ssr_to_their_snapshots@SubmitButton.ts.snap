@@ -22,6 +22,10 @@ const css = `
 
 export class SubmitButton extends Component {
     static formAssociated = true;
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'submit-button'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><button type="button"><slot></slot></button></template></${this.$$__tag ?? 'submit-button'}>`];
 }

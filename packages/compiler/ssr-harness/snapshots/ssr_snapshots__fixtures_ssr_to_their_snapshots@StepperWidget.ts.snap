@@ -50,6 +50,10 @@ const css = `
 `;
 
 export class StepperWidget extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'ui-stepper'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="stepper"><button>−</button><span class="count">`, $__ssrText(this.state.count), `</span><button>+</button></div></template></${this.$$__tag ?? 'ui-stepper'}>`];
 }

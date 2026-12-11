@@ -28,6 +28,10 @@ const css = `
 `;
 
 export class IconButton extends Component<Props> {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'icon-button'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><button>`, (this.props.label ?? ''), `<slot></slot></button></template></${this.$$__tag ?? 'icon-button'}>`];
 }
@@ -47,6 +51,10 @@ const appCss = `
 `;
 
 export class IconButtonApp extends Component {
+$$__shadowCss(): string {
+return `${appCss}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'icon-button-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${appCss}</style>`, $__ssrChild('icon-button', {label: (this.state.label)}, `<span class="pip">★</span>`), `<button class="set">set</button><button class="clear">clear</button></template></${this.$$__tag ?? 'icon-button-app'}>`];
 }

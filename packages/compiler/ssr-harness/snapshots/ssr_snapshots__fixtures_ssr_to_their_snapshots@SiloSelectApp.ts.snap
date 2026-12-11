@@ -29,6 +29,10 @@ const css = `
 `;
 
 export class SiloSelectApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'silo-select-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><span class="sel">`, $__ssrText(this.selected.value), `</span><div class="controls"><button class="clear">clear</button><button class="bump">bump</button><button class="append">append</button></div><ul class="rows">`, ($__ssrRepeat(
                 this.rows.value,

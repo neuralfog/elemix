@@ -33,6 +33,10 @@ export class RatingInput extends Component {
         this.initFormValue();
     }
     static formAssociated = true;
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'rating-input'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="stars">`, ($__ssrRepeat(
                 [1, 2, 3, 4, 5],

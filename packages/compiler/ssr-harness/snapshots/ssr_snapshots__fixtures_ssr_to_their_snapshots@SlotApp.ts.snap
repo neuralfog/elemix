@@ -37,6 +37,10 @@ const css = `
 `;
 
 export class SlotApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'slot-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style>`, $__ssrChild('app-card', {}, `<span slot="header">⭐ Featured</span><p>Default-slot content lives in the card body.</p><span slot="footer">Updated just now</span>`, '', ['header', 'footer']), $__ssrChild('app-card', {}, `<p>This card has only body content — no header or footer slot.</p>`), `</template></${this.$$__tag ?? 'slot-app'}>`];
 }

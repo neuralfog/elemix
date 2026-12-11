@@ -17,6 +17,10 @@ const css = `
 `;
 
 export class DocumentChrome extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'document-chrome'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="bar">Harness</div></template></${this.$$__tag ?? 'document-chrome'}>`];
 }

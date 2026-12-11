@@ -304,6 +304,10 @@
         "fixture": "MxTwoCards"
     },
     {
+        "tag": "mx-ssr-styles",
+        "fixture": "MxSsrStyles"
+    },
+    {
         "tag": "mx-text-hole",
         "fixture": "MxTextHole"
     },

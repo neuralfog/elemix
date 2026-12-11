@@ -28,6 +28,10 @@ export class LifecycleChild extends Component<ChildProps> {
         this.prepareA();
         this.prepareB();
     }
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'lifecycle-child'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style>${(() => {const _h0 = $__ssrHole((this.props.tick));return `<div class="child"><!--t:${_h0[1]}-->Child · tick ${_h0[0]}</div>`;})()}</template></${this.$$__tag ?? 'lifecycle-child'}>`];
 }

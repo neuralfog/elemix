@@ -70,25 +70,21 @@ pub fn compile_ssr(source: &str, minify: bool) -> (String, Vec<Diagnostic>) {
         let Some(decl) = registered.iter().find(|d| d.class == comp.class_name) else {
             continue;
         };
-        let (no_shadow, client, document, css_value) = located
+        let class = located
             .as_ref()
-            .and_then(|l| l.classes.iter().find(|c| c.name == comp.class_name))
-            .map_or((false, false, false, None), |c| {
-                let meta = pragma::resolve(&c.directives).ok();
-                let no_shadow = meta.as_ref().is_some_and(|m| m.no_shadow);
-                let client = meta.as_ref().is_some_and(|m| m.client);
-                let document = meta.as_ref().is_some_and(|m| m.document);
-                let css = c.styles.first().map(|s| s.value.clone());
-                (no_shadow, client, document, css)
-            });
-
-        let style_body = css_value.as_ref().map(|expr| {
-            if minify {
-                if let Some(css) = ssr_style::resolve_css(expr, source) {
-                    return template::parse::esc_tpl(&ssr_style::minify_css(&css));
-                }
+            .and_then(|l| l.classes.iter().find(|c| c.name == comp.class_name));
+        let meta = class.and_then(|c| pragma::resolve(&c.directives).ok());
+        let no_shadow = meta.as_ref().is_some_and(|m| m.no_shadow);
+        let client = meta.as_ref().is_some_and(|m| m.client);
+        let document = meta.as_ref().is_some_and(|m| m.document);
+        let style_body = class.and_then(|c| {
+            if inherits(c) {
+                Some("${this.$$__shadowCss?.() ?? ''}".to_string())
+            } else if c.styles.is_empty() {
+                None
+            } else {
+                Some(ssr_style::css_body(&style_values(c), source, minify))
             }
-            format!("${{{expr}}}")
         });
 
         let inner = template::parse::ssr_inner(&comp.statics, &comp.holes);
@@ -104,10 +100,43 @@ pub fn compile_ssr(source: &str, minify: bool) -> (String, Vec<Diagnostic>) {
         inserts.push((comp.body_open, format!("\n{method}\n")));
     }
 
+    for class in located.iter().flat_map(|l| &l.classes) {
+        let Ok(meta) = pragma::resolve(&class.directives) else {
+            continue;
+        };
+        if class.styles.is_empty() || meta.no_shadow || meta.client || meta.document {
+            continue;
+        }
+        let own = ssr_style::css_body(&style_values(class), source, minify);
+        let css = if inherits(class) {
+            format!("${{super.$$__shadowCss?.() ?? ''}}{own}")
+        } else {
+            own
+        };
+        let mut methods = format!("\n$$__shadowCss(): string {{\nreturn `{css}`;\n}}\n");
+        if inherits(class) && !comps.iter().any(|c| c.class_name == class.name) {
+            methods.push_str(
+                "\n$$__ssr(): unknown[] {\nreturn $__ssrRestyle(super.$$__ssr(), this.$$__shadowCss());\n}\n",
+            );
+        }
+        inserts.push((class.body_open, methods));
+    }
+
     let injected = apply_inserts(source, inserts);
 
     let (out, diags) = compile_diagnostics_mode(&injected, true, false, minify);
     (imports::add_ssr_runtime_import(&out), diags)
+}
+
+fn inherits(class: &pragma::locate::ClassInfo) -> bool {
+    class
+        .super_class
+        .as_deref()
+        .is_some_and(|s| s != "Component")
+}
+
+fn style_values(class: &pragma::locate::ClassInfo) -> Vec<String> {
+    class.styles.iter().map(|s| s.value.clone()).collect()
 }
 
 pub fn compile_hydrate(source: &str, minify: bool) -> (String, Vec<Diagnostic>) {

@@ -34,6 +34,10 @@ const css = `
 `;
 
 export class RawApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'raw-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><span class="ticks">`, $__ssrText(this.state.sw.ticks), `</span><span class="count">`, $__ssrText(this.state.count), `</span><div class="controls"><button class="tick">tick</button><button class="refresh">refresh</button><button class="inc">inc</button><button class="add-row">row</button></div><ul class="rows">`, ($__ssrRepeat(
                 this.state.rows,

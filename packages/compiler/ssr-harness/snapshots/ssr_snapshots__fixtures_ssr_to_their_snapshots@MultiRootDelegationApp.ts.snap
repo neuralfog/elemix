@@ -22,6 +22,10 @@ const css = `
 `;
 
 export class MultiRootDelegationApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'multi-root-delegation-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><output class="log">`, $__ssrText(this.state.log), `</output><ul class="cells">`, ($__ssrRepeat(
                 this.state.cells,

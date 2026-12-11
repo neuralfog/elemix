@@ -21,6 +21,10 @@ const css = `
 `;
 
 export class CollectionApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'collection-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><section class="set"><span class="set-size">`, $__ssrText(this.state.tags.size), `</span><span class="set-has">`, $__ssrText(this.state.tags.has('vip')), `</span><span class="set-keys">`, $__ssrText(this.setKeys), `</span><span class="set-values">`, $__ssrText(this.setValues), `</span><span class="set-entries">`, $__ssrText(this.setEntries), `</span><span class="set-iter">`, $__ssrText(this.setIter), `</span><span class="set-foreach">`, $__ssrText(this.setForEach), `</span></section><section class="map"><span class="map-size">`, $__ssrText(this.state.scores.size), `</span><span class="map-get">`, $__ssrText(this.state.scores.get('alice')), `</span><span class="map-has">`, $__ssrText(this.state.scores.has('alice')), `</span><span class="map-keys">`, $__ssrText(this.mapKeys), `</span><span class="map-values">`, $__ssrText(this.mapValues), `</span><span class="map-entries">`, $__ssrText(this.mapEntries), `</span><span class="map-iter">`, $__ssrText(this.mapIter), `</span><span class="map-total">`, $__ssrText(this.total), `</span></section><section class="weak"><span class="ws-has">`, $__ssrText(this.state.seen.has(this.token)), `</span><span class="wm-has">`, $__ssrText(this.state.meta.has(this.token)), `</span><span class="wm-get">`, $__ssrText(this.state.meta.get(this.token)), `</span></section><div class="controls"><button class="add-tag">add tag</button><button class="remove-tag">remove tag</button><button class="clear-tags">clear tags</button><button class="bump-alice">bump</button><button class="set-bob">bob</button><button class="del-alice">del alice</button><button class="clear-scores">wipe</button><button class="add-seen">add seen</button><button class="del-seen">del seen</button><button class="set-meta">set meta</button><button class="del-meta">del meta</button></div><ul class="tags">`, ($__ssrRepeat(
                 [...this.state.tags],
