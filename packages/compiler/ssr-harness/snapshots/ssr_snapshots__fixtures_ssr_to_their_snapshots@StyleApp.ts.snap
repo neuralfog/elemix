@@ -45,6 +45,10 @@ const css = `
 `;
 
 export class StyleApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'style-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="box"${$__ssrStyle({
                 color: this.state.color,

@@ -76,6 +76,10 @@ const css = `
 `;
 
 export class ConditionalApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'conditional-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="panel"><!--[-->`, (this.state.loggedIn
                     ? $__ssrTpl(`<div class="card welcome"><strong>Welcome back! 🎉</strong><span>You are signed in.</span></div>`)

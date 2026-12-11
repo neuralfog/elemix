@@ -66,6 +66,10 @@ const css = `
 `;
 
 export class LifecycleApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'lifecycle-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="stage">`, (this.state.mounted
                     ? $__ssrTpl($__ssrChild('lifecycle-child', {tick: (this.state.tick)}))

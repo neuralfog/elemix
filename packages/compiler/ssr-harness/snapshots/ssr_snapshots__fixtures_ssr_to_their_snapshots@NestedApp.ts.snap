@@ -71,6 +71,10 @@ const css = `
 `;
 
 export class NestedApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'nested-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="tree">`, ($__ssrRepeat(
                 this.state.categories,

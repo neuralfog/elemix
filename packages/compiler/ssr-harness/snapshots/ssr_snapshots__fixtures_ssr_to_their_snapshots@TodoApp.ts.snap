@@ -72,6 +72,10 @@ const css = `
 `;
 
 export class TodoApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'todo-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><h3>Todos</h3><div class="row"><input type="text" placeholder="What needs doing?"${$__ssrAttr('value', (this.state.draft).value)}/><button class="add">Add</button></div><ul>`, ($__ssrRepeat(
                 this.state.todos,

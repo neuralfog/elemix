@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_ssr(&source, false).0"
 input_file: fixtures/DeepInheritanceApp.ts
 ---
-import { $__ssrHole } from '@neuralfog/elemix/ssr-runtime';
+import { $__ssrHole, $__ssrRestyle } from '@neuralfog/elemix/ssr-runtime';
 import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
@@ -14,6 +14,10 @@ const legCss = '.btn { font-style: italic; }';
 const leafCss = '.btn { text-decoration-line: underline; }';
 
 export class DeepBase extends Component {
+$$__shadowCss(): string {
+return `${baseCss}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'deep-base'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${baseCss}</style>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button class="btn"><!--t:${_h0[1]}-->count ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'deep-base'}>`];
 }
@@ -39,6 +43,14 @@ $__defineComponent('deep-base', DeepBase);
 DeepBase.prototype.$$__tag = 'deep-base';
 
 export class DeepMiddle extends DeepBase {
+$$__shadowCss(): string {
+return `${super.$$__shadowCss?.() ?? ''}${middleCss}`;
+}
+
+$$__ssr(): unknown[] {
+return $__ssrRestyle(super.$$__ssr(), this.$$__shadowCss());
+}
+
 
     middleMounted(): void {
         this.setAttribute('data-middle', 'on');
@@ -52,6 +64,14 @@ $__defineComponent('deep-middle', DeepMiddle);
 DeepMiddle.prototype.$$__tag = 'deep-middle';
 
 export class DeepLeg extends DeepMiddle {
+$$__shadowCss(): string {
+return `${super.$$__shadowCss?.() ?? ''}${legCss}`;
+}
+
+$$__ssr(): unknown[] {
+return $__ssrRestyle(super.$$__ssr(), this.$$__shadowCss());
+}
+
 
     legMounted(): void {
         this.setAttribute('data-leg', 'on');
@@ -65,6 +85,14 @@ $__defineComponent('deep-leg', DeepLeg);
 DeepLeg.prototype.$$__tag = 'deep-leg';
 
 export class DeepLeaf extends DeepLeg {
+$$__shadowCss(): string {
+return `${super.$$__shadowCss?.() ?? ''}${leafCss}`;
+}
+
+$$__ssr(): unknown[] {
+return $__ssrRestyle(super.$$__ssr(), this.$$__shadowCss());
+}
+
 
     leafMounted(): void {
         this.setAttribute('data-leaf', 'on');

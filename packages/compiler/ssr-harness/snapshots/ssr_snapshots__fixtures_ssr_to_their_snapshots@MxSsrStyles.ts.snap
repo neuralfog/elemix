@@ -1,0 +1,68 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxSsrStyles.ts
+---
+import { $__ssrChild, $__ssrRestyle } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+const base = '.a { color: rgb(255, 0, 0); }';
+const sheet = '.b { color: rgb(0, 0, 255); }';
+const extra = '.c { color: rgb(0, 128, 0); }';
+const parent = '.d { color: rgb(128, 0, 128); }';
+const child = '.e { color: rgb(255, 165, 0); }';
+
+export class MxSheetsCard extends Component {
+$$__shadowCss(): string {
+return `${base}${sheet}${extra}`;
+}
+
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-sheets-card'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${base}${sheet}${extra}</style><p class="a">base</p><p class="b">array</p><p class="c">extra</p></template></${this.$$__tag ?? 'mx-sheets-card'}>`];
+}
+
+
+
+    
+}
+$__defineComponent('mx-sheets-card', MxSheetsCard);
+MxSheetsCard.prototype.$$__tag = 'mx-sheets-card';
+
+export class MxParentCard extends Component {
+$$__shadowCss(): string {
+return `${parent}`;
+}
+
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-parent-card'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${parent}</style><p class="d">parent</p><p class="e">child</p></template></${this.$$__tag ?? 'mx-parent-card'}>`];
+}
+
+
+    
+}
+$__defineComponent('mx-parent-card', MxParentCard);
+MxParentCard.prototype.$$__tag = 'mx-parent-card';
+
+export class MxChildCard extends MxParentCard {
+$$__shadowCss(): string {
+return `${super.$$__shadowCss?.() ?? ''}${child}`;
+}
+
+$$__ssr(): unknown[] {
+return $__ssrRestyle(super.$$__ssr(), this.$$__shadowCss());
+}
+
+}
+$__defineComponent('mx-child-card', MxChildCard);
+MxChildCard.prototype.$$__tag = 'mx-child-card';
+
+export class MxSsrStyles extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-ssr-styles'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('mx-sheets-card', {}), $__ssrChild('mx-child-card', {}), `</template></${this.$$__tag ?? 'mx-ssr-styles'}>`];
+}
+
+    
+}
+$__defineComponent('mx-ssr-styles', MxSsrStyles);
+MxSsrStyles.prototype.$$__tag = 'mx-ssr-styles';

@@ -68,6 +68,10 @@ const css = `
 `;
 
 export class AttrApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'attr-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style>${(() => {const _h0 = $__ssrHole((this.state.userId));return `<a class="link"${$__ssrAttr('href', `/users/${this.state.userId}`)}${$__ssrAttr('title', this.state.label)}><!--t:${_h0[1]}-->Open profile #${_h0[0]}</a>`;})()}<span class="badge"${$__ssrAttr('data-count', this.state.userId)}${$__ssrAttr('aria-label', this.state.label)}>`, $__ssrText(this.state.label), `</span><div class="secret"${$__ssrAttr('hidden', this.state.collapsed)}>Secret content</div><button>next user</button><button>rename</button><button>toggle secret</button></template></${this.$$__tag ?? 'attr-app'}>`];
 }

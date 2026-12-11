@@ -23,6 +23,10 @@ const css = `
 `;
 
 export class DelegationSweepApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'delegation-sweep-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><button id="add">add</button><output class="log">`, $__ssrText(this.state.log), `</output><ul class="rows">`, ($__ssrRepeat(
                 this.state.rows,

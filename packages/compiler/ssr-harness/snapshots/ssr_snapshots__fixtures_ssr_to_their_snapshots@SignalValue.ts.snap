@@ -26,6 +26,10 @@ const css = `
 `;
 
 export class SignalValue extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'signal-value'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="value">`, $__ssrText(counter.count), `</div></template></${this.$$__tag ?? 'signal-value'}>`];
 }

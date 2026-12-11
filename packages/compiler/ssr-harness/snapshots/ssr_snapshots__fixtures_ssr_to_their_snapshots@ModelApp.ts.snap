@@ -70,6 +70,10 @@ const css = `
 `;
 
 export class ModelApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'model-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><label>Name (<code>~model</code>) <input type="text"${$__ssrAttr('value', (this.state.name).value)}/></label>${(() => {const _h0 = $__ssrHole((this.state.name.value || '…'));return `<div class="out"><!--t:${_h0[1]}-->Hello, ${_h0[0]}</div>`;})()}<label>Volume (<code>~model</code> + <code>~onmodel</code>, clamped 0–100) <input type="text"${$__ssrAttr('value', (this.state.volume).value)}/></label>${(() => {const _h1 = $__ssrHole((this.state.volume.value));return `<div class="out"><!--t:${_h1[1]}-->Volume: ${_h1[0]}</div>`;})()}</template></${this.$$__tag ?? 'model-app'}>`];
 }

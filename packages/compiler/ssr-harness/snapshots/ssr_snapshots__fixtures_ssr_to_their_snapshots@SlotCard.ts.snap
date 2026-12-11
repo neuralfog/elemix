@@ -25,6 +25,10 @@ const css = `
 `;
 
 export class SlotCard extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'slot-card'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="card">`, $__ssrChild('slot-item', {title: ('Group One')}, $__ssrChild('slot-panel', {}, [$__ssrChild('slot-chip', {label: ('Alpha')}), $__ssrChild('slot-chip', {label: ('Beta')}), $__ssrChild('slot-chip', {label: ('Gamma')})])), $__ssrChild('slot-item', {title: ('Group Two')}, $__ssrChild('slot-panel', {}, [$__ssrChild('slot-chip', {label: ('Delta')}), $__ssrChild('slot-chip', {label: ('Epsilon')}), $__ssrChild('slot-chip', {label: ('Zeta')})])), `</div></template></${this.$$__tag ?? 'slot-card'}>`];
 }

@@ -10,6 +10,10 @@ import { Component } from '@neuralfog/elemix';
 import './ResetProbeLight';
 
 export class ResetMixed extends Component {
+$$__shadowCss(): string {
+return `${':host { display: block; }'}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'reset-mixed'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${':host { display: block; }'}</style><span class="reset-probe" data-part="shadow">shadow</span>`, $__ssrChild('reset-probe-light', {}), `</template></${this.$$__tag ?? 'reset-mixed'}>`];
 }

@@ -36,6 +36,10 @@ const css = `
 `;
 
 export class LogView extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'log-view'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="log">`, (log.entries.length
                     ? $__ssrRepeat(

@@ -26,6 +26,10 @@ const css = `
 `;
 
 export class LoremStyled1k extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'lorem-styled1k'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="lorem">`, ($__ssrRepeat(
                 this.state.items,

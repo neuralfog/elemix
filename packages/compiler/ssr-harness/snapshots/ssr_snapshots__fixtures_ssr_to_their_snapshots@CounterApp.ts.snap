@@ -35,6 +35,10 @@ const css = `
 `;
 
 export class CounterApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'counter-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button><!--t:${_h0[1]}-->count is ${_h0[0]}</button>`;})()}</template></${this.$$__tag ?? 'counter-app'}>`];
 }

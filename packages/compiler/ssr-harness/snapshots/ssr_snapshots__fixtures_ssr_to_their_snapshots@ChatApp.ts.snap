@@ -90,6 +90,10 @@ const css = `
 `;
 
 export class ChatApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'chat-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="log">`, ($__ssrRepeat(
                 this.state.messages,

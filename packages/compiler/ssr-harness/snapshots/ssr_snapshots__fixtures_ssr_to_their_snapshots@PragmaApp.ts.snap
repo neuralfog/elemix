@@ -13,6 +13,10 @@ const css = `
 `;
 
 export class PragmaApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'pragma-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><span class="label">`, $__ssrText(this.state.label), `</span></template></${this.$$__tag ?? 'pragma-app'}>`];
 }

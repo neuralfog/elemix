@@ -20,6 +20,10 @@ const css = `
 `;
 
 export class SlotChip extends Component<{ label: string }> {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'slot-chip'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><span class="chip">`, $__ssrText(this.props.label), `</span></template></${this.$$__tag ?? 'slot-chip'}>`];
 }

@@ -70,6 +70,10 @@ const css = `
 `;
 
 export class ClassStateApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'class-state-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><section class="summary"><span class="count">`, $__ssrText(this.state.cart.count), `</span><span class="subtotal">`, $__ssrText(this.state.cart.subtotal), `</span><span class="coupon">`, $__ssrText(this.state.cart.coupon), `</span><span class="total">`, $__ssrText(this.state.cart.total), `</span></section><div class="controls"><button class="add">add</button><button class="bump">bump</button><button class="coupon-btn">coupon</button><button class="remove">remove</button><button class="clear">clear</button></div><ul class="items">`, ($__ssrRepeat(
                 this.state.cart.items,

@@ -138,7 +138,10 @@ fn ssr_body(src: &[char], cls: &str) -> Option<Vec<char>> {
         }
     }
     let ret = index_of(src, &to_chars("return"), marker)?;
-    let open = index_of(src, &to_chars("["), ret)?;
+    let open = skip_spaces(src, ret + "return".len());
+    if src.get(open) != Some(&'[') {
+        return None;
+    }
     let close = scan_balanced(src, open)?;
     Some(src[open + 1..close].to_vec())
 }

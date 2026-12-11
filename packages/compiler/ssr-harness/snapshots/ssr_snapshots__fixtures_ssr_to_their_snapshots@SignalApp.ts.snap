@@ -40,6 +40,10 @@ const css = `
 `;
 
 export class SignalApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'signal-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style>`, $__ssrChild('signal-value', {}), $__ssrChild('signal-buttons', {}), `</template></${this.$$__tag ?? 'signal-app'}>`];
 }

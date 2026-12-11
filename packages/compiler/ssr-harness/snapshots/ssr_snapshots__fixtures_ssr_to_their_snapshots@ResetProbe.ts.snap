@@ -7,6 +7,10 @@ import { $__defineComponent } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
 export class ResetProbe extends Component {
+$$__shadowCss(): string {
+return `${':host { display: block; }'}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'reset-probe'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${':host { display: block; }'}</style><span class="reset-probe">probe</span></template></${this.$$__tag ?? 'reset-probe'}>`];
 }

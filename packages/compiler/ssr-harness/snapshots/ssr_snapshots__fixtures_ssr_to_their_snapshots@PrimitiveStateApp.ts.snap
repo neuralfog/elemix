@@ -47,6 +47,10 @@ const css = `
 `;
 
 export class PrimitiveStateApp extends Component {
+$$__shadowCss(): string {
+return `${css}`;
+}
+
 $$__ssr(): unknown[] {
 return [`<${this.$$__tag ?? 'primitive-state-app'}><template shadowrootmode="open" shadowrootserializable=""><style data-ssr>${css}</style><div class="row"><span class="count">`, $__ssrText(this.count), `</span><button>+1</button><button>reset</button></div><div class="row"><span class="active">`, $__ssrText(this.active ? 'on' : 'off'), `</span><button>toggle</button></div><div class="row"><strong class="label">`, $__ssrText(this.label), `</strong><button>rename</button></div></template></${this.$$__tag ?? 'primitive-state-app'}>`];
 }
