@@ -12,7 +12,7 @@ import './ShadowNavShell';
 
 export class ShadowNavHomeApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'shadow-nav-home-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('shadow-nav-shell', {}), `<main id="page" data-page="home"><h1>Home</h1>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button id="counter" data-t="${_h0[1]}">count ${_h0[0]}</button>`;})()}</main></template></${this.$$__tag ?? 'shadow-nav-home-app'}>`];
+return [`<${this.$$__tag ?? 'shadow-nav-home-app'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('shadow-nav-shell', {}), `<main id="page" data-page="home"><h1>Home</h1>${(() => {const _h0 = $__ssrHole((this.state.count));return `<button id="counter"><!--t:${_h0[1]}-->count ${_h0[0]}</button>`;})()}</main></template></${this.$$__tag ?? 'shadow-nav-home-app'}>`];
 }
 
 

@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/StructuralSiblingApp.ts
 ---
-import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<b class="flag">x</b>');
 
@@ -15,17 +15,17 @@ const _t1 = $__templateEl('<b class="flag">x</b>');
 export class StructuralSiblingApp extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__fence(_n0, 0);
-const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
-const _n3 = _n0.nextSibling!;
-const _d4 = $__dynLens(_n0);
-const _v5 = $__splitRun(_n0.firstChild as Text, [7], _d4);
-(_n3 as HTMLElement).onclick = (this.toggle);
+const _d1 = $__lens(_n0);
+const _b2 = $__fence(_n0, 0);
+const _a3 = $__reanchor(_n0, _b2[0], _b2[1]);
+const _n4 = _n0.nextSibling!;
+const _v5 = $__splitRun(_n0.firstChild as Text, [7], _d1);
+(_n4 as HTMLElement).onclick = (this.toggle);
 $__effect(() => {
 $__setText(_v5[0], this.state.a);
 });
 $__fresh(() => {
-$__child(_a2, () => (this.state.open ? (() => {
+$__child(_a3, () => (this.state.open ? (() => {
 const _r6 = $__cloneEl(_h0);
 return _r6;
 })() : ''));

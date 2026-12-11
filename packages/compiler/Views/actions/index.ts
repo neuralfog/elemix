@@ -28,6 +28,41 @@ export type ActionState<T> = {
     error: ActionError | null;
 };
 
+export type EventFeed<T> = {
+    data: T | null;
+    connected: boolean;
+    isError: boolean;
+    on(name: string, handler: (data: T) => void): void;
+    close(): void;
+};
+
+export const openFeed = <T>(feed: EventFeed<T>, url: string): (() => void) => {
+    if (typeof EventSource === 'undefined') return () => {};
+    const source = new EventSource(url);
+    source.onopen = (): void => {
+        feed.connected = true;
+        feed.isError = false;
+    };
+    source.onerror = (): void => {
+        feed.connected = false;
+        feed.isError = source.readyState === EventSource.CLOSED;
+    };
+    source.onmessage = (event: MessageEvent<string>): void => {
+        feed.data = JSON.parse(event.data) as T;
+    };
+    feed.on = (name: string, handler: (data: T) => void): void => {
+        source.addEventListener(name, (event: MessageEvent<string>) => {
+            const data = JSON.parse(event.data) as T;
+            feed.data = data;
+            handler(data);
+        });
+    };
+    return (): void => {
+        source.close();
+        feed.connected = false;
+    };
+};
+
 export const setParam = (
     query: URLSearchParams,
     key: string,

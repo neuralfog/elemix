@@ -9,7 +9,7 @@ import { Component } from '@neuralfog/elemix';
 
 export class EmptyTrailingHoleApp extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'empty-trailing-hole-app'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((this.state.name));return `<p class="greet" data-t="${_h0[1]}">Hello ${_h0[0]}</p>`;})()}<button>fill</button></template></${this.$$__tag ?? 'empty-trailing-hole-app'}>`];
+return [`<${this.$$__tag ?? 'empty-trailing-hole-app'}><template shadowrootmode="open" shadowrootserializable="">${(() => {const _h0 = $__ssrHole((this.state.name));return `<p class="greet"><!--t:${_h0[1]}-->Hello ${_h0[0]}</p>`;})()}<button>fill</button></template></${this.$$__tag ?? 'empty-trailing-hole-app'}>`];
 }
 
     state = $__state<{ name: string }>({ name: '' });

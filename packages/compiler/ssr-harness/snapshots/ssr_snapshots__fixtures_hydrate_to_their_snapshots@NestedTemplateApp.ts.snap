@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/NestedTemplateApp.ts
 ---
-import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__child, $__defineComponent, $__sheet, $__state } from '@neuralfog/elemix/runtime';
 const _ft0 = $__template('<h2> </h2>');
 const _ft1 = $__template('<span class="chip"> </span>');
@@ -71,13 +71,13 @@ $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
 const _b1 = $__fence(_n0, 0);
 const _a2 = $__reanchor(_n0, _b1[0], _b1[1]);
-const _n3 = _n0.firstChild!.nextSibling!.nextSibling!.nextSibling!;
-const _n4 = _n3.nextSibling!;
-const _n5 = _n0.firstChild!.nextSibling!.nextSibling!;
-const _d6 = $__dynLens(_n5);
-const _v7 = $__splitRun(_n5.firstChild as Text, [0, 11], _d6);
-(_n3 as HTMLElement).onclick = (this.changeTitle);
-(_n4 as HTMLElement).onclick = (this.changeTag);
+const _n3 = _n0.firstChild!.nextSibling!.nextSibling!;
+const _d4 = $__lens(_n3);
+const _n5 = _n3.nextSibling!;
+const _n6 = _n5.nextSibling!;
+const _v7 = $__splitRun(_n3.firstChild as Text, [0, 11], _d4);
+(_n5 as HTMLElement).onclick = (this.changeTitle);
+(_n6 as HTMLElement).onclick = (this.changeTag);
 $__effect(() => {
 $__setText(_v7[0], ((this.chip)));
 });

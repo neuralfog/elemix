@@ -10,7 +10,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjElseText extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-else-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}"><!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)), () => ($__ssrTpl(`<i>E</i>`)))), `<!--]-->${(_h0[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-else-text'}>`];
+return [`<${this.$$__tag ?? 'mx-adj-else-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p><!--t:${_h0[1]}--><!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)), () => ($__ssrTpl(`<i>E</i>`)))), `<!--]-->${(_h0[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-else-text'}>`];
 }
 
     

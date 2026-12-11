@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/LifecycleChild.ts
 ---
-import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent, $__sheet } from '@neuralfog/elemix/runtime';
 import { Component } from '@neuralfog/elemix';
 
@@ -45,7 +45,7 @@ export class LifecycleChild extends Component<ChildProps> {
     }
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _d1 = $__dynLens(_n0);
+const _d1 = $__lens(_n0);
 const _v2 = $__splitRun(_n0.firstChild as Text, [13], _d1);
 $__effect(() => {
 $__setText(_v2[0], this.props.tick);

@@ -10,7 +10,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjTextBare extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-text-bare'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}">${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.off, () => ($__ssrTpl(`W`)))), `<!--]--></p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-text-bare'}>`];
+return [`<${this.$$__tag ?? 'mx-adj-text-bare'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p><!--t:${_h0[1]}-->${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.off, () => ($__ssrTpl(`W`)))), `<!--]--></p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-text-bare'}>`];
 }
 
     

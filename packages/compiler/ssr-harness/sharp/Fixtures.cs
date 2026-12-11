@@ -137,6 +137,12 @@ public sealed class Fixtures {
     [Get("/mx-adjacent-holes")]
     public Reply MxAdjacentHoles() => Reply.View("fixtures/MxAdjacentHoles");
 
+    [Get("/mx-user-data-t")]
+    public Reply MxUserDataT() => Reply.View("fixtures/MxUserDataT");
+
+    [Get("/mx-raw-text-holes")]
+    public Reply MxRawTextHoles() => Reply.View("fixtures/MxRawTextHoles");
+
     [Get("/mx-text-hole")]
     public Reply MxTextHole() => Reply.View("fixtures/MxTextHole");
 

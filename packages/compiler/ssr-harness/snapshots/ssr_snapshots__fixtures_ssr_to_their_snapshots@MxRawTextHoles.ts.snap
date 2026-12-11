@@ -1,0 +1,26 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxRawTextHoles.ts
+---
+import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class MxRawTextHoles extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-raw-text-holes'}><template shadowrootmode="open" shadowrootserializable=""><title>`, $__ssrText(`${(this.state.a) ?? ''} | ${(this.state.b) ?? ''}`), `</title><textarea>`, $__ssrText(`${(this.state.a) ?? ''} | ${(this.state.b) ?? ''}`), `</textarea><button id="swap">swap</button></template></${this.$$__tag ?? 'mx-raw-text-holes'}>`];
+}
+
+    state = $__state({ a: 'Ada', b: 'Lovelace' });
+
+    swap = (): void => {
+        const a = this.state.a;
+        this.state.a = this.state.b;
+        this.state.b = a;
+    };
+
+    
+}
+$__defineComponent('mx-raw-text-holes', MxRawTextHoles);
+MxRawTextHoles.prototype.$$__tag = 'mx-raw-text-holes';

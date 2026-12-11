@@ -1,11 +1,10 @@
 ---
 source: ssr-harness/ssr.rs
-assertion_line: 178
 expression: hydrate_method_text(&compiled)
 ---
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _d1 = $__dynLens(_n0);
+const _d1 = $__lens(_n0);
 const _v2 = $__splitRun(_n0.firstChild as Text, [9], _d1);
 (_n0 as HTMLElement).onclick = (this.increment);
 $__effect(() => {

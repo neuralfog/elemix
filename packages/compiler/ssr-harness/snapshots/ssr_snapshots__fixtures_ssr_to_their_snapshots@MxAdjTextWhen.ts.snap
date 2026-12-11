@@ -10,7 +10,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjTextWhen extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-text-when'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}">${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]--></p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-text-when'}>`];
+return [`<${this.$$__tag ?? 'mx-adj-text-when'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p><!--t:${_h0[1]}-->${(_h0[0]) || '<!---->'}<!--[-->`, ($__ssrWhen(adjacent.on, () => ($__ssrTpl(`<b>W</b>`)))), `<!--]--></p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-text-when'}>`];
 }
 
     

@@ -104,7 +104,7 @@ return [`<${this.$$__tag ?? 'status-app'}><template shadowrootmode="open" shadow
                     () => ($__ssrTpl(`<div class="card failed">✕ Build failed</div>`)),
                 ],
                 () => ($__ssrTpl(`<div class="card idle">Pick a status above</div>`)),
-            ])), `</div>${(() => {const _h0 = $__ssrHole((this.state.showLog ? 'Hide' : 'Show'));return `<button class="link" data-t="${_h0[1]}">${_h0[0]} log</button>`;})()} <!--[-->`, ($__ssrWhen(
+            ])), `</div>${(() => {const _h0 = $__ssrHole((this.state.showLog ? 'Hide' : 'Show'));return `<button class="link"><!--t:${_h0[1]}-->${_h0[0]} log</button>`;})()} <!--[-->`, ($__ssrWhen(
             this.state.showLog,
             () => ($__ssrTpl(`<pre class="log">status = `, $__ssrText(this.state.status), `</pre>`)),
         )), `<!--]--></template></${this.$$__tag ?? 'status-app'}>`];

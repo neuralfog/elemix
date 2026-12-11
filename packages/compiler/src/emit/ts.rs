@@ -47,12 +47,8 @@ impl Emitter for TsEmitter {
         format!("const {var} = document.createTextNode('');\n{anchor}.replaceWith({var});")
     }
 
-    fn dyn_lens(&self, var: &str, el: &str) -> String {
-        format!("const {var} = $__dynLens({el});")
-    }
-
-    fn root_lens(&self, var: &str, root: &str) -> String {
-        format!("const {var} = $__rootLens({root});")
+    fn lens(&self, var: &str, el: &str) -> String {
+        format!("const {var} = $__lens({el});")
     }
 
     fn split_run(&self, var: &str, el: &str, run: usize, statics: &[usize], lens: &str) -> String {

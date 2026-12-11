@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/ModelApp.ts
 ---
-import { $__dynLens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__model, $__onmodel, $__effect, $__setText, $__defineComponent, $__sheet, $__state } from '@neuralfog/elemix/runtime';
 import { Component, ref } from '@neuralfog/elemix';
 import type { Ref } from '@neuralfog/elemix/types';
@@ -74,19 +74,19 @@ const _t0 = $__template('<label>Name (<code>~model</code>) <input type="text"/><
 
 export class ModelApp extends Component {
 $$__hydrate(root: Node): void {
-const _n0 = root.firstChild!.firstChild!.nextSibling!.nextSibling!.nextSibling!;
-const _n1 = root.firstChild!.nextSibling!.nextSibling!.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
-const _n2 = root.firstChild!.nextSibling!;
-const _d3 = $__dynLens(_n2);
-const _v4 = $__splitRun(_n2.firstChild as Text, [7], _d3);
-const _n5 = _n2.nextSibling!.nextSibling!;
-const _d6 = $__dynLens(_n5);
-const _v7 = $__splitRun(_n5.firstChild as Text, [8], _d6);
-$__model(_n0 as HTMLInputElement, () => (this.state.name));
-$__model(_n1 as HTMLInputElement, () => (this.state.volume));
-$__onmodel(_n1 as HTMLInputElement, clamp);
+const _n0 = root.firstChild!.nextSibling!;
+const _d1 = $__lens(_n0);
+const _n2 = _n0.nextSibling!.nextSibling!;
+const _d3 = $__lens(_n2);
+const _n4 = root.firstChild!.firstChild!.nextSibling!.nextSibling!.nextSibling!;
+const _n5 = _n0.nextSibling!.firstChild!.nextSibling!.nextSibling!.nextSibling!.nextSibling!.nextSibling!;
+const _v6 = $__splitRun(_n0.firstChild as Text, [7], _d1);
+const _v7 = $__splitRun(_n2.firstChild as Text, [8], _d3);
+$__model(_n4 as HTMLInputElement, () => (this.state.name));
+$__model(_n5 as HTMLInputElement, () => (this.state.volume));
+$__onmodel(_n5 as HTMLInputElement, clamp);
 $__effect(() => {
-$__setText(_v4[0], (this.state.name.value || '…'));
+$__setText(_v6[0], (this.state.name.value || '…'));
 });
 $__effect(() => {
 $__setText(_v7[0], this.state.volume.value);

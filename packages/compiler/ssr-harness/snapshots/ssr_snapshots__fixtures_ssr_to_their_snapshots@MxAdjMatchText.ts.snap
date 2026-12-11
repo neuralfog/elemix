@@ -10,7 +10,7 @@ import { adjacent } from './mxAdjacent';
 
 export class MxAdjMatchText extends Component {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'mx-adj-match-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p data-t="${_h0[1]}"><!--[-->`, ($__ssrMatch(adjacent.mode, {
+return [`<${this.$$__tag ?? 'mx-adj-match-text'}><template shadowrootmode="open" shadowrootserializable="">`, (() => {const _h0 = $__ssrHole((adjacent.t));return [`<p><!--t:${_h0[1]}--><!--[-->`, ($__ssrMatch(adjacent.mode, {
                 a: () => ($__ssrTpl(`<b>MA</b>`)),
                 b: () => ($__ssrTpl(`MB`)),
             })), `<!--]-->${(_h0[0]) || '<!---->'}</p>`];})(), `</template></${this.$$__tag ?? 'mx-adj-match-text'}>`];

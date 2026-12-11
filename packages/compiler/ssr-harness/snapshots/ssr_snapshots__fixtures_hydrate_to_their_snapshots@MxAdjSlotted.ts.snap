@@ -3,7 +3,7 @@ source: ssr-harness/ssr_snapshots.rs
 expression: "compile_hydrate(&source, false).0"
 input_file: fixtures/MxAdjSlotted.ts
 ---
-import { $__dynLens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
+import { $__lens, $__splitRun, $__fence, $__reanchor, $__fresh } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__templateEl, $__cloneEl, $__child, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
 const _h0 = $__templateEl('<b>W</b>');
 const _h1 = $__templateEl('<i>V</i>');
@@ -19,21 +19,21 @@ const _t2 = $__templateEl('<i>V</i>');
 export class MxAdjSlotted extends Component {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
-const _b1 = $__fence(_n0, 0);
-const _b2 = $__fence(_n0, 1);
-const _a3 = $__reanchor(_n0, _b1[0], _b1[1]);
+const _d1 = $__lens(_n0);
+const _b2 = $__fence(_n0, 0);
+const _b3 = $__fence(_n0, 1);
 const _a4 = $__reanchor(_n0, _b2[0], _b2[1]);
-const _d5 = $__dynLens(_n0);
-const _v6 = $__splitRun(_n0.firstChild as Text, [0], _d5);
+const _a5 = $__reanchor(_n0, _b3[0], _b3[1]);
+const _v6 = $__splitRun(_n0.firstChild as Text, [0], _d1);
 $__effect(() => {
 $__setText(_v6[0], adjacent.t);
 });
 $__fresh(() => {
-$__child(_a3, () => (adjacent.on ? (() => {
+$__child(_a4, () => (adjacent.on ? (() => {
 const _r7 = $__cloneEl(_h0);
 return _r7;
 })() : ''));
-$__child(_a4, () => (adjacent.off ? (() => {
+$__child(_a5, () => (adjacent.off ? (() => {
 const _r8 = $__cloneEl(_h1);
 return _r8;
 })() : ''));
