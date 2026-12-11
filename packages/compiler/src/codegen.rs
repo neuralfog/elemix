@@ -92,15 +92,21 @@ pub fn generate_free(
     (ctx.decls, bodies)
 }
 
-pub fn generate_hydrate(statics: &[String], holes: &[String], emitter: &dyn Emitter) -> Generated {
+pub fn generate_hydrate_all(
+    templates: &[(Vec<String>, Vec<String>)],
+    emitter: &dyn Emitter,
+) -> (String, Vec<String>) {
     let mut ctx = Ctx::new("h");
-    let lines = hydrate_bind(statics, holes, "root", false, &mut ctx, emitter);
-    let mut body = lines.join("\n");
-    body.push('\n');
-    Generated {
-        decls: ctx.decls,
-        body,
-    }
+    let bodies = templates
+        .iter()
+        .map(|(statics, holes)| {
+            let mut body =
+                hydrate_bind(statics, holes, "root", false, &mut ctx, emitter).join("\n");
+            body.push('\n');
+            body
+        })
+        .collect();
+    (ctx.decls, bodies)
 }
 
 fn hydrate_bind(

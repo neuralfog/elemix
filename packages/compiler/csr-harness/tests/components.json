@@ -300,6 +300,10 @@
         "fixture": "MxUserDataT"
     },
     {
+        "tag": "mx-two-cards",
+        "fixture": "MxTwoCards"
+    },
+    {
         "tag": "mx-text-hole",
         "fixture": "MxTextHole"
     },

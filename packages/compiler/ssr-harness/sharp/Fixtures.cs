@@ -143,6 +143,9 @@ public sealed class Fixtures {
     [Get("/mx-raw-text-holes")]
     public Reply MxRawTextHoles() => Reply.View("fixtures/MxRawTextHoles");
 
+    [Get("/mx-two-cards")]
+    public Reply MxTwoCards() => Reply.View("fixtures/MxTwoCards");
+
     [Get("/mx-text-hole")]
     public Reply MxTextHole() => Reply.View("fixtures/MxTextHole");
 

@@ -116,17 +116,19 @@ pub fn compile_hydrate(source: &str, minify: bool) -> (String, Vec<Diagnostic>) 
     let comps = rewrite::plan_components(source);
     let emitter = emit::TsEmitter::new();
 
+    let templates: Vec<(Vec<String>, Vec<String>)> = comps
+        .iter()
+        .map(|c| (c.statics.clone(), c.holes.clone()))
+        .collect();
+    let (decls, bodies) = codegen::generate_hydrate_all(&templates, &emitter);
     let mut inserts: Vec<(usize, String)> = Vec::new();
-    let mut decls = String::new();
-    for comp in &comps {
-        let gen = codegen::generate_hydrate(&comp.statics, &comp.holes, &emitter);
-        decls.push_str(&gen.decls);
+    for (comp, body) in comps.iter().zip(&bodies) {
         let prelude = if comp.prelude.is_empty() {
             String::new()
         } else {
             format!("{}\n", comp.prelude)
         };
-        let method = format!("$$__hydrate(root: Node): void {{\n{prelude}{}}}", gen.body);
+        let method = format!("$$__hydrate(root: Node): void {{\n{prelude}{body}}}");
         inserts.push((comp.body_open, format!("\n{method}\n")));
     }
 
