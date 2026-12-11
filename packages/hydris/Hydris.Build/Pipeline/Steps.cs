@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using Hydris.QuickJs;
 
 namespace Hydris.Build.Pipeline;
@@ -206,6 +207,7 @@ internal sealed class ClientBundleStep : IBuildStep {
     public string Name => "client bundles";
 
     public async ValueTask RunAsync(BuildContext context, CancellationToken cancellationToken) {
+        var started = Stopwatch.StartNew();
         var clientDir = Path.Combine(context.Options.Root, "public", "_elemix");
         Directory.CreateDirectory(clientDir);
         var modules = context.Hydrate.ToDictionary(pair => pair.Key, pair => pair.Value.Code, StringComparer.Ordinal);
@@ -242,8 +244,7 @@ internal sealed class ClientBundleStep : IBuildStep {
             cancellationToken);
         context.HydrationBundles = lines.Count;
         Brand.Blank();
-        foreach (var line in lines)
-            Brand.Hydration($"public/_elemix/{line}");
+        Brand.Hydration(lines.Count, started.Elapsed);
     }
 }
 
@@ -251,6 +252,7 @@ internal sealed class BytecodeStep : IBuildStep {
     public string Name => "bytecode";
 
     public async ValueTask RunAsync(BuildContext context, CancellationToken cancellationToken) {
+        var started = Stopwatch.StartNew();
         var written = new ConcurrentBag<(string Path, long Size)>();
         await context.ForEachAsync(context.SsrBundles, async (js, token) => {
             var code = BytecodeCompiler.Compile(await File.ReadAllTextAsync(js, token));
@@ -263,13 +265,8 @@ internal sealed class BytecodeStep : IBuildStep {
         context.BytecodeFiles = written.Count;
         if (written.IsEmpty)
             return;
-        Brand.Blank();
-        foreach (var (path, size) in written.OrderBy(w => w.Path, StringComparer.Ordinal))
-            Brand.Bytecode(Relative(context, path), size);
+        Brand.Bytecode(written.Count, written.Sum(w => w.Size), started.Elapsed);
     }
-
-    internal static string Relative(BuildContext context, string path) =>
-        Path.GetRelativePath(context.Options.Root, path).Replace('\\', '/');
 }
 
 internal sealed class CompressStep : IBuildStep {
@@ -279,6 +276,7 @@ internal sealed class CompressStep : IBuildStep {
         var clientDir = Path.Combine(context.Options.Root, "public", "_elemix");
         if (!Directory.Exists(clientDir))
             return;
+        var started = Stopwatch.StartNew();
         var assets = Directory.GetFiles(clientDir, "*.js", SearchOption.AllDirectories);
         var results = new ConcurrentBag<(string Path, CompressResult Result)>();
         await context.ForEachAsync(assets, (asset, _) => {
@@ -288,12 +286,11 @@ internal sealed class CompressStep : IBuildStep {
 
         if (results.IsEmpty)
             return;
-        Brand.Blank();
-        foreach (var (path, result) in results.OrderBy(r => r.Path, StringComparer.Ordinal)) {
+        foreach (var (_, result) in results) {
             context.CompressedFrom += result.Raw;
             context.CompressedTo += result.Brotli;
-            Brand.Compress(BytecodeStep.Relative(context, path), result.Raw, result.Brotli);
         }
+        Brand.Compress(results.Count, context.CompressedFrom, context.CompressedTo, started.Elapsed);
     }
 }
 

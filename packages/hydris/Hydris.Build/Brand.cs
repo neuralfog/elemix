@@ -24,17 +24,17 @@ internal static class Brand {
 
     internal static void Blank() => Console.WriteLine();
 
-    internal static void Hydration(string path) =>
-        Console.WriteLine($"  {Paint("38;2;244;244;245", "[hydration]")} {Dim(path)}");
+    internal static void Hydration(int bundles, TimeSpan elapsed) =>
+        Console.WriteLine($"  {Paint("38;2;244;244;245", "[hydration]")} {Dim($"{bundles} bundle{Plural(bundles)} to public/_elemix")}  {Dim(Elapsed(elapsed))}");
 
     internal static void Timings(IEnumerable<(string Stage, TimeSpan Elapsed)> stages) =>
         Console.WriteLine($"  {Dim(string.Join("   ", stages.Select(s => $"{s.Stage} {Elapsed(s.Elapsed)}")))}");
 
-    internal static void Bytecode(string path, long size) =>
-        Console.WriteLine($"  {Green("[bytecode]")} {Dim(path)}  {Dim(Size(size))}");
+    internal static void Bytecode(int files, long size, TimeSpan elapsed) =>
+        Console.WriteLine($"  {Green("[bytecode]")} {Dim($"{files} view{Plural(files)}, {Size(size)}")}  {Dim(Elapsed(elapsed))}");
 
-    internal static void Compress(string path, long raw, long compressed) =>
-        Console.WriteLine($"  {Amber("[compress]")} {Dim(path)}  {Dim($"{Size(raw)} → ")}{Amber(Size(compressed))}");
+    internal static void Compress(int files, long raw, long compressed, TimeSpan elapsed) =>
+        Console.WriteLine($"  {Amber("[compress]")} {Dim($"{files} file{Plural(files)}, {Size(raw)} → ")}{Amber(Size(compressed))}  {Dim(Elapsed(elapsed))}");
 
     internal static void Summary(int views, int optimised, int hydrate, int bytecode, long compressedFrom, long compressedTo, TimeSpan elapsed) {
         var builder = new StringBuilder();
