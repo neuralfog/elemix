@@ -64,13 +64,13 @@ const appCss = `
 const _s1 = $__sheet(appCss);
 export class IconButtonApp extends Component {
 $$__hydrate(root: Node): void {
-const _n0 = root.firstChild!;
-const _n1 = _n0.nextSibling!;
-const _n2 = _n1.nextSibling!;
-(_n1 as HTMLElement).onclick = (this.setLabel);
-(_n2 as HTMLElement).onclick = (this.clearLabel);
+const _n3 = root.firstChild!;
+const _n4 = _n3.nextSibling!;
+const _n5 = _n4.nextSibling!;
+(_n4 as HTMLElement).onclick = (this.setLabel);
+(_n5 as HTMLElement).onclick = (this.clearLabel);
 $__effect(() => {
-$__setProp(_n0, 'label', this.state.label);
+$__setProp(_n3, 'label', this.state.label);
 });
 }
 

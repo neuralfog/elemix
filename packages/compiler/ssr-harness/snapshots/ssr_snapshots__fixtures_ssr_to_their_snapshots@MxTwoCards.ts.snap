@@ -1,0 +1,72 @@
+---
+source: ssr-harness/ssr_snapshots.rs
+expression: "compile_ssr(&source, false).0"
+input_file: fixtures/MxTwoCards.ts
+---
+import { $__ssrChild, $__ssrTpl, $__ssrWhen } from '@neuralfog/elemix/ssr-runtime';
+import { $__defineComponent, $__state, $__dep, $__track, $__trigger } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
+
+export class MxFirstCard extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-first-card'}><template shadowrootmode="open" shadowrootserializable=""><p class="first">`, ($__ssrWhen(this.open, () => ($__ssrTpl(`<b>first</b>`)))), `</p><button id="flip-first">flip</button></template></${this.$$__tag ?? 'mx-first-card'}>`];
+}
+
+    #__open = $__state(true);
+    #__open_dep = $__dep();
+    get open() {
+        $__track(this.#__open_dep);
+        return this.#__open;
+    }
+    set open(value) {
+        const next = $__state(value);
+        if (this.#__open === next) return;
+        this.#__open = next;
+        $__trigger(this.#__open_dep);
+    }
+
+    flip = (): void => {
+        this.open = !this.open;
+    };
+
+    
+}
+$__defineComponent('mx-first-card', MxFirstCard);
+MxFirstCard.prototype.$$__tag = 'mx-first-card';
+
+export class MxSecondCard extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-second-card'}><template shadowrootmode="open" shadowrootserializable=""><p class="second">`, ($__ssrWhen(this.open, () => ($__ssrTpl(`<i>second</i>`)))), `</p><button id="flip-second">flip</button></template></${this.$$__tag ?? 'mx-second-card'}>`];
+}
+
+    #__open = $__state(true);
+    #__open_dep = $__dep();
+    get open() {
+        $__track(this.#__open_dep);
+        return this.#__open;
+    }
+    set open(value) {
+        const next = $__state(value);
+        if (this.#__open === next) return;
+        this.#__open = next;
+        $__trigger(this.#__open_dep);
+    }
+
+    flip = (): void => {
+        this.open = !this.open;
+    };
+
+    
+}
+$__defineComponent('mx-second-card', MxSecondCard);
+MxSecondCard.prototype.$$__tag = 'mx-second-card';
+
+export class MxTwoCards extends Component {
+$$__ssr(): unknown[] {
+return [`<${this.$$__tag ?? 'mx-two-cards'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('mx-first-card', {}), $__ssrChild('mx-second-card', {}), `</template></${this.$$__tag ?? 'mx-two-cards'}>`];
+}
+
+    
+}
+$__defineComponent('mx-two-cards', MxTwoCards);
+MxTwoCards.prototype.$$__tag = 'mx-two-cards';
