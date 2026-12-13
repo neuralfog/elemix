@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace Hydris.Tests;
 
+[Collection("CookieSecret")]
 public sealed class ViewCacheDefaultTests : IDisposable {
     private sealed class CountingRenderer : IRenderer {
         public int Calls;

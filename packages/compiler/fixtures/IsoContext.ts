@@ -1,4 +1,4 @@
-import { Component, csrf, param, query, tpl } from '@neuralfog/elemix';
+import { Component, csrfToken, param, query, tpl } from '@neuralfog/elemix';
 import type { Template } from '@neuralfog/elemix/types';
 
 // #component
@@ -7,7 +7,7 @@ export class IsoContext extends Component {
         <div class="iso-ctx">
             <span class="token">${param('token') ?? '-'}</span>
             <span class="q">${query('q') ?? '-'}</span>
-            <span class="csrf">${csrf()}</span>
+            <span class="csrf">${csrfToken()}</span>
         </div>
     `;
 }

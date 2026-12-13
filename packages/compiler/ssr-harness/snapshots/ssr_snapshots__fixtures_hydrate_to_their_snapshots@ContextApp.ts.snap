@@ -5,7 +5,7 @@ input_file: fixtures/ContextApp.ts
 ---
 import { $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
-import { Component, csrf, param, query } from '@neuralfog/elemix';
+import { Component, csrfToken, param, query } from '@neuralfog/elemix';
 
 import { ContextDocument } from './ContextDocument';
 
@@ -26,7 +26,7 @@ $__effect(() => {
 $__setText(_n3, (query('q') ?? '-'));
 });
 $__effect(() => {
-$__setText(_n5, (csrf()));
+$__setText(_n5, (csrfToken()));
 });
 }
 
@@ -45,7 +45,7 @@ $__effect(() => {
 $__setText(_n4, (query('q') ?? '-'));
 });
 $__effect(() => {
-$__setText(_n5, (csrf()));
+$__setText(_n5, (csrfToken()));
 });
 return _r0;
 }

@@ -51,6 +51,8 @@ public sealed class Request(
         return FormBag ??= ParseQuery(System.Text.Encoding.UTF8.GetString(await ReadBodyAsync()));
     }
 
+    internal IReadOnlyDictionary<string, string>? Form => FormBag;
+
     public string? FormValue(string name) =>
         FormBag is not null && FormBag.TryGetValue(name, out var value) ? value : null;
 

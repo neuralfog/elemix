@@ -55,6 +55,7 @@ public sealed class Reply {
     private int Code;
     private PendingRender? Pending;
     private IEventPump? Streamer;
+    private Flash? Outgoing;
 
     private Reply(byte[] payload, HttpStatus status, ContentType contentType) {
         Payload = payload;
@@ -93,13 +94,56 @@ public sealed class Reply {
         };
     }
 
+    public Reply WithError(string field, string message, string bag = Flash.DefaultBag) {
+        ArgumentException.ThrowIfNullOrEmpty(field);
+        ArgumentException.ThrowIfNullOrEmpty(message);
+        ArgumentException.ThrowIfNullOrEmpty(bag);
+        (Outgoing ??= new Flash()).AddError(bag, field, message);
+        return this;
+    }
+
+    public Reply WithErrors(Contracts.ContractValidation errors, string bag = Flash.DefaultBag) =>
+        WithErrors(errors, static error => error.Message, bag);
+
+    public Reply WithErrors(
+        Contracts.ContractValidation errors,
+        Func<Contracts.ValidationError, string> describe,
+        string bag = Flash.DefaultBag) {
+        ArgumentNullException.ThrowIfNull(errors);
+        ArgumentNullException.ThrowIfNull(describe);
+        ArgumentException.ThrowIfNullOrEmpty(bag);
+        foreach (var error in errors.All)
+            WithError(error.Field, describe(error), bag);
+        return this;
+    }
+
+    public Reply WithInput(params string[] except) {
+        ArgumentNullException.ThrowIfNull(except);
+        (Outgoing ??= new Flash()).Input(except);
+        return this;
+    }
+
+    public Reply WithOld(string field, string? value) {
+        ArgumentException.ThrowIfNullOrEmpty(field);
+        (Outgoing ??= new Flash()).AddOld(field, value);
+        return this;
+    }
+
     internal void Materialize(Request request, DiContainer scope) {
+        if (Outgoing is { } outgoing) {
+            outgoing.Collect(request);
+            new CookieAuthority(request).SetCookie(this, Flash.CookieName, outgoing.Encode(), Flash.Options(request));
+        }
         if (Pending is not { } pending)
             return;
         Pending = null;
-        var stores = new CookieAuthority(request).Stores();
+        var authority = new CookieAuthority(request);
+        var incoming = authority.Get(Flash.CookieName) is { } raw ? Flash.Decode(raw) : null;
+        if (incoming is not null && Outgoing is null)
+            ClearCookie(Flash.CookieName, Flash.Options(request));
+        var stores = authority.Stores();
         var csrf = Csrf.Enabled ? scope.Get<ICsrf>().Issue(this) : string.Empty;
-        var context = RequestContext.Build(request, csrf);
+        var context = RequestContext.Build(request, csrf, incoming);
         if (pending.Cache == CacheMode.None) {
             HeaderMap[HeaderNames.CacheControl] = "no-store";
             Payload = Views.Render(pending.View, Context(pending.ViewData, stores, context));

@@ -34,6 +34,18 @@ public sealed class CsrfTests {
     }
 
     [Fact]
+    public void ContextCarriesTheConfiguredFieldName() {
+        var request = new Request(Method.Get, "/", new Dictionary<string, string>(), new HeaderDictionary());
+        try {
+            Csrf.Configure(secure: true, fieldName: "_token");
+            Assert.Contains("\"csrf\":\"masked\",\"csrfField\":\"_token\"", RequestContext.Build(request, "masked"));
+        } finally {
+            Csrf.Configure(secure: true);
+        }
+        Assert.Contains("\"csrfField\":\"_csrf\"", RequestContext.Build(request, "masked"));
+    }
+
+    [Fact]
     public async Task FormFieldTokenPasses() {
         Csrf.Configure(secure: true);
         var cookie = SignedCookie("abc123");

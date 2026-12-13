@@ -1,4 +1,4 @@
-import { Component, csrf, param, query, tpl } from '@neuralfog/elemix';
+import { Component, csrfToken, param, query, tpl } from '@neuralfog/elemix';
 import type { Template } from '@neuralfog/elemix/types';
 
 import { ContextDocument } from './ContextDocument';
@@ -12,7 +12,7 @@ export class ContextApp extends Component {
         <main>
             <p class="id">${param('id') ?? '-'}</p>
             <p class="q">${query('q') ?? '-'}</p>
-            <p class="csrf">${csrf()}</p>
+            <p class="csrf">${csrfToken()}</p>
         </main>
     `;
 }
