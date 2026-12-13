@@ -5,7 +5,7 @@ input_file: fixtures/IsoModuleState.ts
 ---
 import { $__ssrText } from '@neuralfog/elemix/ssr-runtime';
 import { $__defineComponent } from '@neuralfog/elemix/runtime';
-import { Component, param } from '@neuralfog/elemix';
+import { Component } from '@neuralfog/elemix';
 
 import { isoProbe } from './isoProbe';
 
@@ -14,11 +14,11 @@ export class IsoModuleState extends Component {
         this.seed();
     }
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'iso-module-state'}><template shadowrootmode="open" shadowrootserializable=""><div class="iso-module"><span class="count">`, $__ssrText(isoProbe.seen.length), `</span><span class="seen">`, $__ssrText(isoProbe.seen.join('|')), `</span><span class="token">`, $__ssrText(param('token') ?? '-'), `</span></div></template></${this.$$__tag ?? 'iso-module-state'}>`];
+return [`<${this.$$__tag ?? 'iso-module-state'}><template shadowrootmode="open" shadowrootserializable=""><div class="iso-module"><span class="count">`, $__ssrText(isoProbe.seen.length), `</span><span class="seen">`, $__ssrText(isoProbe.seen.join('|')), `</span><span class="token">`, $__ssrText(this.view.params.token ?? '-'), `</span></div></template></${this.$$__tag ?? 'iso-module-state'}>`];
 }
 
     seed(): void {
-        isoProbe.seen.push(param('token') ?? '-');
+        isoProbe.seen.push(this.view.params.token ?? '-');
     }
 
     

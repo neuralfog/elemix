@@ -11,7 +11,7 @@ import type { VData } from './ViewDataApp';
 
 export class ViewDataLeaf extends Component<unknown, VData> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'view-data-leaf'}><template shadowrootmode="open" shadowrootserializable=""><span class="leaf-name">`, $__ssrText(this.viewData.user.name), `</span></template></${this.$$__tag ?? 'view-data-leaf'}>`];
+return [`<${this.$$__tag ?? 'view-data-leaf'}><template shadowrootmode="open" shadowrootserializable=""><span class="leaf-name">`, $__ssrText(this.view.data.user.name), `</span></template></${this.$$__tag ?? 'view-data-leaf'}>`];
 }
 
     

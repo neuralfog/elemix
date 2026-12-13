@@ -21,11 +21,11 @@ export type RichData = {
 
 export class ViewDataRichApp extends Component<unknown, RichData> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'view-data-rich-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="rich"><span class="str">`, $__ssrText(this.viewData.str), `</span><span class="num">`, $__ssrText(this.viewData.num), `</span><span class="bool">`, $__ssrText(this.viewData.bool ? 'yes' : 'no'), `</span><span class="nil">`, $__ssrText(this.viewData.nil ?? 'none'), `</span><span class="tags">`, $__ssrText(this.viewData.tags.join(',')), `</span><span class="scores-len">`, $__ssrText(this.viewData.scores.length), `</span><span class="scores-sum">`, $__ssrText(this.viewData.scores.reduce(
+return [`<${this.$$__tag ?? 'view-data-rich-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="rich"><span class="str">`, $__ssrText(this.view.data.str), `</span><span class="num">`, $__ssrText(this.view.data.num), `</span><span class="bool">`, $__ssrText(this.view.data.bool ? 'yes' : 'no'), `</span><span class="nil">`, $__ssrText(this.view.data.nil ?? 'none'), `</span><span class="tags">`, $__ssrText(this.view.data.tags.join(',')), `</span><span class="scores-len">`, $__ssrText(this.view.data.scores.length), `</span><span class="scores-sum">`, $__ssrText(this.view.data.scores.reduce(
                 (a, b) => a + b,
                 0,
-            )), `</span><span class="obj-a">`, $__ssrText(this.viewData.obj.a), `</span><span class="obj-b">`, $__ssrText(this.viewData.obj.b), `</span><span class="deep">`, $__ssrText(this.viewData.nested.deep.value), `</span><ul class="rows">`, ($__ssrRepeat(
-                    this.viewData.rows,
+            )), `</span><span class="obj-a">`, $__ssrText(this.view.data.obj.a), `</span><span class="obj-b">`, $__ssrText(this.view.data.obj.b), `</span><span class="deep">`, $__ssrText(this.view.data.nested.deep.value), `</span><ul class="rows">`, ($__ssrRepeat(
+                    this.view.data.rows,
                     (row) => $__ssrTpl(`<li class="row">`, $__ssrText(row.id), `:`, $__ssrText(row.label), `</li>`),
                     (row) => row.id,
                 )), `</ul></div></template></${this.$$__tag ?? 'view-data-rich-app'}>`];

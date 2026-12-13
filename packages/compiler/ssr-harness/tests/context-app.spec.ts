@@ -25,9 +25,8 @@ test.describe('ContextApp (ambient request context)', () => {
         await expect(root.locator('.id')).toHaveText('alpha');
         await expect(root.locator('.q')).toHaveText('one');
 
-        const token = (
-            (await root.locator('.csrf').textContent()) ?? ''
-        ).trim();
+        const token =
+            (await root.locator('.csrf input').getAttribute('value')) ?? '';
         expect(token).toMatch(TOKEN);
         expect(html).toContain(token);
 
@@ -51,12 +50,18 @@ test.describe('ContextApp (ambient request context)', () => {
 
         await expect(root.locator('.id')).toHaveText('beta');
         await expect(root.locator('.q')).toHaveText('two');
-        await expect(root.locator('.csrf')).toHaveText(TOKEN);
+        await expect(root.locator('.csrf input')).toHaveAttribute(
+            'value',
+            TOKEN,
+        );
 
         await page.locator('#to-alpha').click();
         await expect(root.locator('.id')).toHaveText('alpha');
         await expect(root.locator('.q')).toHaveText('one');
-        await expect(root.locator('.csrf')).toHaveText(TOKEN);
+        await expect(root.locator('.csrf input')).toHaveAttribute(
+            'value',
+            TOKEN,
+        );
     });
 
     test('missing param/query fall back cleanly and csrf is a real token', async ({
@@ -74,7 +79,11 @@ test.describe('ContextApp (ambient request context)', () => {
         await expect(root.locator('.id')).toHaveText('solo');
         await expect(root.locator('.q')).toHaveText('-');
         expect(
-            ((await root.locator('.csrf').textContent()) ?? '').trim(),
+            (await root.locator('.csrf input').getAttribute('value')) ?? '',
         ).toMatch(TOKEN);
+        await expect(root.locator('.csrf input')).toHaveAttribute(
+            'name',
+            '_csrf',
+        );
     });
 });

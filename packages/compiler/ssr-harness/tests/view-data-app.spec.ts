@@ -1,7 +1,7 @@
 import { expect, test } from './strict';
 
 test.describe('ViewDataApp', () => {
-    test('viewData passed to Reply.view is readable via this.viewData at every depth, server-rendered and preserved on the client', async ({
+    test('viewData passed to Reply.view is readable via this.view.data at every depth, server-rendered and preserved on the client', async ({
         page,
     }) => {
         const response = await page.goto('/view-data-app');

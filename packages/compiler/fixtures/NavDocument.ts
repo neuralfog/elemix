@@ -10,14 +10,14 @@ export class NavDocument extends Component<unknown, Data> {
         <html lang="en">
             <head>
                 <meta charset="utf-8" />
-                <title>${this.viewData?.title ?? 'Nav'}</title>
-                <meta name="page" content="${this.viewData?.page ?? ''}" />
+                <title>${this.view.data?.title ?? 'Nav'}</title>
+                <meta name="page" content="${this.view.data?.page ?? ''}" />
                 <style id="nav-style">.nav{display:flex;gap:8px}</style>
                 <script
                     id="head-once"
                 >window.__headRuns=(window.__headRuns||0)+1;</script>
                 ${
-                    this.viewData?.page === 'about'
+                    this.view.data?.page === 'about'
                         ? tpl`
                             <meta name="about-only" content="yes" />
                             <style id="about-style">.about{color:red}</style>

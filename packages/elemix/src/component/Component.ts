@@ -9,7 +9,7 @@ import {
 } from '../runtime/reactive';
 import { $__island } from '../runtime/island';
 import { $__props } from '../runtime/props';
-import { $__viewData } from '../runtime/viewdata';
+import { $__view, type View } from '../runtime/view';
 import { $__hydrating, $__sheet } from '../runtime/dom';
 import type { Template } from '../types';
 
@@ -108,8 +108,8 @@ export class Component<
         return this.$$__props as ComponentProps;
     }
 
-    public get viewData(): ViewData {
-        return $__viewData<ViewData>();
+    public get view(): View<ViewData> {
+        return $__view<ViewData>();
     }
 
     public $$__initProps(): void {

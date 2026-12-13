@@ -11,7 +11,7 @@ type Data = { siteVersion: string };
 
 export class LatePropShell extends Component<unknown, Data> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'late-prop-shell'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('late-prop-nav', {version: (this.viewData.siteVersion)}), `<main id="main">`, $__ssrChild('late-prop-layout', {}, `<slot></slot>`), `</main>`, $__ssrChild('late-prop-footer', {}), `</template></${this.$$__tag ?? 'late-prop-shell'}>`];
+return [`<${this.$$__tag ?? 'late-prop-shell'}><template shadowrootmode="open" shadowrootserializable="">`, $__ssrChild('late-prop-nav', {version: (this.view.data.siteVersion)}), `<main id="main">`, $__ssrChild('late-prop-layout', {}, `<slot></slot>`), `</main>`, $__ssrChild('late-prop-footer', {}), `</template></${this.$$__tag ?? 'late-prop-shell'}>`];
 }
 
     

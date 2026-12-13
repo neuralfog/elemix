@@ -6,5 +6,5 @@ import type { VData } from './ViewDataApp';
 // #component
 export class ViewDataLeaf extends Component<unknown, VData> {
     template = (): Template =>
-        tpl`<span class="leaf-name">${this.viewData.user.name}</span>`;
+        tpl`<span class="leaf-name">${this.view.data.user.name}</span>`;
 }

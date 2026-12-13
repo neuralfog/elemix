@@ -3,18 +3,12 @@ export {
     raw,
     silo,
     viewData,
-    param,
-    query,
-    csrfToken,
-    csrfField,
-    error,
-    errors,
-    old,
 } from '@neuralfog/elemix';
 
 export const reactive = <T extends object>(value: T): T => value;
 
-import { $__viewData } from '@neuralfog/elemix/ssr-runtime';
+import { $__view } from '@neuralfog/elemix/ssr-runtime';
+import type { View } from '../runtime/view';
 
 type SlotChild = { getAttribute(attr: string): string | null };
 type FormInternals = { setFormValue(): void; setValidity(): void; form: null };
@@ -28,8 +22,8 @@ class SsrComponent<Props = unknown, ViewData = unknown> {
         return this.$$__props as Props;
     }
 
-    public get viewData(): ViewData {
-        return $__viewData<ViewData>();
+    public get view(): View<ViewData> {
+        return $__view<ViewData>();
     }
 
     public hasSlot(name: string): boolean {

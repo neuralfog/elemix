@@ -8,7 +8,7 @@ import type { VData } from './ViewDataApp';
 export class ViewDataMid extends Component<unknown, VData> {
     template = (): Template => tpl`
         <div class="mid">
-            <span class="count">${this.viewData.count}</span>
+            <span class="count">${this.view.data.count}</span>
             <view-data-leaf />
         </div>
     `;

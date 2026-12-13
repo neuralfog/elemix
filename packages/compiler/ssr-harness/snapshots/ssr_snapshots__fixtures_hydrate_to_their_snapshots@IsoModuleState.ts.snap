@@ -5,7 +5,7 @@ input_file: fixtures/IsoModuleState.ts
 ---
 import { $__text } from '@neuralfog/elemix/ssr-runtime/client';
 import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
-import { Component, param } from '@neuralfog/elemix';
+import { Component } from '@neuralfog/elemix';
 
 import { isoProbe } from './isoProbe';
 
@@ -29,12 +29,12 @@ $__effect(() => {
 $__setText(_n3, (isoProbe.seen.join('|')));
 });
 $__effect(() => {
-$__setText(_n5, (param('token') ?? '-'));
+$__setText(_n5, (this.view.params.token ?? '-'));
 });
 }
 
     seed(): void {
-        isoProbe.seen.push(param('token') ?? '-');
+        isoProbe.seen.push(this.view.params.token ?? '-');
     }
 
     $$__view(): DocumentFragment {
@@ -51,7 +51,7 @@ $__effect(() => {
 $__setText(_n4, (isoProbe.seen.join('|')));
 });
 $__effect(() => {
-$__setText(_n5, (param('token') ?? '-'));
+$__setText(_n5, (this.view.params.token ?? '-'));
 });
 return _r0;
 }

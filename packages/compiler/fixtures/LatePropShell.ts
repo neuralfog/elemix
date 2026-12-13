@@ -6,7 +6,7 @@ type Data = { siteVersion: string };
 // #component
 export class LatePropShell extends Component<unknown, Data> {
     template = (): Template => tpl`
-        <late-prop-nav :version=${this.viewData.siteVersion} />
+        <late-prop-nav :version=${this.view.data.siteVersion} />
         <main id="main">
             <late-prop-layout>
                 <slot></slot>

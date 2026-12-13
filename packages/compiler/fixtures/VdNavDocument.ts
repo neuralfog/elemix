@@ -10,7 +10,7 @@ export class VdNavDocument extends Component<unknown, Data> {
         <html lang="en">
             <head>
                 <meta charset="utf-8" />
-                <title>${this.viewData?.label ?? 'VD'}</title>
+                <title>${this.view.data?.label ?? 'VD'}</title>
             </head>
             <body>
                 <nav>

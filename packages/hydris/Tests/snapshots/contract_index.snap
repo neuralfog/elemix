@@ -2,6 +2,16 @@
 
 export type FieldError = { field: string; code: string; message: string };
 
+export const csrfToken = (): string => {
+    const text = document.getElementById('__hydris_context')?.textContent;
+    if (!text) return '';
+    try {
+        return (JSON.parse(text) as { csrf?: string }).csrf ?? '';
+    } catch {
+        return '';
+    }
+};
+
 export enum Method {
     Get = 'GET',
     Post = 'POST',

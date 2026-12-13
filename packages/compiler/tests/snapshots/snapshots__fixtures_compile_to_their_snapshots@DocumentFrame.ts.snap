@@ -18,7 +18,7 @@ export class DocumentFrame extends Component<unknown, Data> {
 const _r0 = $__clone(_t0);
 const _n1 = _r0.firstChild!.firstChild!.firstChild!.nextSibling!.firstChild!;
 $__effect(() => {
-$__setText(_n1, (this.viewData?.title ?? 'Harness Document'));
+$__setText(_n1, (this.view.data?.title ?? 'Harness Document'));
 });
 return _r0;
 }

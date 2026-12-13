@@ -50,40 +50,40 @@ const _n20 = $__text(_n19);
 const _n21 = _n19.nextSibling!;
 const _n22 = $__text(_n21);
 $__effect(() => {
-$__setText(_n4, this.viewData.str);
+$__setText(_n4, this.view.data.str);
 });
 $__effect(() => {
-$__setText(_n6, this.viewData.num);
+$__setText(_n6, this.view.data.num);
 });
 $__effect(() => {
-$__setText(_n8, (this.viewData.bool ? 'yes' : 'no'));
+$__setText(_n8, (this.view.data.bool ? 'yes' : 'no'));
 });
 $__effect(() => {
-$__setText(_n10, (this.viewData.nil ?? 'none'));
+$__setText(_n10, (this.view.data.nil ?? 'none'));
 });
 $__effect(() => {
-$__setText(_n12, (this.viewData.tags.join(',')));
+$__setText(_n12, (this.view.data.tags.join(',')));
 });
 $__effect(() => {
-$__setText(_n14, this.viewData.scores.length);
+$__setText(_n14, this.view.data.scores.length);
 });
 $__effect(() => {
-$__setText(_n16, (this.viewData.scores.reduce(
+$__setText(_n16, (this.view.data.scores.reduce(
                 (a, b) => a + b,
                 0,
             )));
 });
 $__effect(() => {
-$__setText(_n18, this.viewData.obj.a);
+$__setText(_n18, this.view.data.obj.a);
 });
 $__effect(() => {
-$__setText(_n20, this.viewData.obj.b);
+$__setText(_n20, this.view.data.obj.b);
 });
 $__effect(() => {
-$__setText(_n22, this.viewData.nested.deep.value);
+$__setText(_n22, this.view.data.nested.deep.value);
 });
 $__fresh(() => {
-$__list(_a2, () => (this.viewData.rows), (row) => row.id, (row) => {
+$__list(_a2, () => (this.view.data.rows), (row) => row.id, (row) => {
 const _r23 = $__cloneEl(_h0);
 const _n24 = _r23.firstChild!;
 const _n25 = _n24.nextSibling!.nextSibling!;
@@ -123,7 +123,7 @@ const _n18 = _n8.firstChild!;
 const _n19 = _n9.firstChild!;
 const _n20 = _n10.firstChild!;
 const _n21 = _n10.nextSibling!.firstChild!;
-$__list(_n21, () => (this.viewData.rows), (row) => row.id, (row) => {
+$__list(_n21, () => (this.view.data.rows), (row) => row.id, (row) => {
 const _r22 = $__cloneEl(_t1);
 const _n23 = _r22.firstChild!;
 const _n24 = _n23.nextSibling!.nextSibling!;
@@ -138,37 +138,37 @@ $__setText(_x26, row.label);
 return _r22;
 });
 $__effect(() => {
-$__setText(_n11, this.viewData.str);
+$__setText(_n11, this.view.data.str);
 });
 $__effect(() => {
-$__setText(_n12, this.viewData.num);
+$__setText(_n12, this.view.data.num);
 });
 $__effect(() => {
-$__setText(_n13, (this.viewData.bool ? 'yes' : 'no'));
+$__setText(_n13, (this.view.data.bool ? 'yes' : 'no'));
 });
 $__effect(() => {
-$__setText(_n14, (this.viewData.nil ?? 'none'));
+$__setText(_n14, (this.view.data.nil ?? 'none'));
 });
 $__effect(() => {
-$__setText(_n15, (this.viewData.tags.join(',')));
+$__setText(_n15, (this.view.data.tags.join(',')));
 });
 $__effect(() => {
-$__setText(_n16, this.viewData.scores.length);
+$__setText(_n16, this.view.data.scores.length);
 });
 $__effect(() => {
-$__setText(_n17, (this.viewData.scores.reduce(
+$__setText(_n17, (this.view.data.scores.reduce(
                 (a, b) => a + b,
                 0,
             )));
 });
 $__effect(() => {
-$__setText(_n18, this.viewData.obj.a);
+$__setText(_n18, this.view.data.obj.a);
 });
 $__effect(() => {
-$__setText(_n19, this.viewData.obj.b);
+$__setText(_n19, this.view.data.obj.b);
 });
 $__effect(() => {
-$__setText(_n20, this.viewData.nested.deep.value);
+$__setText(_n20, this.view.data.nested.deep.value);
 });
 return _r0;
 }

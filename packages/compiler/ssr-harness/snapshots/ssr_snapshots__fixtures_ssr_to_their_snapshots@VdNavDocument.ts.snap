@@ -13,7 +13,7 @@ type Data = { label?: string };
 export class VdNavDocument extends Component<unknown, Data> {
     static $$__noShadow = true;
 $$__ssr(): unknown[] {
-return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $__ssrText(this.viewData?.label ?? 'VD'), `</title></head><body><nav>`, $__ssrChild('nav-link', {}, `<a id="to-a" href="/vd-nav-a">A</a>`, ` route="/vd-nav-a"`), $__ssrChild('nav-link', {}, `<a id="to-b" href="/vd-nav-b">B</a>`, ` route="/vd-nav-b"`), `</nav><slot></slot></body></html>`];
+return [`<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>`, $__ssrText(this.view.data?.label ?? 'VD'), `</title></head><body><nav>`, $__ssrChild('nav-link', {}, `<a id="to-a" href="/vd-nav-a">A</a>`, ` route="/vd-nav-a"`), $__ssrChild('nav-link', {}, `<a id="to-b" href="/vd-nav-b">B</a>`, ` route="/vd-nav-b"`), `</nav><slot></slot></body></html>`];
 }
 
     

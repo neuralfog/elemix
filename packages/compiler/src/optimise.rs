@@ -859,7 +859,7 @@ fn has_bare_this_hasslot(body: &[char]) -> bool {
 
 fn has_own_this(body: &[char]) -> bool {
     let pat = to_chars("this");
-    let shared = to_chars("this.viewData");
+    let shared = to_chars("this.view");
     let mut pos = 0;
     while let Some(at) = index_of(body, &pat, pos) {
         pos = at + 1;

@@ -14,7 +14,7 @@ export class LatePropShell extends Component<unknown, Data> {
 $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!;
 $__effect(() => {
-$__setProp(_n0, 'version', this.viewData.siteVersion);
+$__setProp(_n0, 'version', this.view.data.siteVersion);
 });
 }
 
@@ -22,7 +22,7 @@ $__setProp(_n0, 'version', this.viewData.siteVersion);
 const _r0 = $__clone(_t0);
 const _n1 = _r0.firstChild!;
 $__effect(() => {
-$__setProp(_n1, 'version', this.viewData.siteVersion);
+$__setProp(_n1, 'version', this.view.data.siteVersion);
 });
 return _r0;
 }

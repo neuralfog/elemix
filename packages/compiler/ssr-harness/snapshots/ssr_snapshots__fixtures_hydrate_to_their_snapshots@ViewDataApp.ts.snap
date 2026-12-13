@@ -22,7 +22,7 @@ $$__hydrate(root: Node): void {
 const _n0 = root.firstChild!.firstChild!;
 const _n1 = $__text(_n0);
 $__effect(() => {
-$__setText(_n1, this.viewData.title);
+$__setText(_n1, this.view.data.title);
 });
 }
 
@@ -30,7 +30,7 @@ $__setText(_n1, this.viewData.title);
 const _r0 = $__clone(_t0);
 const _n1 = _r0.firstChild!.firstChild!.firstChild!;
 $__effect(() => {
-$__setText(_n1, this.viewData.title);
+$__setText(_n1, this.view.data.title);
 });
 return _r0;
 }

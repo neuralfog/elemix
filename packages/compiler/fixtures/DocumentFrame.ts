@@ -11,7 +11,7 @@ export class DocumentFrame extends Component<unknown, Data> {
         <html lang="en">
             <head>
                 <meta charset="utf-8" />
-                <title>${this.viewData?.title ?? 'Harness Document'}</title>
+                <title>${this.view.data?.title ?? 'Harness Document'}</title>
             </head>
             <body>
                 <document-chrome id="chrome"></document-chrome>

@@ -4,7 +4,7 @@ expression: compile(&source)
 input_file: fixtures/AttackProbe.ts
 ---
 import { $__template, $__clone, $__effect, $__setText, $__setAttr, $__defineComponent } from '@neuralfog/elemix/runtime';
-import { Component, param } from '@neuralfog/elemix';
+import { Component } from '@neuralfog/elemix';
 
 const _t0 = $__template('<div class="attack"><span class="text"> </span><a class="attr">link</a><input class="val"/></div>');
 
@@ -16,13 +16,13 @@ const _n2 = _n1.firstChild!;
 const _n3 = _n1.nextSibling!;
 const _n4 = _n3.nextSibling!;
 $__effect(() => {
-$__setText(_n2, (param('p') ?? ''));
+$__setText(_n2, (this.view.params.p ?? ''));
 });
 $__effect(() => {
-$__setAttr(_n3, 'title', (param('p') ?? ''));
+$__setAttr(_n3, 'title', (this.view.params.p ?? ''));
 });
 $__effect(() => {
-$__setAttr(_n4, 'value', (param('p') ?? ''));
+$__setAttr(_n4, 'value', (this.view.params.p ?? ''));
 });
 return _r0;
 }

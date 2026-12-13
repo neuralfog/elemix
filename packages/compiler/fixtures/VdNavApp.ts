@@ -11,6 +11,6 @@ export class VdNavApp extends Component<unknown, Data> {
     document = VdNavDocument;
 
     template = (): Template => tpl`
-        <main id="page">${this.viewData.label}</main>
+        <main id="page">${this.view.data.label}</main>
     `;
 }

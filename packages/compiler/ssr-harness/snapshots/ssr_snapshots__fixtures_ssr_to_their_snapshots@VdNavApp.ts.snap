@@ -13,7 +13,7 @@ type Data = { label: string };
 
 export class VdNavApp extends Component<unknown, Data> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'vd-nav-app'}><template shadowrootmode="open" shadowrootserializable=""><main id="page">`, $__ssrText(this.viewData.label), `</main></template></${this.$$__tag ?? 'vd-nav-app'}>`];
+return [`<${this.$$__tag ?? 'vd-nav-app'}><template shadowrootmode="open" shadowrootserializable=""><main id="page">`, $__ssrText(this.view.data.label), `</main></template></${this.$$__tag ?? 'vd-nav-app'}>`];
 }
 
 

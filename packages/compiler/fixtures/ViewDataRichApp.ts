@@ -18,22 +18,22 @@ export type RichData = {
 export class ViewDataRichApp extends Component<unknown, RichData> {
     template = (): Template => tpl`
         <div class="rich">
-            <span class="str">${this.viewData.str}</span>
-            <span class="num">${this.viewData.num}</span>
-            <span class="bool">${this.viewData.bool ? 'yes' : 'no'}</span>
-            <span class="nil">${this.viewData.nil ?? 'none'}</span>
-            <span class="tags">${this.viewData.tags.join(',')}</span>
-            <span class="scores-len">${this.viewData.scores.length}</span>
-            <span class="scores-sum">${this.viewData.scores.reduce(
+            <span class="str">${this.view.data.str}</span>
+            <span class="num">${this.view.data.num}</span>
+            <span class="bool">${this.view.data.bool ? 'yes' : 'no'}</span>
+            <span class="nil">${this.view.data.nil ?? 'none'}</span>
+            <span class="tags">${this.view.data.tags.join(',')}</span>
+            <span class="scores-len">${this.view.data.scores.length}</span>
+            <span class="scores-sum">${this.view.data.scores.reduce(
                 (a, b) => a + b,
                 0,
             )}</span>
-            <span class="obj-a">${this.viewData.obj.a}</span>
-            <span class="obj-b">${this.viewData.obj.b}</span>
-            <span class="deep">${this.viewData.nested.deep.value}</span>
+            <span class="obj-a">${this.view.data.obj.a}</span>
+            <span class="obj-b">${this.view.data.obj.b}</span>
+            <span class="deep">${this.view.data.nested.deep.value}</span>
             <ul class="rows">
                 ${repeat(
-                    this.viewData.rows,
+                    this.view.data.rows,
                     (row) => tpl`<li class="row">${row.id}:${row.label}</li>`,
                     (row) => row.id,
                 )}

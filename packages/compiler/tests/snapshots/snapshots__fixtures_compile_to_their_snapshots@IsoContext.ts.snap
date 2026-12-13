@@ -3,10 +3,10 @@ source: tests/snapshots.rs
 expression: compile(&source)
 input_file: fixtures/IsoContext.ts
 ---
-import { $__template, $__clone, $__effect, $__setText, $__defineComponent } from '@neuralfog/elemix/runtime';
-import { Component, csrfToken, param, query } from '@neuralfog/elemix';
+import { $__template, $__clone, $__child, $__effect, $__setText, $__html, $__defineComponent } from '@neuralfog/elemix/runtime';
+import { Component } from '@neuralfog/elemix';
 
-const _t0 = $__template('<div class="iso-ctx"><span class="token"> </span><span class="q"> </span><span class="csrf"> </span></div>');
+const _t0 = $__template('<div class="iso-ctx"><span class="token"> </span><span class="q"> </span><form class="csrf"><!----></form></div>');
 
 export class IsoContext extends Component {
     $$__view(): DocumentFragment {
@@ -16,14 +16,12 @@ const _n2 = _n1.nextSibling!;
 const _n3 = _n1.firstChild!;
 const _n4 = _n2.firstChild!;
 const _n5 = _n2.nextSibling!.firstChild!;
+$__child(_n5, () => ($__html(this.view.csrfField)));
 $__effect(() => {
-$__setText(_n3, (param('token') ?? '-'));
+$__setText(_n3, (this.view.params.token ?? '-'));
 });
 $__effect(() => {
-$__setText(_n4, (query('q') ?? '-'));
-});
-$__effect(() => {
-$__setText(_n5, (csrfToken()));
+$__setText(_n4, (this.view.query.q ?? '-'));
 });
 return _r0;
 }

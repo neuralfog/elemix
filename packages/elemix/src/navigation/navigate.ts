@@ -1,4 +1,4 @@
-import { $__resetContext } from '../runtime/context';
+import { $__resetContext } from '../runtime/view';
 import { $__resetModuleStates } from '../runtime/hydrate';
 import { $__resetViewData } from '../runtime/viewdata';
 import { navSanitizerConfig } from './NavSanitizer';

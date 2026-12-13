@@ -12,7 +12,7 @@ import type { VData } from './ViewDataApp';
 
 export class ViewDataMid extends Component<unknown, VData> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'view-data-mid'}><template shadowrootmode="open" shadowrootserializable=""><div class="mid"><span class="count">`, $__ssrText(this.viewData.count), `</span>`, $__ssrChild('view-data-leaf', {}), `</div></template></${this.$$__tag ?? 'view-data-mid'}>`];
+return [`<${this.$$__tag ?? 'view-data-mid'}><template shadowrootmode="open" shadowrootserializable=""><div class="mid"><span class="count">`, $__ssrText(this.view.data.count), `</span>`, $__ssrChild('view-data-leaf', {}), `</div></template></${this.$$__tag ?? 'view-data-mid'}>`];
 }
 
     

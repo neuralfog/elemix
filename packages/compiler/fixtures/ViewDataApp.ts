@@ -13,7 +13,7 @@ export type VData = {
 export class ViewDataApp extends Component<unknown, VData> {
     template = (): Template => tpl`
         <div class="app">
-            <h1 class="title">${this.viewData.title}</h1>
+            <h1 class="title">${this.view.data.title}</h1>
             <view-data-mid />
         </div>
     `;

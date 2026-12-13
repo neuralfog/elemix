@@ -17,7 +17,7 @@ export type VData = {
 
 export class ViewDataApp extends Component<unknown, VData> {
 $$__ssr(): unknown[] {
-return [`<${this.$$__tag ?? 'view-data-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="app"><h1 class="title">`, $__ssrText(this.viewData.title), `</h1>`, $__ssrChild('view-data-mid', {}), `</div></template></${this.$$__tag ?? 'view-data-app'}>`];
+return [`<${this.$$__tag ?? 'view-data-app'}><template shadowrootmode="open" shadowrootserializable=""><div class="app"><h1 class="title">`, $__ssrText(this.view.data.title), `</h1>`, $__ssrChild('view-data-mid', {}), `</div></template></${this.$$__tag ?? 'view-data-app'}>`];
 }
 
     
