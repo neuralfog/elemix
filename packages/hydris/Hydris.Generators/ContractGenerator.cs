@@ -123,6 +123,8 @@ public sealed class ContractGenerator : IIncrementalGenerator {
             EmitValidate(sb, type, members);
             sb.AppendLine();
             EmitParse(sb, type);
+            sb.AppendLine();
+            EmitParseForm(sb, type, members);
         }
         sb.AppendLine("    }");
         if (ns is not null)
@@ -168,6 +170,19 @@ public sealed class ContractGenerator : IIncrementalGenerator {
         sb.AppendLine("                errors.Add(\"\", \"invalid\", \"The request body has a field of the wrong type.\");");
         sb.AppendLine("                return null;");
         sb.AppendLine("            }");
+        sb.AppendLine("        }");
+    }
+
+    private static void EmitParseForm(StringBuilder sb, INamedTypeSymbol type, IReadOnlyList<Member> members) {
+        var typeName = type.Name;
+        sb.Append("        public static ").Append(typeName).AppendLine(" ParseForm(global::System.Collections.Generic.IReadOnlyDictionary<string, string> form, global::Hydris.Contracts.ContractValidation errors)");
+        sb.AppendLine("        {");
+        foreach (var member in members)
+            FormRead.EmitMember(sb, "            ", member.Type, member.Local, member.Wire);
+        var arguments = string.Join(", ", members.Select(m => m.Local));
+        sb.Append("            var value = new ").Append(typeName).Append('(').Append(arguments).AppendLine(");");
+        sb.AppendLine("            Validate(value, errors);");
+        sb.AppendLine("            return value;");
         sb.AppendLine("        }");
     }
 

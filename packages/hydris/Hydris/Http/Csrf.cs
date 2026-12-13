@@ -7,20 +7,24 @@ namespace Hydris.Http;
 public sealed class Csrf(Request request, CookieAuthority authority) : ICsrf {
     private const string DefaultCookieName = "hydris_csrf";
     private const string DefaultHeaderName = HeaderNames.XHydrisCsrf;
+    private const string DefaultFieldName = "_csrf";
 
     internal static bool Enabled { get; private set; }
     internal static bool Secure { get; private set; } = true;
     internal static string CookieName { get; private set; } = DefaultCookieName;
     internal static string HeaderName { get; private set; } = DefaultHeaderName;
+    internal static string FieldName { get; private set; } = DefaultFieldName;
 
     internal static void Configure(
         bool secure,
         string? cookieName = null,
-        string? headerName = null
+        string? headerName = null,
+        string? fieldName = null
     ) {
         Secure = secure;
         CookieName = cookieName ?? DefaultCookieName;
         HeaderName = headerName ?? DefaultHeaderName;
+        FieldName = fieldName ?? DefaultFieldName;
     }
 
     internal static void Enable() => Enabled = true;
@@ -44,7 +48,7 @@ public sealed class Csrf(Request request, CookieAuthority authority) : ICsrf {
 
     public bool Verify() {
         var cookie = authority.Get(CookieName);
-        var submitted = request.Header(HeaderName);
+        var submitted = request.Header(HeaderName) ?? request.FormValue(FieldName);
         if (cookie is null || submitted is null)
             return false;
         var unmasked = Unmask(submitted);

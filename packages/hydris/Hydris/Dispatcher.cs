@@ -58,7 +58,10 @@ internal sealed class Dispatcher(
                     : new NotFoundException();
             }
 
-            if (Csrf.Enabled && IsUnsafe(method) && !match.NoCsrf && !scope.Get<ICsrf>().Verify()) {
+            var guarded = Csrf.Enabled && IsUnsafe(method) && !match.NoCsrf;
+            if (guarded && request.IsForm)
+                await request.ReadFormAsync();
+            if (guarded && !scope.Get<ICsrf>().Verify()) {
                 reply = Reply.Text("CSRF token mismatch.").Status(Status.PageExpired);
             } else {
                 var chain = Chain(middlewares, match.Middlewares);

@@ -20,6 +20,13 @@ internal sealed partial record StrictReq(string Name);
 [Contract]
 internal sealed partial record Painted(string Shade, bool On, string Id);
 
+[Contract]
+internal sealed partial record FormReq(
+    [Hydris.Validation.Filled] string Name,
+    int Age,
+    bool Agree,
+    string? Note);
+
 [Handler]
 internal sealed class GenBind {
     [Get("/gen-bind/user/:id")]
@@ -41,6 +48,13 @@ internal sealed class GenBind {
 
     [Post("/gen-bind/endpoint")]
     public Reply Endpoint(StrictReq input) => Reply.Json(new GenEcho(input.Name, 7));
+
+    [Post("/gen-bind/form")]
+    public Reply Form(FormReq input) => Reply.Json(new GenEcho($"{input.Name}|{input.Agree}|{input.Note ?? "none"}", input.Age));
+
+    [Post("/gen-bind/form-errors")]
+    public Reply FormErrors(FormReq input, ContractValidation errors) =>
+        Reply.Json(new GenEcho(errors.Failed ? $"failed:{errors.For("name")}" : $"ok:{input.Name}", errors.All.Count));
 
     [Get("/gen-bind/paint")]
     [Action]

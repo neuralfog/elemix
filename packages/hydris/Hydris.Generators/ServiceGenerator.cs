@@ -223,9 +223,14 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
                 continue;
             }
 
+            if (IsValidation(parameter.Type)) {
+                args.Add("errors");
+                continue;
+            }
+
             if (IsContract(parameter.Type)) {
-                builder.Append("byte[] __body = await request.ReadBodyAsync(); ");
-                builder.Append(type).Append("? ").Append(arg).Append(" = ").Append(type).Append(".Parse(__body, errors); ");
+                builder.Append(type).Append("? ").Append(arg).Append(" = request.IsForm ? ").Append(type).Append(".ParseForm(await request.ReadFormAsync(), errors) : ")
+                    .Append(type).Append(".Parse(await request.ReadBodyAsync(), errors); ");
                 builder.Append("if (").Append(arg).Append(" is null) return errors.ToReply(); ");
             } else {
                 var route = routeParams.Contains(parameter.Name);
@@ -240,7 +245,7 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
             args.Add(arg);
         }
 
-        if (needsRequest)
+        if (needsRequest && !method.Parameters.Any(p => IsValidation(p.Type)))
             builder.Append("if (errors.Failed) ").Append(Return("errors.ToReply()", async)).Append(' ');
         builder.Append(resultType).Append(" result = ").Append(call).Append(method.Name).Append('(').Append(string.Join(", ", args)).Append("); ");
         builder.Append(Return("result", async)).Append(" });");
@@ -321,7 +326,7 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
             return;
         }
 
-        var parse = TryParseExpr(core);
+        var parse = FormRead.TryParseExpr(core);
         builder.Append(full).Append(' ').Append(arg).Append(" = default; ");
         if (parse is null)
             return;
@@ -332,36 +337,13 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
         builder.Append("errors.Add(\"").Append(name).Append("\", \"invalid\", \"").Append(name).Append(" is invalid.\"); } } ");
     }
 
-    private static string? TryParseExpr(ITypeSymbol type) {
-        if (type.TypeKind == TypeKind.Enum)
-            return "global::System.Enum.TryParse<" + type.ToDisplayString(FullyQualified) + ">";
-        var full = type.ToDisplayString(FullyQualified);
-        return type.SpecialType switch {
-            SpecialType.System_Int32 => "int.TryParse",
-            SpecialType.System_Int64 => "long.TryParse",
-            SpecialType.System_Int16 => "short.TryParse",
-            SpecialType.System_Byte => "byte.TryParse",
-            SpecialType.System_SByte => "sbyte.TryParse",
-            SpecialType.System_UInt16 => "ushort.TryParse",
-            SpecialType.System_UInt32 => "uint.TryParse",
-            SpecialType.System_UInt64 => "ulong.TryParse",
-            SpecialType.System_Single => "float.TryParse",
-            SpecialType.System_Double => "double.TryParse",
-            SpecialType.System_Decimal => "decimal.TryParse",
-            SpecialType.System_Boolean => "bool.TryParse",
-            _ => full switch {
-                "global::System.Guid" => "global::System.Guid.TryParse",
-                "global::System.DateTime" => "global::System.DateTime.TryParse",
-                "global::System.DateTimeOffset" => "global::System.DateTimeOffset.TryParse",
-                _ => null,
-            },
-        };
-    }
-
     private static ITypeSymbol? UnwrapNullable(ITypeSymbol type) =>
         type is INamedTypeSymbol named && named.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T
             ? named.TypeArguments[0]
             : null;
+
+    private static bool IsValidation(ITypeSymbol type) =>
+        type.ToDisplayString(FullyQualified) == "global::Hydris.Contracts.ContractValidation";
 
     private static bool IsContract(ITypeSymbol type) =>
         type.GetAttributes().Any(static a => a.AttributeClass?.ToDisplayString() == "Hydris.Contracts.ContractAttribute");

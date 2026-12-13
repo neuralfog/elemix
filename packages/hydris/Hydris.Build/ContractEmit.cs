@@ -301,6 +301,11 @@ internal static class ContractEmit {
         return new ActionDef("Get", path, Camel(method.Identifier.Text), parameters, item);
     }
 
+    private static bool IsValidation(TypeSyntax type) =>
+        type is IdentifierNameSyntax { Identifier.Text: "ContractValidation" }
+            or QualifiedNameSyntax { Right.Identifier.Text: "ContractValidation" }
+            or AliasQualifiedNameSyntax { Name.Identifier.Text: "ContractValidation" };
+
     private static bool IsCancellation(TypeSyntax type) =>
         type is IdentifierNameSyntax { Identifier.Text: "CancellationToken" }
             or QualifiedNameSyntax { Right.Identifier.Text: "CancellationToken" }
@@ -606,7 +611,7 @@ internal static class ContractEmit {
 
         var parameters = new List<ParamDef>();
         foreach (var parameter in method.ParameterList.Parameters) {
-            if (parameter.Type is null || IsCancellation(parameter.Type))
+            if (parameter.Type is null || IsCancellation(parameter.Type) || IsValidation(parameter.Type))
                 continue;
             parameters.Add(new ParamDef(Camel(parameter.Identifier.Text), parameter.Type.ToString()));
         }

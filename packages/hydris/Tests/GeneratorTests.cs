@@ -9,19 +9,86 @@ using Microsoft.AspNetCore.Http;
 namespace Hydris.Tests;
 
 public sealed class GeneratorTests {
-    private static async Task<Reply> Dispatch(Method method, string path, string? query = null, string? body = null) {
+    private static async Task<Reply> Dispatch(Method method, string path, string? query = null, string? body = null, string? contentType = null) {
         var container = new DiContainer().AddServices();
         var router = new Router();
         router.MapRoutes();
 
         var match = router.Match(method, path)!;
-        var request = new Request(method, match.Path, match.Params, new HeaderDictionary());
+        var headers = new HeaderDictionary();
+        if (contentType is not null)
+            headers["Content-Type"] = contentType;
+        var request = new Request(method, match.Path, match.Params, headers);
         if (query is not null)
             request.Query = query;
         if (body is not null)
             request.BodyStream = new MemoryStream(Encoding.UTF8.GetBytes(body));
         await using var scope = CoreServiceProvider.RequestScope(container, request);
         return await match.Handler(scope);
+    }
+
+    private const string Form = "application/x-www-form-urlencoded";
+
+    [Fact]
+    public async Task FormBodyBindsContract() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form", body: "name=Ada+L%C3%B3pez&age=36&agree=on", contentType: Form);
+
+        Assert.Equal(200, reply.StatusCode);
+        var json = Encoding.UTF8.GetString(reply.Content);
+        Assert.Contains("\"value\":\"Ada L\\u00F3pez|True|none\"", json);
+        Assert.Contains("\"number\":36", json);
+    }
+
+    [Fact]
+    public async Task FormBodyWithCharsetBindsContract() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form", body: "name=Ada&age=1&note=hi", contentType: Form + "; charset=UTF-8");
+
+        Assert.Equal(200, reply.StatusCode);
+        Assert.Contains("\"value\":\"Ada|False|hi\"", Encoding.UTF8.GetString(reply.Content));
+    }
+
+    [Fact]
+    public async Task FormBodyValidationReturns400WithFieldErrors() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form", body: "name=&age=old", contentType: Form);
+
+        Assert.Equal(400, reply.StatusCode);
+        var json = Encoding.UTF8.GetString(reply.Content);
+        Assert.Contains("\"field\":\"name\"", json);
+        Assert.Contains("\"field\":\"age\"", json);
+    }
+
+    [Fact]
+    public async Task FormBodyMissingFieldIsRequired() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form", body: "age=3", contentType: Form);
+
+        Assert.Equal(400, reply.StatusCode);
+        Assert.Contains("\"code\":\"required\"", Encoding.UTF8.GetString(reply.Content));
+    }
+
+    [Fact]
+    public async Task HandlerTakingValidationGetsTheErrors() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form-errors", body: "name=&age=2", contentType: Form);
+
+        Assert.Equal(200, reply.StatusCode);
+        var json = Encoding.UTF8.GetString(reply.Content);
+        Assert.Contains("\"value\":\"failed:", json);
+        Assert.Contains("\"number\":1", json);
+    }
+
+    [Fact]
+    public async Task HandlerTakingValidationRunsWhenValid() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form-errors", body: "name=Ada&age=2", contentType: Form);
+
+        Assert.Equal(200, reply.StatusCode);
+        Assert.Contains("\"value\":\"ok:Ada\"", Encoding.UTF8.GetString(reply.Content));
+    }
+
+    [Fact]
+    public async Task JsonBodyStillBindsOnFormRoute() {
+        var reply = await Dispatch(Method.Post, "/gen-bind/form", body: "{\"name\":\"Ada\",\"age\":3,\"agree\":true,\"note\":\"hi\"}");
+
+        Assert.Equal(200, reply.StatusCode);
+        Assert.Contains("\"value\":\"Ada|True|hi\"", Encoding.UTF8.GetString(reply.Content));
     }
 
     [Fact]

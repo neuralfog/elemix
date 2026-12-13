@@ -18,6 +18,20 @@ public sealed class RequestBodyTests {
     }
 
     [Fact]
+    public async Task BodyCanBeReadTwice() {
+        var body = Encoding.UTF8.GetBytes("a=1");
+        var request = Make(body, body.Length);
+        Assert.Equal(body, await request.ReadBodyAsync());
+        Assert.Equal(body, await request.ReadBodyAsync());
+    }
+
+    [Fact]
+    public async Task FormIsEmptyWithoutFormContentType() {
+        var body = Encoding.UTF8.GetBytes("a=1");
+        Assert.Empty(await Make(body, body.Length).ReadFormAsync());
+    }
+
+    [Fact]
     public async Task ExactReadWithContentLengthReturnsBody() {
         var body = Encoding.UTF8.GetBytes("{\"name\":\"Ada\"}");
         var read = await Make(body, body.Length).ReadBodyAsync();

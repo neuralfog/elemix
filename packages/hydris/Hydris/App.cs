@@ -55,7 +55,7 @@ public sealed class App {
 
     public App EnableCsrf(CsrfOptions? options = null) {
         var config = options ?? new CsrfOptions();
-        Csrf.Configure(config.Secure, config.CookieName, config.HeaderName);
+        Csrf.Configure(config.Secure, config.CookieName, config.HeaderName, config.FieldName);
         Csrf.Enable();
         return this;
     }

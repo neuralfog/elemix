@@ -36,7 +36,7 @@ public sealed class FeedEmitTests {
             File.WriteAllText(Path.Combine(temp.FullName, "Live.cs"), Fixture);
             ContractEmit.Run(temp.FullName, temp.FullName);
             var dir = Path.Combine(temp.FullName, "Views", "actions");
-            return Directory.EnumerateFiles(dir, "*.ts").ToDictionary(Path.GetFileName, File.ReadAllText)!;
+            return Directory.EnumerateFiles(dir, "*.ts").ToDictionary(file => Path.GetFileName(file), File.ReadAllText);
         } finally {
             temp.Delete(true);
         }

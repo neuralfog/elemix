@@ -16,6 +16,8 @@ public sealed class Request(
     private Dictionary<string, object?>? BagStore;
     private IReadOnlyDictionary<string, string>? CookieJar;
     private IReadOnlyDictionary<string, string>? QueryBag;
+    private IReadOnlyDictionary<string, string>? FormBag;
+    private byte[]? BodyCache;
     private Guid? IdValue;
 
     public Guid Id => IdValue ??= Guid.CreateVersion7();
@@ -29,6 +31,10 @@ public sealed class Request(
     public string Ip { get; internal set; } = string.Empty;
     public string Protocol { get; internal set; } = string.Empty;
     public string Query { get; internal set; } = string.Empty;
+    public bool IsForm => Header(HeaderNames.ContentType) is { } type
+        && type.StartsWith(FormContentType, StringComparison.OrdinalIgnoreCase);
+
+    public const string FormContentType = "application/x-www-form-urlencoded";
 
     internal Stream? BodyStream { get; set; }
     public CancellationToken Aborted { get; internal set; }
@@ -37,7 +43,18 @@ public sealed class Request(
 
     internal long MaxBodyBytes { get; set; } = DefaultMaxBodyBytes;
 
-    public async ValueTask<byte[]> ReadBodyAsync() {
+    public async ValueTask<byte[]> ReadBodyAsync() => BodyCache ??= await ReadStreamAsync();
+
+    public async ValueTask<IReadOnlyDictionary<string, string>> ReadFormAsync() {
+        if (!IsForm)
+            return Empty;
+        return FormBag ??= ParseQuery(System.Text.Encoding.UTF8.GetString(await ReadBodyAsync()));
+    }
+
+    public string? FormValue(string name) =>
+        FormBag is not null && FormBag.TryGetValue(name, out var value) ? value : null;
+
+    private async ValueTask<byte[]> ReadStreamAsync() {
         if (BodyStream is null)
             return [];
 

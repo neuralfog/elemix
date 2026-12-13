@@ -24,6 +24,40 @@ public sealed class CsrfTests {
         return new Csrf(request, new CookieAuthority(request));
     }
 
+    private static async Task<Csrf> MakeForm(string cookie, string body, string contentType = Request.FormContentType) {
+        var headers = new HeaderDictionary { ["Cookie"] = cookie, ["Content-Type"] = contentType };
+        var request = new Request(Method.Post, "/", new Dictionary<string, string>(), headers) {
+            BodyStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(body)),
+        };
+        await request.ReadFormAsync();
+        return new Csrf(request, new CookieAuthority(request));
+    }
+
+    [Fact]
+    public async Task FormFieldTokenPasses() {
+        Csrf.Configure(secure: true);
+        var cookie = SignedCookie("abc123");
+        var masked = Make(Method.Get, cookie: cookie).Issue(Reply.Text("ok"));
+        var csrf = await MakeForm(cookie, $"email=a%40b.c&{Csrf.FieldName}={Uri.EscapeDataString(masked)}");
+        Assert.True(csrf.Verify());
+    }
+
+    [Fact]
+    public async Task WrongFormFieldTokenFails() {
+        Csrf.Configure(secure: true);
+        var csrf = await MakeForm(SignedCookie("abc123"), $"{Csrf.FieldName}=nope");
+        Assert.False(csrf.Verify());
+    }
+
+    [Fact]
+    public async Task FormFieldIgnoredWithoutFormContentType() {
+        Csrf.Configure(secure: true);
+        var cookie = SignedCookie("abc123");
+        var masked = Make(Method.Get, cookie: cookie).Issue(Reply.Text("ok"));
+        var csrf = await MakeForm(cookie, $"{Csrf.FieldName}={Uri.EscapeDataString(masked)}", "text/plain");
+        Assert.False(csrf.Verify());
+    }
+
     private static string SignedCookie(string token) {
         var request = new Request(Method.Get, "/", new Dictionary<string, string>(), new HeaderDictionary());
         var signed = new CookieAuthority(request).Sign(Csrf.CookieName, token);

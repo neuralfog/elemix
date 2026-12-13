@@ -11,6 +11,18 @@ public sealed class ContractValidation {
 
     public bool Failed => Errors is { Count: > 0 };
 
+    public IReadOnlyList<ValidationError> All => Errors ?? [];
+
+    public string? For(string field) {
+        if (Errors is null)
+            return null;
+        foreach (var error in Errors) {
+            if (error.Field == field)
+                return error.Message;
+        }
+        return null;
+    }
+
     public void Add(string field, string code, string message) =>
         (Errors ??= []).Add(new ValidationError(field, code, message));
 
