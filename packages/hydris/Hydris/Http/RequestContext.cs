@@ -5,7 +5,7 @@ using System.Text.Json;
 namespace Hydris.Http;
 
 internal static class RequestContext {
-    public static string Build(Request request, string csrf, Flash? flash = null) {
+    public static string Build(Request request, string csrf, Flash? flash = null, SharedView? shared = null) {
         var buffer = new ArrayBufferWriter<byte>();
         using (var writer = new Utf8JsonWriter(buffer)) {
             writer.WriteStartObject();
@@ -22,6 +22,7 @@ internal static class RequestContext {
             writer.WriteString("csrf", csrf);
             writer.WriteString("csrfField", Csrf.FieldName);
             flash?.Write(writer);
+            shared?.Write(writer);
             writer.WriteEndObject();
         }
 

@@ -48,6 +48,16 @@ describe('view', () => {
         expect($__view().bags.signup).toBeUndefined();
     });
 
+    it('reads the data shared with every view', () => {
+        $__setContext({ shared: { user: 'Ada' } });
+        expect(($__view().shared as { user: string }).user).toBe('Ada');
+    });
+
+    it('shares nothing when the server sent nothing', () => {
+        $__setContext({});
+        expect($__view().shared).toEqual({});
+    });
+
     it('reads old input', () => {
         $__setContext({ old: { email: 'ada@example.com' } });
         expect($__view().old.email).toBe('ada@example.com');
@@ -88,6 +98,7 @@ describe('view', () => {
             errors: {},
             bags: {},
             old: {},
+            shared: {},
             data: undefined,
         });
     });

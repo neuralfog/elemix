@@ -2,6 +2,10 @@ import { $__island } from './island';
 import { $__isClient } from './state';
 import { $__viewData } from './viewdata';
 
+export interface Shared {
+    [key: string]: unknown;
+}
+
 type Context = {
     params?: Record<string, string>;
     query?: Record<string, string>;
@@ -9,6 +13,7 @@ type Context = {
     csrfField?: string;
     errors?: Record<string, Record<string, string>>;
     old?: Record<string, string>;
+    shared?: Shared;
 };
 
 type Request = {
@@ -18,6 +23,7 @@ type Request = {
     errors: Record<string, string>;
     bags: Record<string, Record<string, string>>;
     old: Record<string, string>;
+    shared: Shared;
 };
 
 export type View<Data = unknown> = Request & { data: Data };
@@ -36,6 +42,7 @@ const toRequest = (context: Context | undefined): Request => {
         errors: bags.default ?? {},
         bags,
         old: context?.old ?? {},
+        shared: context?.shared ?? ({} as Shared),
     };
 };
 

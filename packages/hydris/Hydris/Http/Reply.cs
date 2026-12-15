@@ -143,7 +143,7 @@ public sealed class Reply {
             ClearCookie(Flash.CookieName, Flash.Options(request));
         var stores = authority.Stores();
         var csrf = Csrf.Enabled ? scope.Get<ICsrf>().Issue(this) : string.Empty;
-        var context = RequestContext.Build(request, csrf, incoming);
+        var context = RequestContext.Build(request, csrf, incoming, scope.Has<SharedView>() ? scope.Get<SharedView>() : null);
         if (pending.Cache == CacheMode.None) {
             HeaderMap[HeaderNames.CacheControl] = "no-store";
             Payload = Views.Render(pending.View, Context(pending.ViewData, stores, context));

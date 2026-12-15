@@ -14,6 +14,7 @@ public sealed class CoreServiceProvider : ServiceProvider {
             Path.Combine(AppContext.BaseDirectory, "public", "_elemix", "manifest.json")));
         container.Scoped(c => new CookieAuthority(c.Get<Request>()));
         container.Scoped<ICsrf>(c => new Csrf(c.Get<Request>(), c.Get<CookieAuthority>()));
+        container.Scoped(_ => new SharedView());
         container.Singleton(_ => new CspConfig());
         container.Singleton(c => new CspPolicy(c.Get<CspConfig>()));
         container.Singleton(_ => new SecurityHeadersConfig());
