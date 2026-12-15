@@ -9,6 +9,7 @@
         "ssr-runtime.ts",
         "ssr-runtime-client.ts",
         "directives.ts",
+        "navigation.ts",
         "utilities.ts",
         "src/component",
         "src/runtime",

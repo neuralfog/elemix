@@ -51,6 +51,11 @@
             "require": "./dist/directives.cjs"
         },
         "./navigation/NavLink": "./src/navigation/NavLink.ts",
+        "./navigation/navigate": {
+            "types": "./dist/navigation.d.ts",
+            "import": "./dist/navigation.mjs",
+            "require": "./dist/navigation.cjs"
+        },
         "./ssr": "./src/ssr/index.ts",
         "./ssr/component": "./src/ssr/component.ts",
         "./types": {

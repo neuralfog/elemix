@@ -10,6 +10,7 @@ export default defineConfig({
                 'ssr-runtime': resolve('ssr-runtime.ts'),
                 'ssr-runtime-client': resolve('ssr-runtime-client.ts'),
                 directives: resolve('directives.ts'),
+                navigation: resolve('navigation.ts'),
             },
             name: 'elemix',
             fileName: (format, entryName) =>
