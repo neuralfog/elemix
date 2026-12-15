@@ -174,7 +174,7 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
             ? "true"
             : "false";
 
-        return $"router.Map<{controller}>(global::Hydris.Routing.Method.{httpMethod}, {literal}, {chain}, {json}, {noCsrf}, static c => c.{method.Name}());";
+        return $"router.Map<{controller}>(global::Hydris.Routing.Method.{httpMethod}, {literal}, {chain}, {json}, {noCsrf}, static c => c.{method.Name}(), true);";
     }
 
     private static bool HasAction(ImmutableArray<AttributeData> attributes) {
@@ -248,7 +248,7 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
         if (needsRequest && !method.Parameters.Any(p => IsValidation(p.Type)))
             builder.Append("if (errors.Failed) ").Append(Return("errors.ToReply()", async)).Append(' ');
         builder.Append(resultType).Append(" result = ").Append(call).Append(method.Name).Append('(').Append(string.Join(", ", args)).Append("); ");
-        builder.Append(Return("result", async)).Append(" });");
+        builder.Append(Return("result", async)).Append(" }, true);");
 
         return builder.ToString();
     }
@@ -298,7 +298,7 @@ public sealed class ServiceGenerator : IIncrementalGenerator {
 
         builder.Append("if (errors.Failed) return global::System.Threading.Tasks.Task.FromResult(errors.ToReply()); ");
         builder.Append("return global::System.Threading.Tasks.Task.FromResult(global::Hydris.Http.Reply.Events(handler.")
-            .Append(method.Name).Append('(').Append(string.Join(", ", args)).Append("))); });");
+            .Append(method.Name).Append('(').Append(string.Join(", ", args)).Append("))); }, true);");
         return builder.ToString();
     }
 

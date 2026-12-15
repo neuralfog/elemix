@@ -12,6 +12,7 @@ public sealed class RouteMatch {
     internal Func<DiContainer, Task<Reply>> Handler { get; }
     internal IReadOnlyList<Type> Middlewares { get; }
     internal bool NoCsrf { get; }
+    internal bool Global { get; }
 
     internal RouteMatch(Route route, IReadOnlyDictionary<string, string> parameters) {
         Method = route.Method;
@@ -19,6 +20,7 @@ public sealed class RouteMatch {
         Params = parameters;
         Json = route.Json;
         NoCsrf = route.NoCsrf;
+        Global = route.Global;
         Handler = route.Handler;
         Middlewares = route.Middlewares;
     }

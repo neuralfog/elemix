@@ -64,7 +64,7 @@ internal sealed class Dispatcher(
             if (guarded && !scope.Get<ICsrf>().Verify()) {
                 reply = Reply.Text("CSRF token mismatch.").Status(Status.PageExpired);
             } else {
-                var chain = Chain(middlewares, match.Middlewares);
+                var chain = match.Global ? Chain(middlewares, match.Middlewares) : match.Middlewares;
                 reply = await Pipeline.Run(scope, chain, () => match.Handler(scope));
             }
             reply.Materialize(request, scope);

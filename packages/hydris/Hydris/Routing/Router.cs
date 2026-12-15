@@ -12,30 +12,30 @@ public sealed class Router {
 
     public void Map(Method method, string path, Func<Reply> handler) {
         Debug.Assert(handler is not null);
-        Add(method, path, [], false, false, _ => Task.FromResult(handler()));
+        Add(method, path, [], false, false, false, _ => Task.FromResult(handler()));
     }
 
     public void Map<T>(Method method, string path, Func<T, Reply> action) {
         Debug.Assert(action is not null);
-        Add(method, path, [], false, false, scope => Task.FromResult(action(scope.Get<T>())));
+        Add(method, path, [], false, false, false, scope => Task.FromResult(action(scope.Get<T>())));
     }
 
-    public void Map<T>(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<T, Reply> action) {
+    public void Map<T>(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<T, Reply> action, bool global = false) {
         Debug.Assert(middlewares is not null);
         Debug.Assert(action is not null);
-        Add(method, path, middlewares, json, noCsrf, scope => Task.FromResult(action(scope.Get<T>())));
+        Add(method, path, middlewares, json, noCsrf, global, scope => Task.FromResult(action(scope.Get<T>())));
     }
 
-    public void Map<T>(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<T, Task<Reply>> action) {
+    public void Map<T>(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<T, Task<Reply>> action, bool global = false) {
         Debug.Assert(middlewares is not null);
         Debug.Assert(action is not null);
-        Add(method, path, middlewares, json, noCsrf, scope => action(scope.Get<T>()));
+        Add(method, path, middlewares, json, noCsrf, global, scope => action(scope.Get<T>()));
     }
 
-    public void Map(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<DiContainer, Task<Reply>> action) {
+    public void Map(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<DiContainer, Task<Reply>> action, bool global = false) {
         Debug.Assert(middlewares is not null);
         Debug.Assert(action is not null);
-        Add(method, path, middlewares, json, noCsrf, action);
+        Add(method, path, middlewares, json, noCsrf, global, action);
     }
 
     public void Get(string path, Func<Reply> handler) => Map(Method.Get, path, handler);
@@ -150,9 +150,9 @@ public sealed class Router {
         return count;
     }
 
-    private void Add(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, Func<DiContainer, Task<Reply>> handler) {
+    private void Add(Method method, string path, IReadOnlyList<Type> middlewares, bool json, bool noCsrf, bool global, Func<DiContainer, Task<Reply>> handler) {
         Debug.Assert(path is not null);
-        var route = new Route(method, path, handler, middlewares, json, noCsrf);
+        var route = new Route(method, path, handler, middlewares, json, noCsrf, global);
         Routes.Add(route);
         Tree.Insert(route);
     }

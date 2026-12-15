@@ -18,13 +18,15 @@ internal sealed class Route(
     Func<DiContainer, Task<Reply>> handler,
     IReadOnlyList<Type> middlewares,
     bool json,
-    bool noCsrf) {
+    bool noCsrf,
+    bool global) {
     public Method Method { get; } = method;
     public string Path { get; } = path;
     public Func<DiContainer, Task<Reply>> Handler { get; } = handler;
     public IReadOnlyList<Type> Middlewares { get; } = middlewares;
     public bool Json { get; } = json;
     public bool NoCsrf { get; } = noCsrf;
+    public bool Global { get; } = global;
 
     internal Segment[] Segments { get; } = Compile(path);
 
